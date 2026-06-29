@@ -1,0 +1,11 @@
+name: changer
+num_epochs: 200
+optimizer: adamw
+lr: 0.00006
+weight_decay: 0.01
+scheduler: poly
+loss: mmseg_decode_head_loss
+backbone: ResNet-18
+pretrained_weights: null
+img_size: 256
+

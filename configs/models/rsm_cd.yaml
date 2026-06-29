@@ -1,0 +1,11 @@
+name: rsm_cd
+num_epochs: 200
+optimizer: adamw
+lr: 0.001
+weight_decay: 0.001
+scheduler: reduce_on_plateau
+loss: fccdn_loss_without_seg
+backbone: VMamba/RSM-CD tiny
+pretrained_weights: null
+img_size: 256
+

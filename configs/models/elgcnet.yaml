@@ -1,0 +1,11 @@
+name: elgcnet
+num_epochs: 200
+optimizer: sgd
+lr: 0.01
+weight_decay: 0.0005
+scheduler: cosine
+loss: cross_entropy
+backbone: ResNet-18
+pretrained_weights: null
+img_size: 256
+

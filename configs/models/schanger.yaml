@@ -1,0 +1,11 @@
+name: schanger
+num_epochs: 200
+optimizer: adamw
+lr: 0.00006
+weight_decay: 0.0001
+scheduler: cosine
+loss: bce_deep_supervision
+backbone: SChanger-base
+pretrained_weights: null
+img_size: 256
+

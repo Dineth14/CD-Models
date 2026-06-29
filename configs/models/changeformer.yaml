@@ -1,0 +1,11 @@
+name: changeformer
+num_epochs: 200
+optimizer: adamw
+lr: 0.00006
+weight_decay: 0.01
+scheduler: cosine
+loss: cross_entropy
+backbone: MiT-b4
+pretrained_weights: null
+img_size: 256
+

@@ -1,0 +1,11 @@
+name: ifnet
+num_epochs: 200
+optimizer: adam
+lr: 0.0001
+weight_decay: 0.0001
+scheduler: step
+loss: dsifn_cd_loss
+backbone: VGG-16
+pretrained_weights: torchvision://vgg16
+img_size: 256
+

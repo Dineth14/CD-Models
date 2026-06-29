@@ -1,0 +1,11 @@
+name: siam_nestedunet
+num_epochs: 200
+optimizer: adam
+lr: 0.00015
+weight_decay: 0.0001
+scheduler: step
+loss: cross_entropy
+backbone: UNet++
+pretrained_weights: null
+img_size: 256
+

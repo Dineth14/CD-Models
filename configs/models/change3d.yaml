@@ -1,0 +1,11 @@
+name: change3d
+num_epochs: 200
+optimizer: adam
+lr: 0.0002
+weight_decay: 0.0001
+scheduler: poly
+loss: bce_dice
+backbone: X3D-L
+pretrained_weights: Change3D/model/X3D_L.pyth
+img_size: 256
+

@@ -1,0 +1,11 @@
+name: changemamba
+num_epochs: 200
+optimizer: adamw
+lr: 0.00006
+weight_decay: 0.01
+scheduler: poly
+loss: mmseg_decode_head_loss
+backbone: VMamba
+pretrained_weights: model_repos/ChangeMamba/pretrained/vmamba_tiny.pth
+img_size: 256
+

@@ -1,0 +1,11 @@
+name: stanet
+num_epochs: 200
+optimizer: adam
+lr: 0.001
+weight_decay: 0.0
+scheduler: cosine
+loss: bcl_contrastive
+backbone: ResNet-18 + PAM
+pretrained_weights: null
+img_size: 256
+
