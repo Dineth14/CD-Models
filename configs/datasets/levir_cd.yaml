@@ -1,5 +1,5 @@
 name: levir_cd
-data_root: ${DATA_ROOT}/LEVIR-CD-plus-256
+data_root: ${DATA_ROOT}/LEVIR-CD-plus-256-test-as-val
 source_name: LEVIR-CD+
 img_size: 256
 num_classes: 2

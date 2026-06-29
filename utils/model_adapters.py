@@ -34,8 +34,9 @@ class AdapterUnavailable(RuntimeError):
 def repo_import_context(repo: Path):
     repo_str = str(repo)
     old_path = list(sys.path)
+    upstream_prefixes = ("models", "model", "network", "cd", "DSIFN")
     for name in list(sys.modules):
-        if name == "models" or name.startswith("models."):
+        if any(name == prefix or name.startswith(f"{prefix}.") for prefix in upstream_prefixes):
             del sys.modules[name]
     sys.path.insert(0, repo_str)
     try:
@@ -47,7 +48,10 @@ def repo_import_context(repo: Path):
 class BaseModelAdapter(ABC):
     model_name = "base"
     supports_inprocess_eval = False
+    supports_unified_eval = False
+    supports_unified_training = False
     supports_flops = False
+    supports_amp_training = True
     notes_or_failure_reason = "Adapter is not implemented."
     model_class_path = ""
     input_format = ""
@@ -77,6 +81,68 @@ class BaseModelAdapter(ABC):
     def get_dummy_inputs(self, dataset_config: dict, device: torch.device) -> tuple:
         raise self._missing("get_dummy_inputs")
 
+    def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
+        output = raw_output[-1] if isinstance(raw_output, (list, tuple)) else raw_output
+        output = output.float()
+        mask = batch[2].to(device, non_blocking=True).float()
+        if output.ndim == 4 and output.shape[1] == 2:
+            target = mask.squeeze(1).long()
+            loss = F.cross_entropy(output, target)
+        elif output.ndim == 4 and output.shape[1] == 1:
+            target = mask
+            if output.shape[-2:] != target.shape[-2:]:
+                output = F.interpolate(output, size=target.shape[-2:], mode="bilinear", align_corners=True)
+            if output.detach().min() >= 0 and output.detach().max() <= 1:
+                loss = F.binary_cross_entropy(output.clamp(1e-6, 1 - 1e-6), target)
+            else:
+                loss = F.binary_cross_entropy_with_logits(output, target)
+        else:
+            raise RuntimeError(f"{self.model_name} default loss cannot handle output shape {tuple(output.shape)}.")
+        return {"loss": loss, "main_loss": loss.detach()}
+
+    def save_checkpoint(
+        self,
+        model: nn.Module,
+        optimizer: torch.optim.Optimizer,
+        scheduler: Any,
+        path: Path,
+        metadata: dict,
+    ) -> None:
+        payload = dict(metadata)
+        payload["model_state_dict"] = model.state_dict()
+        payload["optimizer_state_dict"] = optimizer.state_dict()
+        if scheduler is not None:
+            payload["scheduler_state_dict"] = scheduler.state_dict()
+        torch.save(payload, path)
+
+    def build_optimizer(self, model: nn.Module, model_config: dict) -> torch.optim.Optimizer:
+        lr = float(model_config.get("lr", 1e-4))
+        weight_decay = float(model_config.get("weight_decay", 0.0) or 0.0)
+        optimizer_name = str(model_config.get("optimizer", "adam")).lower()
+        if optimizer_name == "sgd":
+            return torch.optim.SGD(model.parameters(), lr=lr, momentum=0.9, weight_decay=weight_decay)
+        if optimizer_name == "adamw":
+            return torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+        return torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
+
+    def build_scheduler(self, optimizer: torch.optim.Optimizer, model_config: dict) -> Any:
+        scheduler_name = str(model_config.get("scheduler", "")).lower()
+        epochs = int(model_config.get("num_epochs", 200))
+        if scheduler_name == "cosine":
+            return torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
+        if scheduler_name == "step":
+            return torch.optim.lr_scheduler.StepLR(optimizer, step_size=50, gamma=0.5)
+        return None
+
+    def get_primary_metric(self) -> str:
+        return "f1"
+
+    def get_threshold(self, dataset_config: dict) -> float:
+        return float(dataset_config.get("eval", {}).get("threshold", 0.5))
+
+    def get_threshold_mode(self) -> str:
+        return "argmax" if "two-channel" in self.output_format else "threshold"
+
 
 class UnsupportedAdapter(BaseModelAdapter):
     def __init__(self, model_name: str, reason: str) -> None:
@@ -86,6 +152,8 @@ class UnsupportedAdapter(BaseModelAdapter):
 
 class TwoTensorLogitAdapter(BaseModelAdapter):
     supports_inprocess_eval = True
+    supports_unified_eval = True
+    supports_unified_training = True
     supports_flops = True
     input_format = "two tensors (A, B), each [B, 3, H, W]"
     output_format = "two-channel logits [B, 2, H, W]"
@@ -146,6 +214,11 @@ class FCAdapter(TwoTensorLogitAdapter):
             raise RuntimeError(f"{self.model_name} checkpoint {checkpoint_path} has no recognized state dict.")
         model.load_state_dict(state, strict=True)
 
+    def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
+        target = batch[2].squeeze(1).long().to(device, non_blocking=True)
+        loss = F.nll_loss(raw_output, target)
+        return {"loss": loss, "nll_loss": loss.detach()}
+
 
 class BITAdapter(TwoTensorLogitAdapter):
     model_name = "bit_cd"
@@ -176,6 +249,7 @@ class BITAdapter(TwoTensorLogitAdapter):
 
 class ChangeFormerAdapter(BITAdapter):
     model_name = "changeformer"
+    supports_amp_training = False
     notes_or_failure_reason = "ChangeFormer models.networks.define_G with ChangeFormerV6 embed_dim=64."
     model_class_path = "ChangeFormer/models/networks.py:define_G"
 
@@ -190,6 +264,7 @@ class ChangeFormerAdapter(BITAdapter):
 
 class SiamNestedUNetAdapter(TwoTensorLogitAdapter):
     model_name = "siam_nestedunet"
+    supports_amp_training = False
     notes_or_failure_reason = "Siam-NestedUNet SNUNet_ECAM returns a tuple; final output is tuple[-1]."
     model_class_path = "Siam-NestedUNet/models/Models.py:SNUNet_ECAM"
     output_format = "tuple containing two-channel logits [B, 2, H, W]"
@@ -230,6 +305,8 @@ class STANetModule(nn.Module):
 class STANetAdapter(BaseModelAdapter):
     model_name = "stanet"
     supports_inprocess_eval = True
+    supports_unified_eval = True
+    supports_unified_training = True
     supports_flops = True
     notes_or_failure_reason = "STANet netF + CDSA(PAM), distance map thresholded at 1.0 as in train_wildfire.py."
     model_class_path = "STANet/models/backbone.py:define_F + CDSA"
@@ -248,6 +325,9 @@ class STANetAdapter(BaseModelAdapter):
 
     def load_checkpoint(self, model: nn.Module, checkpoint_path: Path, device: torch.device) -> None:
         checkpoint = torch.load(checkpoint_path, map_location=device)
+        if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint:
+            model.load_state_dict(checkpoint["model_state_dict"], strict=True)
+            return
         if not isinstance(checkpoint, dict) or "netF" not in checkpoint or "netA" not in checkpoint:
             raise RuntimeError(f"STANet checkpoint {checkpoint_path} must contain netF and netA keys.")
         model.netF.load_state_dict(checkpoint["netF"], strict=True)
@@ -269,16 +349,34 @@ class STANetAdapter(BaseModelAdapter):
             torch.zeros(1, 3, size, size, device=device),
         )
 
+    def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
+        repo = ROOT / "STANet"
+        with repo_import_context(repo):
+            module = importlib.import_module("models.loss")
+            criterion = module.BCL().to(device)
+        target = batch[2].to(device, non_blocking=True).float()
+        label = target.clone()
+        label[target == 1] = -1
+        label[target == 0] = 1
+        loss = criterion(raw_output, label)
+        return {"loss": loss, "bcl_loss": loss.detach()}
+
 
 class TinyCDAdapter(TwoTensorLogitAdapter):
     model_name = "tinycd"
     supports_inprocess_eval = True
+    supports_unified_eval = True
+    supports_unified_training = True
     supports_flops = True
+    supports_amp_training = False
     notes_or_failure_reason = "TinyCD ChangeClassifier, sigmoid one-channel probability output."
     model_class_path = "model_repos/Tiny_model_4_CD/models/change_classifier.py:ChangeClassifier"
     output_format = "one-channel sigmoid probability map [B, 1, H, W]"
     checkpoint_format = "raw state dict or CD-Models model_state_dict"
     final_output_for_metrics = "sigmoid probability thresholded with dataset eval threshold"
+
+    def get_threshold_mode(self) -> str:
+        return "threshold"
 
     def build_model(self, model_config: dict, dataset_config: dict, device: torch.device) -> nn.Module:
         repo = ROOT / "model_repos" / "Tiny_model_4_CD"
@@ -297,10 +395,20 @@ class TinyCDAdapter(TwoTensorLogitAdapter):
             raise RuntimeError(f"TinyCD checkpoint {checkpoint_path} has no recognized state dict.")
         model.load_state_dict(state, strict=True)
 
+    def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
+        target = batch[2].to(device, non_blocking=True).float()
+        output = raw_output.float()
+        if output.shape[-2:] != target.shape[-2:]:
+            output = F.interpolate(output, size=target.shape[-2:], mode="bilinear", align_corners=True)
+        loss = F.binary_cross_entropy(output.clamp(1e-6, 1 - 1e-6), target)
+        return {"loss": loss, "bce_loss": loss.detach()}
+
 
 class DSAMNetAdapter(BaseModelAdapter):
     model_name = "dsamnet"
     supports_inprocess_eval = True
+    supports_unified_eval = True
+    supports_unified_training = True
     supports_flops = True
     notes_or_failure_reason = "DSAMNet returns distance map plus deep supervision outputs; distance > 1 is change."
     model_class_path = "model_repos/DSAMNet/model/dsamnet.py:DSAMNet"
@@ -342,6 +450,23 @@ class DSAMNetAdapter(BaseModelAdapter):
             torch.zeros(1, 3, size, size, device=device),
         )
 
+    def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
+        if not isinstance(raw_output, (list, tuple)) or len(raw_output) < 3:
+            raise RuntimeError("DSAMNet training expects (dist, ds2, ds3).")
+        dist, ds2, ds3 = raw_output[:3]
+        repo = ROOT / "model_repos" / "DSAMNet"
+        with repo_import_context(repo):
+            bcl_module = importlib.import_module("loss.BCL")
+            dice_module = importlib.import_module("loss.DiceLoss")
+            bcl = bcl_module.BCL().to(device)
+            dice = dice_module.DiceLoss().to(device)
+        mask = batch[2].to(device, non_blocking=True).float()
+        one_hot = torch.cat([1.0 - mask, mask], dim=1)
+        dice_loss = 0.5 * (dice(ds2, one_hot) + dice(ds3, one_hot))
+        ct_loss = bcl(dist, mask.clone())
+        total = ct_loss + float(model_config.get("wDice", 0.5)) * dice_loss
+        return {"loss": total, "contrastive_loss": ct_loss.detach(), "dice_loss": dice_loss.detach()}
+
 
 class CGNetAdapter(TwoTensorLogitAdapter):
     model_name = "cgnet"
@@ -350,6 +475,9 @@ class CGNetAdapter(TwoTensorLogitAdapter):
     output_format = "tuple(one-channel coarse logits, one-channel final logits)"
     checkpoint_format = "raw state dict or CD-Models model_state_dict"
     final_output_for_metrics = "tuple[-1] final_map"
+
+    def get_threshold_mode(self) -> str:
+        return "threshold"
 
     def build_model(self, model_config: dict, dataset_config: dict, device: torch.device) -> nn.Module:
         repo = ROOT / "model_repos" / "CGNet-CD"
@@ -368,9 +496,19 @@ class CGNetAdapter(TwoTensorLogitAdapter):
             raise RuntimeError(f"CGNet checkpoint {checkpoint_path} has no recognized state dict.")
         model.load_state_dict(state, strict=True)
 
+    def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
+        if not isinstance(raw_output, (list, tuple)) or len(raw_output) < 2:
+            raise RuntimeError("CGNet training expects a tuple of two prediction maps.")
+        target = batch[2].to(device, non_blocking=True).float()
+        loss1 = F.binary_cross_entropy_with_logits(raw_output[0], target)
+        loss2 = F.binary_cross_entropy_with_logits(raw_output[1], target)
+        loss = loss1 + loss2
+        return {"loss": loss, "coarse_loss": loss1.detach(), "final_loss": loss2.detach()}
+
 
 class HANetAdapter(TwoTensorLogitAdapter):
     model_name = "hanet"
+    supports_amp_training = False
     notes_or_failure_reason = "HANet HAN returns a tuple; tuple[-1] is used for metrics."
     model_class_path = "model_repos/HANet-CD/models/HANet.py:HAN"
     output_format = "tuple containing two-channel logits [B, 2, H, W]"
@@ -396,6 +534,20 @@ class HANetAdapter(TwoTensorLogitAdapter):
         else:
             raise RuntimeError(f"HANet checkpoint {checkpoint_path} has no recognized model/state dict.")
         model.load_state_dict(state, strict=True)
+
+    def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
+        logits = raw_output[-1] if isinstance(raw_output, (list, tuple)) else raw_output
+        logits = logits.float()
+        target = batch[2].long().to(device, non_blocking=True)
+        if target.ndim == 4:
+            target = target.squeeze(1)
+        ce = F.cross_entropy(logits, target)
+        probas = F.softmax(logits, dim=1)
+        one_hot = F.one_hot(target, num_classes=logits.shape[1]).permute(0, 3, 1, 2).float()
+        dims = (0, 2, 3)
+        dice = 1.0 - ((2.0 * torch.sum(probas * one_hot, dims) + 1e-7) / (torch.sum(probas + one_hot, dims) + 1e-7)).mean()
+        loss = ce + dice
+        return {"loss": loss, "cross_entropy": ce.detach(), "dice_loss": dice.detach()}
 
 
 class ELGCNetAdapter(TwoTensorLogitAdapter):
@@ -427,37 +579,256 @@ class ELGCNetAdapter(TwoTensorLogitAdapter):
         model.load_state_dict(state, strict=True)
 
 
+class DSIFNAdapter(BaseModelAdapter):
+    supports_inprocess_eval = True
+    supports_unified_eval = True
+    supports_unified_training = True
+    supports_flops = True
+    notes_or_failure_reason = "IFNet/pytorch version DSIFN with two VGG16 feature towers; upstream validation uses preds[-1]."
+    model_class_path = "IFNet/pytorch version/DSIFN.py:DSIFN"
+    input_format = "two tensors (A, B), each [B, 3, H, W]"
+    output_format = "tuple of five one-channel sigmoid maps"
+    checkpoint_format = "raw state dict, CD-Models model_state_dict, or upstream state_dict"
+    final_output_for_metrics = "tuple[-1], resized to target mask then thresholded"
+
+    def __init__(self, model_name: str) -> None:
+        super().__init__(model_name)
+
+    def build_model(self, model_config: dict, dataset_config: dict, device: torch.device) -> nn.Module:
+        repo = ROOT / "IFNet" / "pytorch version"
+        with repo_import_context(repo):
+            import torchvision.models as tv_models
+
+            original_vgg16 = tv_models.vgg16
+
+            def vgg16_no_download(*args: Any, **kwargs: Any) -> nn.Module:
+                kwargs.pop("pretrained", None)
+                kwargs["weights"] = None
+                return original_vgg16(*args, **kwargs)
+
+            tv_models.vgg16 = vgg16_no_download
+            try:
+                module = importlib.import_module("DSIFN")
+                model = module.DSIFN(module.vgg16_base(), module.vgg16_base())
+            finally:
+                tv_models.vgg16 = original_vgg16
+        return model.to(device)
+
+    def load_checkpoint(self, model: nn.Module, checkpoint_path: Path, device: torch.device) -> None:
+        checkpoint = torch.load(checkpoint_path, map_location=device)
+        if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint:
+            state = checkpoint["model_state_dict"]
+            if any(str(key).startswith("net.") for key in state):
+                model.load_state_dict(state, strict=True)
+                return
+        elif isinstance(checkpoint, dict) and "state_dict" in checkpoint:
+            state = checkpoint["state_dict"]
+        elif isinstance(checkpoint, dict) and all(torch.is_tensor(v) for v in checkpoint.values()):
+            state = checkpoint
+        else:
+            raise RuntimeError(f"{self.model_name} checkpoint {checkpoint_path} has no recognized state dict.")
+        model.load_state_dict(state, strict=True)
+
+    def forward(self, model: nn.Module, batch: tuple, device: torch.device) -> Any:
+        a, b, _mask, _names = batch
+        return model(a.to(device, non_blocking=True), b.to(device, non_blocking=True))
+
+    def normalize_output(self, raw_output: Any, batch: tuple, dataset_config: dict) -> NormalizedOutput:
+        if not isinstance(raw_output, (list, tuple)) or not raw_output:
+            raise RuntimeError(f"{self.model_name} expected DSIFN tuple output, got {type(raw_output)!r}.")
+        score = raw_output[-1].detach().cpu()
+        target = batch[2]
+        if score.shape[-2:] != target.shape[-2:]:
+            score = F.interpolate(score, size=target.shape[-2:], mode="bilinear", align_corners=True)
+        threshold = float(dataset_config.get("eval", {}).get("threshold", 0.5))
+        binary, score = normalize_binary_prediction(score, threshold=threshold)
+        return NormalizedOutput(binary=binary, score=score, metric_tensor=score)
+
+    def get_dummy_inputs(self, dataset_config: dict, device: torch.device) -> tuple:
+        size = int(dataset_config.get("img_size", dataset_config.get("image_size", 256)))
+        return (
+            torch.zeros(1, 3, size, size, device=device),
+            torch.zeros(1, 3, size, size, device=device),
+        )
+
+    def get_threshold_mode(self) -> str:
+        return "threshold"
+
+    def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
+        if not isinstance(raw_output, (list, tuple)) or not raw_output:
+            raise RuntimeError(f"{self.model_name} training expects five DSIFN outputs.")
+        target = batch[2].to(device, non_blocking=True).float()
+        repo = ROOT / "IFNet" / "pytorch version"
+        with repo_import_context(repo):
+            loss_module = importlib.import_module("loss")
+            cd_loss = loss_module.cd_loss
+        total = torch.zeros((), device=device)
+        for pred in raw_output:
+            if pred.shape[-2:] != target.shape[-2:]:
+                pred = F.interpolate(pred, size=target.shape[-2:], mode="bilinear", align_corners=True)
+            total = total + cd_loss(pred.squeeze(1), target.squeeze(1))
+        loss = total / len(raw_output)
+        return {"loss": loss, "dsifn_loss": loss.detach()}
+
+
+class SChangerModule(nn.Module):
+    def __init__(self, net: nn.Module) -> None:
+        super().__init__()
+        self.net = net
+
+    def forward(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+        return self.net((a, b))
+
+
+class SChangerAdapter(TwoTensorLogitAdapter):
+    model_name = "schanger"
+    notes_or_failure_reason = "SChanger-base from SChanger/cd/SChanger.py; eval forward returns sigmoid probability map."
+    model_class_path = "SChanger/cd/SChanger.py:SChanger"
+    output_format = "one-channel sigmoid probability map [B, 1, H, W] in eval mode"
+    checkpoint_format = "raw state dict, CD-Models model_state_dict, or upstream state_dict"
+    final_output_for_metrics = "eval-mode sigmoid probability thresholded with dataset eval threshold"
+
+    def get_threshold_mode(self) -> str:
+        return "threshold"
+
+    def build_model(self, model_config: dict, dataset_config: dict, device: torch.device) -> nn.Module:
+        repo = ROOT / "SChanger"
+        with repo_import_context(repo):
+            module = importlib.import_module("cd.SChanger")
+            net = module.SChanger(
+                num_classes=1,
+                input_channels=3,
+                c_list=[8 * 3, 8 * 4, 8 * 6, 8 * 8, 8 * 13, 8 * 15],
+                dropout=0.2,
+            )
+        return SChangerModule(net).to(device)
+
+    def load_checkpoint(self, model: nn.Module, checkpoint_path: Path, device: torch.device) -> None:
+        checkpoint = torch.load(checkpoint_path, map_location=device)
+        if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint:
+            state = checkpoint["model_state_dict"]
+            if any(str(key).startswith("trainer.") for key in state):
+                model.load_state_dict(state, strict=True)
+                return
+        elif isinstance(checkpoint, dict) and "state_dict" in checkpoint:
+            state = checkpoint["state_dict"]
+        elif isinstance(checkpoint, dict) and all(torch.is_tensor(v) for v in checkpoint.values()):
+            state = checkpoint
+        else:
+            raise RuntimeError(f"SChanger checkpoint {checkpoint_path} has no recognized state dict.")
+        model.net.load_state_dict(state, strict=True)
+
+    def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
+        target = batch[2].to(device, non_blocking=True).float()
+        output = raw_output
+        if output.ndim != 4:
+            raise RuntimeError(f"SChanger training expected [B,C,H,W] output, got {tuple(output.shape)}.")
+        total = torch.zeros((), device=device)
+        for idx in range(output.shape[1]):
+            total = total + F.binary_cross_entropy_with_logits(output[:, idx:idx + 1], target)
+        loss = total / output.shape[1]
+        return {"loss": loss, "deep_supervision_bce": loss.detach()}
+
+
+class Change3DBCDModule(nn.Module):
+    def __init__(self, trainer: nn.Module) -> None:
+        super().__init__()
+        self.trainer = trainer
+
+    def forward(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+        return self.trainer.update_bcd(a, b)
+
+
+class Change3DAdapter(TwoTensorLogitAdapter):
+    model_name = "change3d"
+    notes_or_failure_reason = "Change3D Trainer.update_bcd with X3D-L encoder and ChangeDecoder sigmoid output."
+    model_class_path = "Change3D/model/trainer.py:Trainer"
+    output_format = "one-channel sigmoid probability map [B, 1, H, W]"
+    checkpoint_format = "raw Trainer state dict, CD-Models model_state_dict, or upstream state_dict"
+    final_output_for_metrics = "update_bcd sigmoid probability thresholded with dataset eval threshold"
+
+    def get_threshold_mode(self) -> str:
+        return "threshold"
+
+    def build_model(self, model_config: dict, dataset_config: dict, device: torch.device) -> nn.Module:
+        repo = ROOT / "Change3D"
+        size = int(dataset_config.get("img_size", dataset_config.get("image_size", 256)))
+        pretrained = repo / "model" / "X3D_L.pyth"
+        args = SimpleNamespace(
+            dataset=str(dataset_config.get("name", "")).upper() + "_CD",
+            in_height=size,
+            in_width=size,
+            num_perception_frame=1,
+            num_class=1,
+            pretrained=str(pretrained) if pretrained.exists() else None,
+            batch_size=int(dataset_config.get("batch_size", 1)),
+            lr=float(model_config.get("lr", 0.0002)),
+            lr_mode="poly",
+            max_steps=1,
+            max_epochs=1,
+            step_loss=100,
+        )
+        with repo_import_context(repo):
+            module = importlib.import_module("model.trainer")
+            trainer = module.Trainer(args)
+        return Change3DBCDModule(trainer).to(device)
+
+    def load_checkpoint(self, model: nn.Module, checkpoint_path: Path, device: torch.device) -> None:
+        checkpoint = torch.load(checkpoint_path, map_location=device)
+        if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint:
+            state = checkpoint["model_state_dict"]
+        elif isinstance(checkpoint, dict) and "state_dict" in checkpoint:
+            state = checkpoint["state_dict"]
+        elif isinstance(checkpoint, dict) and all(torch.is_tensor(v) for v in checkpoint.values()):
+            state = checkpoint
+        else:
+            raise RuntimeError(f"Change3D checkpoint {checkpoint_path} has no recognized state dict.")
+        model.trainer.load_state_dict(state, strict=True)
+
+    def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
+        target = batch[2].to(device, non_blocking=True).float()
+        output = raw_output
+        if output.shape[-2:] != target.shape[-2:]:
+            output = F.interpolate(output, size=target.shape[-2:], mode="bilinear", align_corners=True)
+        bce = F.binary_cross_entropy(output.clamp(1e-6, 1 - 1e-6), target)
+        smooth = 1.0
+        intersection = torch.sum(output * target)
+        dice = 1.0 - ((2.0 * intersection + smooth) / (torch.sum(output) + torch.sum(target) + smooth))
+        loss = bce + dice
+        return {"loss": loss, "bce_loss": bce.detach(), "dice_loss": dice.detach()}
+
+
 _SUPPORTED = {
     "fc_ef": FCAdapter,
     "fc_siam_conc": FCAdapter,
     "fc_siam_diff": FCAdapter,
     "bit_cd": BITAdapter,
     "changeformer": ChangeFormerAdapter,
+    "change3d": Change3DAdapter,
     "siam_nestedunet": SiamNestedUNetAdapter,
     "stanet": STANetAdapter,
     "tinycd": TinyCDAdapter,
     "dsamnet": DSAMNetAdapter,
+    "dsifn": DSIFNAdapter,
+    "ifnet": DSIFNAdapter,
     "cgnet": CGNetAdapter,
     "hanet": HANetAdapter,
     "elgcnet": ELGCNetAdapter,
+    "schanger": SChangerAdapter,
 }
 
 
 _UNSUPPORTED_REASONS = {
     "bifa": "BiFA architecture/checkpoint adapter has not been verified yet.",
     "cdmamba": "CDMamba architecture/checkpoint adapter has not been verified yet.",
-    "change3d": "Change3D architecture/checkpoint adapter has not been verified yet.",
     "changemamba": "ChangeMamba requires MMEngine/VMamba evaluation adapter; not verified yet.",
     "changer": "Changer requires Open-CD/MMEngine evaluation adapter; not verified yet.",
-    "dsifn": "DSIFN/IFNet VGG model adapter has not been verified yet.",
-    "ifnet": "IFNet VGG model adapter has not been verified yet.",
     "rsm_cd": "RSM-CD upstream initialization/runtime path is unresolved.",
-    "schanger": "SChanger architecture/checkpoint adapter has not been verified yet.",
 }
 
 
 def get_model_adapter(model_name: str) -> BaseModelAdapter:
     if model_name in _SUPPORTED:
         cls = _SUPPORTED[model_name]
-        return cls(model_name) if cls is FCAdapter else cls()
+        return cls(model_name) if cls in {FCAdapter, DSIFNAdapter} else cls()
     return UnsupportedAdapter(model_name, _UNSUPPORTED_REASONS.get(model_name, "No adapter registered."))

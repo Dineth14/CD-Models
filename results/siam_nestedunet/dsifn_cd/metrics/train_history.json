@@ -1,0 +1,34 @@
+[
+  {
+    "epoch": 2,
+    "loss": NaN,
+    "lr": 0.00015,
+    "main_loss": NaN,
+    "timestamp": "2026-06-29T15:18:27.864749+00:00",
+    "train_loss": NaN
+  },
+  {
+    "epoch": 3,
+    "loss": NaN,
+    "lr": 0.00015,
+    "main_loss": NaN,
+    "timestamp": "2026-06-29T15:23:41.470248+00:00",
+    "train_loss": NaN
+  },
+  {
+    "epoch": 4,
+    "loss": NaN,
+    "lr": 0.00015,
+    "main_loss": NaN,
+    "timestamp": "2026-06-29T15:27:20.275995+00:00",
+    "train_loss": NaN
+  },
+  {
+    "epoch": 5,
+    "loss": NaN,
+    "lr": 0.00015,
+    "main_loss": NaN,
+    "timestamp": "2026-06-29T15:30:45.123838+00:00",
+    "train_loss": NaN
+  }
+]

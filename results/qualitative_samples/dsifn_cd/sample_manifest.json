@@ -1,0 +1,211 @@
+{
+  "dataset": "dsifn_cd",
+  "requested_count": 20,
+  "samples": [
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/23.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/23.jpg",
+      "boundary_density": 0.0290069580078125,
+      "changed_ratio": 0.1529083251953125,
+      "index": 16,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/23.tif",
+      "rank": 1,
+      "sample_id": "23"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/39.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/39.jpg",
+      "boundary_density": 0.028167724609375,
+      "changed_ratio": 0.2211761474609375,
+      "index": 33,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/39.tif",
+      "rank": 2,
+      "sample_id": "39"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/11.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/11.jpg",
+      "boundary_density": 0.027984619140625,
+      "changed_ratio": 0.1053466796875,
+      "index": 3,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/11.tif",
+      "rank": 3,
+      "sample_id": "11"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/16.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/16.jpg",
+      "boundary_density": 0.0279693603515625,
+      "changed_ratio": 0.2841644287109375,
+      "index": 8,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/16.tif",
+      "rank": 4,
+      "sample_id": "16"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/4.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/4.jpg",
+      "boundary_density": 0.0269012451171875,
+      "changed_ratio": 0.3106842041015625,
+      "index": 34,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/4.tif",
+      "rank": 5,
+      "sample_id": "4"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/17.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/17.jpg",
+      "boundary_density": 0.02581787109375,
+      "changed_ratio": 0.2589263916015625,
+      "index": 9,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/17.tif",
+      "rank": 6,
+      "sample_id": "17"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/12.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/12.jpg",
+      "boundary_density": 0.02410888671875,
+      "changed_ratio": 0.6175994873046875,
+      "index": 4,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/12.tif",
+      "rank": 7,
+      "sample_id": "12"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/22.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/22.jpg",
+      "boundary_density": 0.024078369140625,
+      "changed_ratio": 0.13519287109375,
+      "index": 15,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/22.tif",
+      "rank": 8,
+      "sample_id": "22"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/38.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/38.jpg",
+      "boundary_density": 0.0221405029296875,
+      "changed_ratio": 0.09912109375,
+      "index": 32,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/38.tif",
+      "rank": 9,
+      "sample_id": "38"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/3.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/3.jpg",
+      "boundary_density": 0.0210113525390625,
+      "changed_ratio": 0.0766448974609375,
+      "index": 23,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/3.tif",
+      "rank": 10,
+      "sample_id": "3"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/15.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/15.jpg",
+      "boundary_density": 0.020751953125,
+      "changed_ratio": 0.1759490966796875,
+      "index": 7,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/15.tif",
+      "rank": 11,
+      "sample_id": "15"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/31.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/31.jpg",
+      "boundary_density": 0.0204925537109375,
+      "changed_ratio": 0.119659423828125,
+      "index": 25,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/31.tif",
+      "rank": 12,
+      "sample_id": "31"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/21.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/21.jpg",
+      "boundary_density": 0.0200042724609375,
+      "changed_ratio": 0.14752197265625,
+      "index": 14,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/21.tif",
+      "rank": 13,
+      "sample_id": "21"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/24.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/24.jpg",
+      "boundary_density": 0.0199127197265625,
+      "changed_ratio": 0.078125,
+      "index": 17,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/24.tif",
+      "rank": 14,
+      "sample_id": "24"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/6.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/6.jpg",
+      "boundary_density": 0.0196685791015625,
+      "changed_ratio": 0.2819061279296875,
+      "index": 44,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/6.tif",
+      "rank": 15,
+      "sample_id": "6"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/8.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/8.jpg",
+      "boundary_density": 0.01953125,
+      "changed_ratio": 0.1125640869140625,
+      "index": 46,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/8.tif",
+      "rank": 16,
+      "sample_id": "8"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/47.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/47.jpg",
+      "boundary_density": 0.019287109375,
+      "changed_ratio": 0.2016143798828125,
+      "index": 42,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/47.tif",
+      "rank": 17,
+      "sample_id": "47"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/30.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/30.jpg",
+      "boundary_density": 0.01904296875,
+      "changed_ratio": 0.0953369140625,
+      "index": 24,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/30.tif",
+      "rank": 18,
+      "sample_id": "30"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/37.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/37.jpg",
+      "boundary_density": 0.018829345703125,
+      "changed_ratio": 0.06201171875,
+      "index": 31,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/37.tif",
+      "rank": 19,
+      "sample_id": "37"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t1/5.jpg",
+      "b_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/t2/5.jpg",
+      "boundary_density": 0.0177001953125,
+      "changed_ratio": 0.313018798828125,
+      "index": 43,
+      "mask_path": "/new-home/buddhiw/Datasets/DSIFN-CD/DSIFN/test/mask/5.tif",
+      "rank": 20,
+      "sample_id": "5"
+    }
+  ],
+  "seed": 3407,
+  "selected_count": 20,
+  "selection_rule": "non-empty mask, changed_ratio < 0.85, positive boundary density, sorted deterministically",
+  "split": "test",
+  "total_test_samples": 48
+}

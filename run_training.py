@@ -27,6 +27,10 @@ from utils.results_writer import append_to_comparison_table
 ROOT = Path(__file__).resolve().parent
 SKIP_EXIT_CODE = 75
 WILDFIRE_ONLY_MODELS = set()
+GLOBAL_DATASET_EXCLUSIONS = {
+    "kate_cd": "KATE-CD training is disabled for the current benchmark sweep.",
+    "levir_cd": "Use levir_cd_test_as_val instead of the standard LEVIR-CD split.",
+}
 DATASET_EXCLUSIONS = {
     "tinycd": {"wildfire_s2"},
 }
@@ -94,6 +98,10 @@ def main() -> int:
             root_ok, root_note = dataset_roots[dataset]
             if not root_ok:
                 print(f"[SKIP] {model}/{dataset}: dataset root is not available ({root_note}).", flush=True)
+                rows.append((model, dataset, "skipped"))
+                continue
+            if dataset in GLOBAL_DATASET_EXCLUSIONS:
+                print(f"[SKIP] {model}/{dataset}: {GLOBAL_DATASET_EXCLUSIONS[dataset]}", flush=True)
                 rows.append((model, dataset, "skipped"))
                 continue
             if model in WILDFIRE_ONLY_MODELS and dataset != "wildfire_s2":

@@ -1,0 +1,11 @@
+[
+  {
+    "cross_entropy": NaN,
+    "dice_loss": NaN,
+    "epoch": 1,
+    "loss": NaN,
+    "lr": 9.999383162408304e-05,
+    "timestamp": "2026-06-29T15:06:41.195286+00:00",
+    "train_loss": NaN
+  }
+]

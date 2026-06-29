@@ -135,8 +135,25 @@ def _dataset_ready(dataset_name: str, return_format: str = "tuple", dry_run: boo
 def _run_logged(cmd: list[str], cwd: Path, env: dict, stdout_path: Path, stderr_path: Path) -> int:
     stdout_path.parent.mkdir(parents=True, exist_ok=True)
     stderr_path.parent.mkdir(parents=True, exist_ok=True)
+    visible = env.get("CUDA_VISIBLE_DEVICES")
+    if visible:
+        print(_gpu_mapping_message(env))
     with stdout_path.open("w", encoding="utf-8") as stdout, stderr_path.open("w", encoding="utf-8") as stderr:
         return subprocess.run(cmd, cwd=cwd, env=env, stdout=stdout, stderr=stderr, check=False).returncode
+
+
+def _gpu_mapping_message(env: dict) -> str:
+    visible = env.get("CUDA_VISIBLE_DEVICES")
+    if not visible:
+        return "[GPU] CUDA_VISIBLE_DEVICES is not set; child process sees all physical GPUs."
+    visible_list = [item.strip() for item in visible.split(",") if item.strip()]
+    mapping = ", ".join(f"cuda:{idx}->physical:{gpu}" for idx, gpu in enumerate(visible_list))
+    return f"[GPU] CUDA_VISIBLE_DEVICES={visible} ({mapping})"
+
+
+def _print_train_command(cwd: Path, cmd: list[str], env: dict) -> None:
+    print(_gpu_mapping_message(env))
+    print("[TRAIN]", cwd, " ".join(cmd))
 
 
 def _evaluate(model_name: str, dataset: str, gpu: str, dry_run: bool) -> int:
@@ -435,7 +452,9 @@ def _existing_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
     workdir_rel, default_cmd = EXISTING_LEGACY[model_name]
     workdir = ROOT / workdir_rel
     env = os.environ.copy()
+    env["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
     env["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
+    child_gpu = "0"
     env["CD_MODELS_DATASET_ROOT"] = dataset_cfg["data_root"]
     env["CD_MODELS_DSIFN_ROOT"] = dataset_cfg["data_root"]
     env["CD_MODELS_DATASET_NAME"] = dataset_cfg["name"]
@@ -450,7 +469,7 @@ def _existing_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
             _model_config(model_name),
             prepare_view=not args.dry_run,
         )
-        return workdir, [sys.executable, "train_cd.py", "--config", str(config_path), "--phase", "train", "--gpu_ids", str(args.gpu)], env
+        return workdir, [sys.executable, "train_cd.py", "--config", str(config_path), "--phase", "train", "--gpu_ids", child_gpu], env
     if model_name in MAIN_CD_TRAINERS:
         from utils.legacy_config_writer import prepare_legacy_list_view
 
@@ -478,7 +497,7 @@ def _existing_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
             sys.executable,
             "main_cd.py",
             "--gpu_ids",
-            str(args.gpu),
+            child_gpu,
             "--project_name",
             project,
             "--data_name",
@@ -518,6 +537,12 @@ def _existing_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
 
 
 def run_existing_model(model_name: str, args: argparse.Namespace) -> int:
+    from utils.model_adapters import get_model_adapter
+    from utils.unified_trainer import train_with_adapter
+
+    adapter = get_model_adapter(model_name)
+    if adapter.supports_unified_training:
+        return train_with_adapter(model_name, args)
     dataset_cfg = _dataset_ready(args.dataset, return_format="legacy", dry_run=args.dry_run)
     workdir_rel, cmd = EXISTING_LEGACY[model_name]
     workdir, cmd, env = _existing_train_command(model_name, dataset_cfg, args)
@@ -527,7 +552,7 @@ def run_existing_model(model_name: str, args: argparse.Namespace) -> int:
             f"{workdir_rel} yet."
         )
         return 0 if args.dry_run else SKIP_EXIT_CODE
-    print("[TRAIN]", workdir, " ".join(cmd))
+    _print_train_command(workdir, cmd, env)
     if args.dry_run:
         return _evaluate(model_name, args.dataset, args.gpu, dry_run=True)
     code = 0
@@ -541,6 +566,12 @@ def run_existing_model(model_name: str, args: argparse.Namespace) -> int:
 
 
 def run_external_model(model_name: str, args: argparse.Namespace) -> int:
+    from utils.model_adapters import get_model_adapter
+    from utils.unified_trainer import train_with_adapter
+
+    adapter = get_model_adapter(model_name)
+    if adapter.supports_unified_training:
+        return train_with_adapter(model_name, args)
     cfg = _dataset_ready(args.dataset, return_format="tuple", dry_run=args.dry_run)
     repo_rel, repo_url = NEW_REPOS[model_name]
     repo = ROOT / repo_rel
@@ -564,9 +595,9 @@ def run_external_model(model_name: str, args: argparse.Namespace) -> int:
         print(f"[SKIP] {model_name}/{args.dataset}: repo-specific train command wiring is not implemented yet.")
         return 0 if args.dry_run else SKIP_EXIT_CODE
     if args.dry_run or args.eval_only:
-        print("[TRAIN]", train_cwd, " ".join(train_cmd))
+        _print_train_command(train_cwd, train_cmd, train_env)
         return _evaluate(model_name, args.dataset, args.gpu, dry_run=args.dry_run)
-    print("[TRAIN]", train_cwd, " ".join(train_cmd))
+    _print_train_command(train_cwd, train_cmd, train_env)
     log_dir = ROOT / "results" / model_name / cfg["name"] / "logs"
     code = _run_logged(train_cmd, train_cwd, train_env, log_dir / "train_stdout.log", log_dir / "train_stderr.log")
     if code == 0 and model_name not in {"fc_ef", "fc_siam_conc", "fc_siam_diff"}:
@@ -594,9 +625,9 @@ def run_smoke_test(model_name: str, args: argparse.Namespace) -> int:
     print(f"[SMOKE] Batch sample: name={name} A={tuple(a.shape)} B={tuple(b.shape)} mask={tuple(mask.shape)}")
     adapter = get_model_adapter(model_name)
     if adapter.supports_inprocess_eval:
-        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        device = torch.device(f"cuda:{int(args.gpu)}" if torch.cuda.is_available() else "cpu")
         if device.type == "cuda":
-            torch.cuda.set_device(int(args.gpu))
+            torch.cuda.set_device(device)
         model = adapter.build_model(load_model_config(model_name), cfg, device)
         ckpt = ROOT / "results" / model_name / cfg["name"] / "checkpoints" / "best_model.pth"
         if ckpt.exists():
@@ -604,8 +635,18 @@ def run_smoke_test(model_name: str, args: argparse.Namespace) -> int:
             print(f"[SMOKE] Loaded checkpoint: {ckpt}")
         else:
             print(f"[SMOKE] No checkpoint found at {ckpt}; validating construction and forward pass only.")
-        model.eval()
         batch = (a.unsqueeze(0), b.unsqueeze(0), mask.unsqueeze(0), [name])
+        train_step = None
+        if adapter.supports_unified_training:
+            model.train()
+            optimizer = adapter.build_optimizer(model, load_model_config(model_name))
+            optimizer.zero_grad(set_to_none=True)
+            raw_train = adapter.forward(model, batch, device)
+            loss_dict = adapter.compute_loss(raw_train, batch, load_model_config(model_name), cfg, device)
+            loss_dict["loss"].backward()
+            optimizer.step()
+            train_step = {key: float(value.detach().cpu().item()) for key, value in loss_dict.items()}
+        model.eval()
         with torch.inference_mode():
             raw = adapter.forward(model, batch, device)
         normalized = adapter.normalize_output(raw, batch, cfg)
@@ -625,7 +666,7 @@ def run_smoke_test(model_name: str, args: argparse.Namespace) -> int:
             f"[SMOKE] PASS {model_name}/{cfg['name']} adapter={adapter.model_class_path} "
             f"output={tuple(normalized.metric_tensor.shape)} params_m={params['params_m']:.3f} "
             f"flops_g={None if flops is None else flops.get('flops_g')} "
-            f"manifest_samples={manifest.get('selected_count')} metrics={metrics.compute()}"
+            f"manifest_samples={manifest.get('selected_count')} train_step={train_step} metrics={metrics.compute()}"
         )
         return 0
     args.dry_run = True
@@ -647,7 +688,9 @@ def _external_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
     from utils.legacy_config_writer import prepare_legacy_list_view
 
     env = os.environ.copy()
+    env["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
     env["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
+    child_gpu = "0"
     model_cfg = _model_config(model_name)
     out_dir = ROOT / "results" / model_name / dataset_cfg["name"]
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -669,7 +712,7 @@ def _external_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
             "--num_workers",
             str(int(dataset_cfg.get("num_workers", 4))),
             "--gpu_id",
-            str(args.gpu),
+            child_gpu,
             "--train1_dir",
             str(train_root / dataset_cfg.get("image_a_folder", "A")),
             "--train2_dir",
@@ -706,7 +749,7 @@ def _external_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
             "--trainsize",
             str(int(dataset_cfg.get("img_size", 256))),
             "--gpu_id",
-            str(args.gpu),
+            child_gpu,
             "--data_name",
             dataset_cfg["name"],
             "--model_name",
@@ -731,7 +774,21 @@ def _external_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
     if model_name == "tinycd":
         repo = ROOT / "model_repos" / "Tiny_model_4_CD"
         view = ROOT / "generated_dataset_views" / dataset_cfg["name"] / "tinycd" if args.dry_run else _prepare_tinycd_view(dataset_cfg)
-        return [sys.executable, "training.py", "--datapath", str(view), "--log-path", str(out_dir / "logs"), "--gpu-id", str(args.gpu)], env, repo
+        cmd = [
+            sys.executable,
+            "training.py",
+            "--datapath",
+            str(view),
+            "--log-path",
+            str(out_dir / "logs"),
+            "--gpu-id",
+            child_gpu,
+            "--batch-size",
+            str(int(args.batch_size or dataset_cfg.get("batch_size", 8))),
+            "--epochs",
+            str(int(args.epochs or model_cfg.get("num_epochs", 100))),
+        ]
+        return cmd, env, repo
     if model_name == "changer":
         repo = ROOT / "model_repos" / "open-cd"
         view = (
@@ -793,7 +850,7 @@ def _external_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
             "--dataset",
             dataset_cfg["name"],
             "--gpu",
-            str(args.gpu),
+            child_gpu,
         ]
         if args.epochs is not None:
             cmd.extend(["--epochs", str(args.epochs)])
@@ -823,7 +880,7 @@ def _external_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
             sys.executable,
             "main_cd.py",
             "--gpu_ids",
-            str(args.gpu),
+            child_gpu,
             "--project_name",
             f"{dataset_cfg['name']}-train-{model_name}",
             "--data_name",

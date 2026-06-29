@@ -1,0 +1,24 @@
+[
+  {
+    "best_val_epoch_or_iter_so_far": 1,
+    "best_val_f1_so_far": 0.7586941581339651,
+    "checkpoint_path": "/new-home/buddhiw/CD-Models/results/dsamnet/dsifn_cd/checkpoints/best_model.pth",
+    "diagnostic_test_f1": null,
+    "diagnostic_test_iou": null,
+    "epoch": 1,
+    "train_loss": 1.5401490680376688,
+    "val_bf1": 0.20999508058553246,
+    "val_f1": 0.7586941581339651,
+    "val_gt_positive_ratio": 0.3246535806094899,
+    "val_iou": 0.6112064734779901,
+    "val_mean_prob": null,
+    "val_miou": 0.6863490507693861,
+    "val_oa": 0.8265329697552846,
+    "val_precision": 0.6917567767409273,
+    "val_pred_positive_ratio": 0.39421436085420497,
+    "val_recall": 0.8399736577601703,
+    "val_test_f1_gap": null,
+    "val_test_iou_gap": null,
+    "val_threshold": 0.05
+  }
+]

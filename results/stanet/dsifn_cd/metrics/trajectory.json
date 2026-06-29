@@ -1,0 +1,24 @@
+[
+  {
+    "best_val_epoch_or_iter_so_far": 1,
+    "best_val_f1_so_far": 0.7153079055783463,
+    "checkpoint_path": "/new-home/buddhiw/CD-Models/results/stanet/dsifn_cd/checkpoints/best_model.pth",
+    "diagnostic_test_f1": null,
+    "diagnostic_test_iou": null,
+    "epoch": 1,
+    "train_loss": 1.4965462067392137,
+    "val_bf1": 0.21650130711031187,
+    "val_f1": 0.7153079055783463,
+    "val_gt_positive_ratio": 0.3246535806094899,
+    "val_iou": 0.5567932709057772,
+    "val_mean_prob": null,
+    "val_miou": 0.6607533149700413,
+    "val_oa": 0.8183937521541815,
+    "val_precision": 0.728327375531219,
+    "val_pred_positive_ratio": 0.3132505080279182,
+    "val_recall": 0.7027457389118528,
+    "val_test_f1_gap": null,
+    "val_test_iou_gap": null,
+    "val_threshold": 0.05
+  }
+]

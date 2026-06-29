@@ -1,0 +1,2 @@
+epoch,train_loss,val_threshold,val_f1,val_iou,val_miou,val_precision,val_recall,val_oa,val_bf1,val_gt_positive_ratio,val_pred_positive_ratio,val_mean_prob,diagnostic_test_f1,diagnostic_test_iou,val_test_f1_gap,val_test_iou_gap,best_val_f1_so_far,best_val_epoch_or_iter_so_far,checkpoint_path
+1,nan,0.5,0.0,0.0,0.3376732096952549,0.0,0.0,0.6753464193905098,0.0,0.3246535806094899,0.0,nan,,,,,0.0,1,/new-home/buddhiw/CD-Models/results/hanet/dsifn_cd/checkpoints/best_model.pth
