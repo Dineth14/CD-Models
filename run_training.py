@@ -49,6 +49,9 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--dataset", required=True, choices=datasets + ["all"])
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--eval-only", action="store_true")
+    parser.add_argument("--epochs", type=int, default=None)
+    parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--lr", type=float, default=None)
     parser.add_argument("--gpu", default="0")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
@@ -116,8 +119,16 @@ def main() -> int:
                 cmd.append("--resume")
             if args.eval_only:
                 cmd.append("--eval-only")
+            if args.epochs is not None:
+                cmd.extend(["--epochs", str(args.epochs)])
+            if args.batch_size is not None:
+                cmd.extend(["--batch-size", str(args.batch_size)])
+            if args.lr is not None:
+                cmd.extend(["--lr", str(args.lr)])
             if args.dry_run:
                 cmd.append("--dry-run")
+            if args.force:
+                cmd.append("--force")
 
             start = datetime.now(timezone.utc)
             print("[RUN]", model, dataset, " ".join(cmd), flush=True)

@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import torch
+
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -66,12 +68,16 @@ EXTERNAL_TRAINABLE = {"dsamnet", "cgnet", "hanet", "tinycd"}
 def parse_args(model_name: str) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=f"Train/evaluate {model_name} on a cd-models dataset.")
     parser.add_argument("--dataset", default="wildfire_s2")
+    parser.add_argument("--epochs", type=int, default=None)
+    parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--lr", type=float, default=None)
     parser.add_argument("--gpu", default="0")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--eval-only", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--smoke-test", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--output-dir", default=None)
     parser.add_argument("--model", default=model_name, help="Variant selector used by FC-Siam wrappers.")
     return parser.parse_args()
 
@@ -126,12 +132,64 @@ def _dataset_ready(dataset_name: str, return_format: str = "tuple", dry_run: boo
     return cfg
 
 
+def _run_logged(cmd: list[str], cwd: Path, env: dict, stdout_path: Path, stderr_path: Path) -> int:
+    stdout_path.parent.mkdir(parents=True, exist_ok=True)
+    stderr_path.parent.mkdir(parents=True, exist_ok=True)
+    with stdout_path.open("w", encoding="utf-8") as stdout, stderr_path.open("w", encoding="utf-8") as stderr:
+        return subprocess.run(cmd, cwd=cwd, env=env, stdout=stdout, stderr=stderr, check=False).returncode
+
+
 def _evaluate(model_name: str, dataset: str, gpu: str, dry_run: bool) -> int:
     cmd = [sys.executable, str(ROOT / "evaluate.py"), "--model", model_name, "--dataset", dataset, "--gpu", gpu]
     print("[EVAL]", " ".join(cmd))
     if dry_run:
         return 0
-    return subprocess.run(cmd, cwd=ROOT, check=False).returncode
+    log_dir = ROOT / "results" / model_name / dataset / "logs"
+    return _run_logged(cmd, ROOT, os.environ.copy(), log_dir / "eval_stdout.log", log_dir / "eval_stderr.log")
+
+
+def _canonicalize_checkpoints(model_name: str, dataset_name: str) -> None:
+    out_dir = ROOT / "results" / model_name / dataset_name
+    ckpt_dir = out_dir / "checkpoints"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    best_out = ckpt_dir / "best_model.pth"
+    latest_out = ckpt_dir / "latest.pth"
+    if best_out.exists():
+        return
+    patterns = [
+        "**/best_model.pth",
+        "**/best_ckpt.pth",
+        "**/best_ckpt.pt",
+        "**/*best*.pth",
+        "**/*best*.pt",
+        "**/*_best_iou.pth",
+        "**/netCD_epoch_*.pth",
+        "**/*.pth",
+        "**/*.pt",
+    ]
+    candidates: list[Path] = []
+    for pattern in patterns:
+        for path in sorted(out_dir.glob(pattern)):
+            if path.is_file() and path.resolve() != best_out.resolve():
+                candidates.append(path)
+        if candidates:
+            break
+    if not candidates:
+        raise FileNotFoundError(
+            f"Training completed for {model_name}/{dataset_name}, but no checkpoint file was found under {out_dir}."
+        )
+    source = candidates[-1]
+    shutil.copy2(source, best_out)
+    if not latest_out.exists():
+        shutil.copy2(source, latest_out)
+    metadata = {
+        "model": model_name,
+        "dataset": dataset_name,
+        "canonical_best_model": str(best_out),
+        "source_checkpoint": str(source),
+        "source_checkpoint_name": source.name,
+    }
+    (ckpt_dir / "checkpoint_metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
 
 
 def _model_config(model_name: str) -> dict:
@@ -474,8 +532,10 @@ def run_existing_model(model_name: str, args: argparse.Namespace) -> int:
         return _evaluate(model_name, args.dataset, args.gpu, dry_run=True)
     code = 0
     if not args.eval_only:
-        code = subprocess.run(cmd, cwd=workdir, env=env, check=False).returncode
+        log_dir = ROOT / "results" / model_name / dataset_cfg["name"] / "logs"
+        code = _run_logged(cmd, workdir, env, log_dir / "train_stdout.log", log_dir / "train_stderr.log")
     if code == 0:
+        _canonicalize_checkpoints(model_name, dataset_cfg["name"])
         code = _evaluate(model_name, args.dataset, args.gpu, dry_run=False)
     return code
 
@@ -507,12 +567,21 @@ def run_external_model(model_name: str, args: argparse.Namespace) -> int:
         print("[TRAIN]", train_cwd, " ".join(train_cmd))
         return _evaluate(model_name, args.dataset, args.gpu, dry_run=args.dry_run)
     print("[TRAIN]", train_cwd, " ".join(train_cmd))
-    return subprocess.run(train_cmd, cwd=train_cwd, env=train_env, check=False).returncode
+    log_dir = ROOT / "results" / model_name / cfg["name"] / "logs"
+    code = _run_logged(train_cmd, train_cwd, train_env, log_dir / "train_stdout.log", log_dir / "train_stderr.log")
+    if code == 0 and model_name not in {"fc_ef", "fc_siam_conc", "fc_siam_diff"}:
+        _canonicalize_checkpoints(model_name, cfg["name"])
+        code = _evaluate(model_name, args.dataset, args.gpu, dry_run=False)
+    return code
 
 
 def run_smoke_test(model_name: str, args: argparse.Namespace) -> int:
     from datasets.cd_dataset import CDDataset
-    from utils.config_loader import load_dataset_config
+    from utils.config_loader import load_dataset_config, load_model_config
+    from utils.metrics import BinaryMetrics
+    from utils.model_adapters import get_model_adapter
+    from utils.profiling import count_flops, count_parameters
+    from utils.qualitative import safe_sample_id, save_binary_prediction, save_probability_map, select_or_load_manifest
 
     cfg = load_dataset_config(args.dataset)
     root = Path(cfg["data_root"])
@@ -520,9 +589,45 @@ def run_smoke_test(model_name: str, args: argparse.Namespace) -> int:
     print(f"[SMOKE] Dataset root exists: {root.is_dir()} -> {root}")
     if not root.is_dir():
         return 1
-    ds = CDDataset(root, "train", cfg=cfg, return_format="tuple")
+    ds = CDDataset(root, "test", cfg=cfg, return_format="tuple")
     a, b, mask, name = ds[0]
     print(f"[SMOKE] Batch sample: name={name} A={tuple(a.shape)} B={tuple(b.shape)} mask={tuple(mask.shape)}")
+    adapter = get_model_adapter(model_name)
+    if adapter.supports_inprocess_eval:
+        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        if device.type == "cuda":
+            torch.cuda.set_device(int(args.gpu))
+        model = adapter.build_model(load_model_config(model_name), cfg, device)
+        ckpt = ROOT / "results" / model_name / cfg["name"] / "checkpoints" / "best_model.pth"
+        if ckpt.exists():
+            adapter.load_checkpoint(model, ckpt, device)
+            print(f"[SMOKE] Loaded checkpoint: {ckpt}")
+        else:
+            print(f"[SMOKE] No checkpoint found at {ckpt}; validating construction and forward pass only.")
+        model.eval()
+        batch = (a.unsqueeze(0), b.unsqueeze(0), mask.unsqueeze(0), [name])
+        with torch.inference_mode():
+            raw = adapter.forward(model, batch, device)
+        normalized = adapter.normalize_output(raw, batch, cfg)
+        metrics = BinaryMetrics(threshold=float(cfg.get("eval", {}).get("threshold", 0.5)))
+        metrics.update(normalized.metric_tensor, mask.unsqueeze(0))
+        params = count_parameters(model)
+        flops = None
+        if adapter.supports_flops:
+            flops = count_flops(model, lambda: adapter.get_dummy_inputs(cfg, device), device)
+        manifest = select_or_load_manifest(cfg)
+        smoke_dir = ROOT / "results" / model_name / cfg["name"] / "smoke_test"
+        clean_id = safe_sample_id(str(name))
+        save_binary_prediction(normalized.binary[0], smoke_dir / f"{clean_id}_pred.png")
+        if normalized.score is not None:
+            save_probability_map(normalized.score[0], smoke_dir / f"{clean_id}_prob.png")
+        print(
+            f"[SMOKE] PASS {model_name}/{cfg['name']} adapter={adapter.model_class_path} "
+            f"output={tuple(normalized.metric_tensor.shape)} params_m={params['params_m']:.3f} "
+            f"flops_g={None if flops is None else flops.get('flops_g')} "
+            f"manifest_samples={manifest.get('selected_count')} metrics={metrics.compute()}"
+        )
+        return 0
     args.dry_run = True
     if model_name in EXISTING_LEGACY:
         workdir, cmd, _ = _existing_train_command(model_name, cfg, args)
@@ -532,8 +637,10 @@ def run_smoke_test(model_name: str, args: argparse.Namespace) -> int:
         print(f"[SMOKE] Command construction OK: cwd={workdir} cmd={' '.join(cmd)}")
     else:
         print("[SMOKE] Command construction reports this adapter is not wired yet.")
-    print(f"[SMOKE] PASS - dataset/input validation complete for {model_name} on {args.dataset}")
-    return 0
+    print(
+        f"[SMOKE-UNAVAILABLE] {model_name}/{args.dataset}: {adapter.notes_or_failure_reason}"
+    )
+    return 1
 
 
 def _external_train_command(model_name: str, dataset_cfg: dict, args: argparse.Namespace) -> tuple[list[str], dict, Path]:
@@ -678,7 +785,7 @@ def _external_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
         ]
         return cmd, env, changedetection
     if model_name in {"fc_ef", "fc_siam_conc", "fc_siam_diff"}:
-        return [
+        cmd = [
             sys.executable,
             str(ROOT / "train" / "fc_adapter.py"),
             "--model",
@@ -687,7 +794,22 @@ def _external_train_command(model_name: str, dataset_cfg: dict, args: argparse.N
             dataset_cfg["name"],
             "--gpu",
             str(args.gpu),
-        ], env, ROOT
+        ]
+        if args.epochs is not None:
+            cmd.extend(["--epochs", str(args.epochs)])
+        if args.batch_size is not None:
+            cmd.extend(["--batch-size", str(args.batch_size)])
+        if args.lr is not None:
+            cmd.extend(["--lr", str(args.lr)])
+        if args.resume:
+            cmd.append("--resume")
+        if args.eval_only:
+            cmd.append("--eval-only")
+        if args.force:
+            cmd.append("--force")
+        if args.output_dir:
+            cmd.extend(["--output-dir", args.output_dir])
+        return cmd, env, ROOT
     if model_name == "elgcnet":
         repo = ROOT / "model_repos" / "elgcnet"
         view = (

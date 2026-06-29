@@ -1,0 +1,211 @@
+{
+  "dataset": "levir_cd",
+  "requested_count": 20,
+  "samples": [
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_968_y0000_x0000.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_968_y0000_x0000.png",
+      "boundary_density": 0.0666961669921875,
+      "changed_ratio": 0.4698333740234375,
+      "index": 5280,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_968_y0000_x0000.png",
+      "rank": 1,
+      "sample_id": "train_968_y0000_x0000"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_650_y0512_x0768.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_650_y0512_x0768.png",
+      "boundary_density": 0.064666748046875,
+      "changed_ratio": 0.3434600830078125,
+      "index": 203,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_650_y0512_x0768.png",
+      "rank": 2,
+      "sample_id": "train_650_y0512_x0768"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_650_y0512_x0512.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_650_y0512_x0512.png",
+      "boundary_density": 0.063720703125,
+      "changed_ratio": 0.366180419921875,
+      "index": 202,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_650_y0512_x0512.png",
+      "rank": 3,
+      "sample_id": "train_650_y0512_x0512"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_798_y0512_x0512.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_798_y0512_x0512.png",
+      "boundary_density": 0.0623931884765625,
+      "changed_ratio": 0.3083038330078125,
+      "index": 2570,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_798_y0512_x0512.png",
+      "rank": 4,
+      "sample_id": "train_798_y0512_x0512"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_650_y0256_x0512.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_650_y0256_x0512.png",
+      "boundary_density": 0.0618743896484375,
+      "changed_ratio": 0.337677001953125,
+      "index": 198,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_650_y0256_x0512.png",
+      "rank": 5,
+      "sample_id": "train_650_y0256_x0512"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_645_y0768_x0512.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_645_y0768_x0512.png",
+      "boundary_density": 0.0601959228515625,
+      "changed_ratio": 0.3440704345703125,
+      "index": 126,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_645_y0768_x0512.png",
+      "rank": 6,
+      "sample_id": "train_645_y0768_x0512"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_835_y0768_x0768.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_835_y0768_x0768.png",
+      "boundary_density": 0.0580291748046875,
+      "changed_ratio": 0.4112701416015625,
+      "index": 3167,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_835_y0768_x0768.png",
+      "rank": 7,
+      "sample_id": "train_835_y0768_x0768"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_667_y0768_x0256.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_667_y0768_x0256.png",
+      "boundary_density": 0.0575714111328125,
+      "changed_ratio": 0.2949981689453125,
+      "index": 477,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_667_y0768_x0256.png",
+      "rank": 8,
+      "sample_id": "train_667_y0768_x0256"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_950_y0768_x0000.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_950_y0768_x0000.png",
+      "boundary_density": 0.0574493408203125,
+      "changed_ratio": 0.5169677734375,
+      "index": 5004,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_950_y0768_x0000.png",
+      "rank": 9,
+      "sample_id": "train_950_y0768_x0000"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_739_y0512_x0000.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_739_y0512_x0000.png",
+      "boundary_density": 0.0569610595703125,
+      "changed_ratio": 0.3504638671875,
+      "index": 1624,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_739_y0512_x0000.png",
+      "rank": 10,
+      "sample_id": "train_739_y0512_x0000"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_950_y0768_x0256.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_950_y0768_x0256.png",
+      "boundary_density": 0.05694580078125,
+      "changed_ratio": 0.5349578857421875,
+      "index": 5005,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_950_y0768_x0256.png",
+      "rank": 11,
+      "sample_id": "train_950_y0768_x0256"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_950_y0768_x0768.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_950_y0768_x0768.png",
+      "boundary_density": 0.0563201904296875,
+      "changed_ratio": 0.468841552734375,
+      "index": 5007,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_950_y0768_x0768.png",
+      "rank": 12,
+      "sample_id": "train_950_y0768_x0768"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_924_y0256_x0768.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_924_y0256_x0768.png",
+      "boundary_density": 0.0562591552734375,
+      "changed_ratio": 0.3091888427734375,
+      "index": 4583,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_924_y0256_x0768.png",
+      "rank": 13,
+      "sample_id": "train_924_y0256_x0768"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_963_y0768_x0768.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_963_y0768_x0768.png",
+      "boundary_density": 0.05535888671875,
+      "changed_ratio": 0.387908935546875,
+      "index": 5215,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_963_y0768_x0768.png",
+      "rank": 14,
+      "sample_id": "train_963_y0768_x0768"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_687_y0256_x0256.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_687_y0256_x0256.png",
+      "boundary_density": 0.0537109375,
+      "changed_ratio": 0.345794677734375,
+      "index": 789,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_687_y0256_x0256.png",
+      "rank": 15,
+      "sample_id": "train_687_y0256_x0256"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_798_y0768_x0768.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_798_y0768_x0768.png",
+      "boundary_density": 0.0537109375,
+      "changed_ratio": 0.253326416015625,
+      "index": 2575,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_798_y0768_x0768.png",
+      "rank": 16,
+      "sample_id": "train_798_y0768_x0768"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_813_y0256_x0256.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_813_y0256_x0256.png",
+      "boundary_density": 0.0533294677734375,
+      "changed_ratio": 0.3428955078125,
+      "index": 2805,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_813_y0256_x0256.png",
+      "rank": 17,
+      "sample_id": "train_813_y0256_x0256"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_851_y0768_x0512.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_851_y0768_x0512.png",
+      "boundary_density": 0.053009033203125,
+      "changed_ratio": 0.3470458984375,
+      "index": 3422,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_851_y0768_x0512.png",
+      "rank": 18,
+      "sample_id": "train_851_y0768_x0512"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_798_y0768_x0512.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_798_y0768_x0512.png",
+      "boundary_density": 0.052703857421875,
+      "changed_ratio": 0.277801513671875,
+      "index": 2574,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_798_y0768_x0512.png",
+      "rank": 19,
+      "sample_id": "train_798_y0768_x0512"
+    },
+    {
+      "a_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/A/train_843_y0256_x0000.png",
+      "b_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/B/train_843_y0256_x0000.png",
+      "boundary_density": 0.052581787109375,
+      "changed_ratio": 0.3278656005859375,
+      "index": 3284,
+      "mask_path": "/new-home/buddhiw/Datasets/LEVIR-CD-plus-256/test/Mask/train_843_y0256_x0000.png",
+      "rank": 20,
+      "sample_id": "train_843_y0256_x0000"
+    }
+  ],
+  "seed": 3407,
+  "selected_count": 20,
+  "selection_rule": "non-empty mask, changed_ratio < 0.85, positive boundary density, sorted deterministically",
+  "split": "test",
+  "total_test_samples": 5568
+}

@@ -1,22 +1,37 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict
+from typing import Dict, Tuple
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 
 
-def _as_binary(preds: torch.Tensor, threshold: float) -> torch.Tensor:
+def normalize_binary_prediction(preds: torch.Tensor, threshold: float = 0.5) -> Tuple[torch.Tensor, torch.Tensor | None]:
+    """Return binary predictions and optional changed-class score maps.
+
+    Two-channel tensors are treated as class logits/log-probabilities and are
+    converted with argmax. One-channel floating tensors outside [0, 1] are
+    treated as logits and passed through sigmoid. Integer tensors are treated as
+    labels.
+    """
     if preds.ndim == 4 and preds.shape[1] == 2:
-        return torch.argmax(preds, dim=1, keepdim=True).float()
+        pred = torch.argmax(preds, dim=1, keepdim=True).float()
+        scores = torch.softmax(preds.float(), dim=1)[:, 1:2]
+        return pred, scores
     if preds.ndim == 3:
         preds = preds.unsqueeze(1)
     if preds.dtype.is_floating_point:
         if float(preds.min()) < 0.0 or float(preds.max()) > 1.0:
             preds = torch.sigmoid(preds)
-        return (preds >= threshold).float()
-    return (preds > 0).float()
+        return (preds >= threshold).float(), preds.float()
+    return (preds > 0).float(), None
+
+
+def _as_binary(preds: torch.Tensor, threshold: float) -> torch.Tensor:
+    pred, _ = normalize_binary_prediction(preds, threshold=threshold)
+    return pred
 
 
 def _target(mask: torch.Tensor) -> torch.Tensor:
@@ -58,10 +73,12 @@ class BinaryMetrics:
         recall_0 = self.tn / (self.tn + self.fp + eps)
         f1_0 = 2 * precision_0 * recall_0 / (precision_0 + recall_0 + eps)
         iou_0 = self.tn / (self.tn + self.fp + self.fn + eps)
+        miou = (iou + iou_0) / 2.0
         return {
             "threshold": self.threshold,
             "f1": f1,
             "iou": iou,
+            "miou": miou,
             "precision": precision,
             "recall": recall,
             "oa": oa,
@@ -72,6 +89,50 @@ class BinaryMetrics:
             "fp": float(self.fp),
             "fn": float(self.fn),
             "tn": float(self.tn),
+        }
+
+
+def _boundary_map(mask: torch.Tensor, radius: int) -> torch.Tensor:
+    mask = _target(mask).float()
+    if radius < 1:
+        radius = 1
+    k = 2 * radius + 1
+    eroded = -F.max_pool2d(-mask, kernel_size=k, stride=1, padding=radius)
+    return (mask - eroded).clamp(min=0.0, max=1.0).bool()
+
+
+@dataclass
+class BoundaryMetrics:
+    tolerance: int = 2
+    boundary_tp_pred: int = 0
+    boundary_total_pred: int = 0
+    boundary_tp_gt: int = 0
+    boundary_total_gt: int = 0
+
+    def update(self, preds: torch.Tensor, targets: torch.Tensor) -> None:
+        pred = _as_binary(preds.detach().cpu(), 0.5)
+        tgt = _target(targets.detach().cpu())
+        pred_b = _boundary_map(pred, radius=1)
+        tgt_b = _boundary_map(tgt, radius=1)
+        tol = max(int(self.tolerance), 1)
+        k = 2 * tol + 1
+        pred_match = F.max_pool2d(pred_b.float(), kernel_size=k, stride=1, padding=tol).bool()
+        tgt_match = F.max_pool2d(tgt_b.float(), kernel_size=k, stride=1, padding=tol).bool()
+        self.boundary_tp_pred += int((pred_b & tgt_match).sum().item())
+        self.boundary_total_pred += int(pred_b.sum().item())
+        self.boundary_tp_gt += int((tgt_b & pred_match).sum().item())
+        self.boundary_total_gt += int(tgt_b.sum().item())
+
+    def compute(self) -> Dict[str, float]:
+        eps = 1e-8
+        precision = self.boundary_tp_pred / (self.boundary_total_pred + eps)
+        recall = self.boundary_tp_gt / (self.boundary_total_gt + eps)
+        bf1 = 2 * precision * recall / (precision + recall + eps)
+        return {
+            "bf1": bf1,
+            "boundary_precision": precision,
+            "boundary_recall": recall,
+            "boundary_tolerance": int(self.tolerance),
         }
 
 
@@ -93,4 +154,3 @@ def compute_binary_cd_metrics(pred, target, threshold: float = 0.5, logits: bool
     if logits and pred_t.dtype.is_floating_point:
         pred_t = torch.sigmoid(pred_t)
     return compute_binary_metrics(pred_t, target_t, threshold=threshold)
-

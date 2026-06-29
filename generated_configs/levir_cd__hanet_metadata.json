@@ -12,7 +12,7 @@
   "batch_size": 8,
   "learning_rate": 0.0001,
   "loss_function": "hybrid",
-  "dataset_dir": "/new-home/buddhiw/CD-Models/generated_dataset_views/levir_cd/hanet/",
+  "dataset_dir": "/new-home/buddhiw/CD-Models/generated_dataset_views/levir_cd/hanet_matched/",
   "weight_dir": "/new-home/buddhiw/CD-Models/results/hanet/levir_cd/weights/",
   "Output_dir": "/new-home/buddhiw/CD-Models/results/hanet/levir_cd/outputs/",
   "log_dir": "/new-home/buddhiw/CD-Models/results/hanet/levir_cd/logs"

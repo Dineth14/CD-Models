@@ -1,1 +1,1 @@
-Model,Dataset,F1,IoU,OA,Precision,Recall,Kappa
+Model,Dataset,F1,IoU,mIoU,Precision,Recall,BF1,OA,Kappa,ParamsM,FLOPsG,FPS,GPUUtilMean,GPUMemPeakGB,BestEpoch

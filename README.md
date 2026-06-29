@@ -173,7 +173,7 @@ Every dataset below is a real YAML file under `configs/datasets/`. The harness e
 The current `results/` audit found no `results/*/*/metrics_test.json` files. `results/comparison_table.csv` exists but contains only the header:
 
 ```csv
-Model,Dataset,F1,IoU,OA,Precision,Recall,Kappa
+Model,Dataset,F1,IoU,mIoU,Precision,Recall,BF1,OA,Kappa,ParamsM,FLOPsG,FPS,GPUUtilMean,GPUMemPeakGB,BestEpoch
 ```
 
 That means the benchmark tables below are intentionally empty for current harness results. Historical values from the previous README are retained only in the final subsection with a dagger footnote.
@@ -659,11 +659,29 @@ results/
         ├── checkpoints/
         │   ├── best_model.pth
         │   └── latest.pth
+        ├── logs/
+        │   ├── train_stdout.log
+        │   ├── train_stderr.log
+        │   ├── eval_stdout.log
+        │   └── eval_stderr.log
+        ├── predictions/
+        │   ├── test/
+        │   └── test_prob/
+        ├── visuals/
+        │   └── selected_20/
         ├── metrics_val.json
         └── metrics_test.json
 ```
 
 The master launcher appends run status to `results/training_log.jsonl`. After every run attempt, `utils.results_writer.append_to_comparison_table()` regenerates `results/comparison_table.csv`.
+
+For qualitative comparison, the evaluator writes one deterministic sample manifest per dataset:
+
+```text
+results/qualitative_samples/<dataset>/sample_manifest.json
+```
+
+The same selected test samples are then reused for every model on that dataset. Binary predictions use exact `0` and `255` PNG values.
 
 ### Dataset-specific notes
 
@@ -683,7 +701,9 @@ The master launcher appends run status to `results/training_log.jsonl`. After ev
 python evaluate.py --model bifa --dataset levir_cd
 ```
 
-The current evaluator resolves dataset config and checkpoint paths, then raises `NotImplementedError` for architecture-specific loading that has not yet been wired. It still regenerates the aggregate comparison table from existing `metrics_test.json` files.
+The central evaluator now supports verified in-process PyTorch evaluation for the direct FC adapters: `fc_ef`, `fc_siam_conc`, and `fc_siam_diff`. It loads `checkpoints/best_model.pth`, computes split-level metrics, saves all test predictions, writes selected qualitative panels, records timing/profiling fields, writes `metrics_test.json`, and regenerates the aggregate comparison table.
+
+For subprocess/upstream wrappers, central evaluation fails explicitly until a real architecture construction and checkpoint-loading adapter is added. It does not evaluate dummy models, random initialized models, or guessed output formats.
 
 ### Explicit checkpoint path
 
@@ -705,12 +725,17 @@ For binary change detection, metrics are intended for the positive changed class
 |--------|-------------|
 | F1 | Harmonic mean of precision and recall |
 | IoU | Intersection over Union / Jaccard index |
+| mIoU | Mean IoU over unchanged/background and changed classes |
 | OA | Overall accuracy across both classes |
 | Precision | `TP / (TP + FP)` |
 | Recall | `TP / (TP + FN)` |
 | Kappa | Cohen's kappa coefficient |
+| BF1 | Boundary F1 with configurable tolerance, default 2 pixels |
+| TP / FP / TN / FN | Accumulated confusion counts over the full split |
 
-The implementation lives in `utils/metrics.py`.
+The implementation lives in `utils/metrics.py`. The evaluator also records measured parameter counts, FLOPs when `thop` or `fvcore` is installed, FPS, PyTorch peak GPU memory, and NVML GPU utilization when `pynvml` is installed. Missing profiler dependencies are recorded with explicit error fields; values are not guessed.
+
+`metrics_test.json` includes the model, dataset, split, checkpoint path, threshold, confusion counts, F1, IoU, mIoU, precision, recall, OA, kappa, BF1, parameter counts, FLOPs fields, FPS fields, GPU profiling fields, test sample count, prediction and visual directories, timestamp, and status.
 
 ## Pre-trained Weights
 
@@ -857,7 +882,7 @@ CD-Models/
 | `changemamba` | Requires VMamba kernels and OpenMMLab stack. | ⚠️ Separate install needed | Install MMSeg stack in Installation section and run `setup.py` for VMamba weights. |
 | `changer` | Requires Open-CD / mmengine / mmcv / mmsegmentation. | ⚠️ Separate install needed | Install MMSeg stack in Installation section. |
 | `tinycd` | RGB-only model path; explicitly excluded for `wildfire_s2`. | ⚠️ By design | Use RGB datasets or edit dataset config only when the data is actually RGB. |
-| `evaluate.py` | Architecture-specific checkpoint loading is not wired yet. | 🔄 In Progress | Use upstream model test scripts or implement model loader before relying on central eval. |
+| `evaluate.py` | Central checkpoint loading is currently wired only for `fc_ef`, `fc_siam_conc`, and `fc_siam_diff`. Other upstream wrappers need verified architecture adapters. | 🔄 In Progress | Add a real in-process model construction/checkpoint adapter or call a verified upstream evaluator and convert its outputs. |
 | `dsifn_cd` masks | Raw DSIFN masks may be `0/1`, which some upstream loaders can scale to all zeros. | ✅ Fixed in generated views | Regenerate views by launching training or running dataset preparation. |
 | `SChanger` repo URL | Official clone URL was not confirmed from audited files. | 🔄 In Progress | `setup.py` skips automatic clone for this entry and prints a warning. |
 | root license | No root `LICENSE` file was found during audit. | 🔄 Documentation gap | Check upstream model licenses before redistribution. |

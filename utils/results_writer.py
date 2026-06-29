@@ -7,7 +7,24 @@ from typing import Mapping
 
 
 ROOT = Path(__file__).resolve().parents[1]
-METRIC_COLUMNS = ["Model", "Dataset", "F1", "IoU", "OA", "Precision", "Recall", "Kappa"]
+METRIC_COLUMNS = [
+    "Model",
+    "Dataset",
+    "F1",
+    "IoU",
+    "mIoU",
+    "Precision",
+    "Recall",
+    "BF1",
+    "OA",
+    "Kappa",
+    "ParamsM",
+    "FLOPsG",
+    "FPS",
+    "GPUUtilMean",
+    "GPUMemPeakGB",
+    "BestEpoch",
+]
 
 
 def save_metrics(
@@ -45,10 +62,18 @@ def append_to_comparison_table(results_dir: str | Path = "results") -> Path:
             "Dataset": metrics.get("dataset", path.parent.name),
             "F1": metrics.get("f1", metrics.get("F1", "")),
             "IoU": metrics.get("iou", metrics.get("IoU", "")),
-            "OA": metrics.get("oa", metrics.get("OA", "")),
+            "mIoU": metrics.get("miou", metrics.get("mIoU", "")),
             "Precision": metrics.get("precision", metrics.get("Precision", "")),
             "Recall": metrics.get("recall", metrics.get("Recall", "")),
+            "BF1": metrics.get("bf1", metrics.get("BF1", "")),
+            "OA": metrics.get("oa", metrics.get("OA", "")),
             "Kappa": metrics.get("kappa", metrics.get("Kappa", "")),
+            "ParamsM": metrics.get("params_m", ""),
+            "FLOPsG": metrics.get("flops_g", ""),
+            "FPS": metrics.get("fps", ""),
+            "GPUUtilMean": metrics.get("gpu_util_mean", ""),
+            "GPUMemPeakGB": metrics.get("gpu_mem_reserved_peak_gb", metrics.get("gpu_mem_allocated_peak_gb", "")),
+            "BestEpoch": metrics.get("best_epoch", metrics.get("epoch", "")),
         })
     out = base / "comparison_table.csv"
     base.mkdir(parents=True, exist_ok=True)
@@ -57,4 +82,3 @@ def append_to_comparison_table(results_dir: str | Path = "results") -> Path:
         writer.writeheader()
         writer.writerows(rows)
     return out
-
