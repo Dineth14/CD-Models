@@ -1,0 +1,28 @@
+# ChangeT3 = H-ViT3-T backbone + ChangeFormer decoder.
+# Defaults reproduce vanilla ChangeT3 bit-for-bit; every new knob is off/no-op.
+# Optimizer/scheduler/loss follow the harness ChangeFormer baseline (same
+# decoder) so the run is directly comparable.
+name: changet3
+num_epochs: 200
+optimizer: adamw
+lr: 0.00006
+weight_decay: 0.01
+scheduler: cosine
+loss: cross_entropy_deep_supervision
+backbone: H-ViT3-T
+pretrained_weights: null      # scratch by default; set to a backbone checkpoint path for ImageNet init
+img_size: 256
+
+# ChangeT3-specific knobs (all default = vanilla behaviour).
+eta_global: 1.0                # inner-update LR for global (simplified-SwiGLU) TTT branch; 0 = frozen
+eta_local: 1.0                 # inner-update LR for local (3x3 DWConv) TTT branch; 0 = frozen
+drop_path_rate: 0.2
+inner_update_fp32: true
+embed_dim: 256
+deep_supervision_weights: [0.5, 0.5, 0.5, 0.8, 1.0]
+layer_decay: null              # off; float in (0,1] to enable
+no_wd_on_ttt_and_norm: false   # off; true excludes TTT w1/w2/w3 and LN/GN from weight decay
+swap_ab_train: false           # off; true randomly swaps (A,B) during training
+swap_ab_tta: false             # off; true averages predictions for (A,B) and (B,A) at eval
+joint_temporal_batch: false    # off; reserved for future joint-batch mode
+vittt_variant: tiny

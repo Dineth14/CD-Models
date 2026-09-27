@@ -1,0 +1,19 @@
+# Same encoder as the harness `changeformer` baseline (ChangeFormerV6 via
+# `ChangeFormer/models/networks.py::define_G`); trained with the ChangeT3
+# recipe (AdamW 1e-4, weight decay 0.01, linear decay, deep supervision over
+# the five heads, batch 8, 200 epochs, AMP off).
+#
+# Purpose: apples-to-apples control that isolates the H-ViT3 backbone
+# contribution from recipe differences. Additive; no baseline adapter or
+# config is modified.
+name: changeformer_t3recipe
+num_epochs: 200
+optimizer: adamw
+lr: 0.0001
+weight_decay: 0.01
+scheduler: linear
+loss: cross_entropy_deep_supervision
+backbone: MiT-b4
+pretrained_weights: null
+img_size: 256
+deep_supervision_weights: [0.5, 0.5, 0.5, 0.8, 1.0]

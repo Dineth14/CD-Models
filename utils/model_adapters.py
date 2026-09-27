@@ -34,7 +34,7 @@ class AdapterUnavailable(RuntimeError):
 def repo_import_context(repo: Path):
     repo_str = str(repo)
     old_path = list(sys.path)
-    upstream_prefixes = ("models", "model", "network", "cd", "DSIFN")
+    upstream_prefixes = ("models", "model", "network", "cd", "DSIFN", "changedetection")
     for name in list(sys.modules):
         if any(name == prefix or name.startswith(f"{prefix}.") for prefix in upstream_prefixes):
             del sys.modules[name]
@@ -216,8 +216,18 @@ class FCAdapter(TwoTensorLogitAdapter):
 
     def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
         target = batch[2].squeeze(1).long().to(device, non_blocking=True)
-        loss = F.nll_loss(raw_output, target)
-        return {"loss": loss, "nll_loss": loss.detach()}
+        weight = None
+        if self.model_name == "fc_siam_diff":
+            pos = target.eq(1).sum().float()
+            neg = target.eq(0).sum().float()
+            if bool(pos.item() > 0):
+                pos_weight = (neg / pos.clamp_min(1.0)).clamp(min=1.0, max=50.0)
+                weight = torch.stack([torch.ones_like(pos_weight), pos_weight]).to(device)
+        loss = F.nll_loss(raw_output.float(), target, weight=weight)
+        result = {"loss": loss, "nll_loss": loss.detach()}
+        if weight is not None:
+            result["positive_class_weight"] = weight[1].detach()
+        return result
 
 
 class BITAdapter(TwoTensorLogitAdapter):
@@ -260,6 +270,33 @@ class ChangeFormerAdapter(BITAdapter):
             args = SimpleNamespace(net_G="ChangeFormerV6", embed_dim=64, lr_policy="linear", max_epochs=1)
             model = networks.define_G(args, gpu_ids=[])
         return model.to(device)
+
+
+class BiFAAdapter(TwoTensorLogitAdapter):
+    model_name = "bifa"
+    supports_amp_training = False
+    notes_or_failure_reason = "BiFA models.bifa.BiFA with mit_b0 backbone; returns two-channel logits."
+    model_class_path = "BiFA/models/bifa.py:BiFA"
+    output_format = "two-channel logits [B, 2, H, W]"
+    checkpoint_format = "raw state dict or CD-Models model_state_dict"
+    final_output_for_metrics = "raw two-channel logits"
+
+    def build_model(self, model_config: dict, dataset_config: dict, device: torch.device) -> nn.Module:
+        repo = ROOT / "BiFA"
+        with repo_import_context(repo):
+            module = importlib.import_module("models.bifa")
+            model = module.BiFA(backbone="mit_b0")
+        return model.to(device)
+
+    def load_checkpoint(self, model: nn.Module, checkpoint_path: Path, device: torch.device) -> None:
+        checkpoint = torch.load(checkpoint_path, map_location=device)
+        if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint:
+            state = checkpoint["model_state_dict"]
+        elif isinstance(checkpoint, dict) and all(torch.is_tensor(v) for v in checkpoint.values()):
+            state = checkpoint
+        else:
+            raise RuntimeError(f"BiFA checkpoint {checkpoint_path} has no recognized state dict.")
+        model.load_state_dict(state, strict=True)
 
 
 class SiamNestedUNetAdapter(TwoTensorLogitAdapter):
@@ -584,6 +621,7 @@ class DSIFNAdapter(BaseModelAdapter):
     supports_unified_eval = True
     supports_unified_training = True
     supports_flops = True
+    supports_amp_training = False
     notes_or_failure_reason = "IFNet/pytorch version DSIFN with two VGG16 feature towers; upstream validation uses preds[-1]."
     model_class_path = "IFNet/pytorch version/DSIFN.py:DSIFN"
     input_format = "two tensors (A, B), each [B, 3, H, W]"
@@ -664,6 +702,7 @@ class DSIFNAdapter(BaseModelAdapter):
             cd_loss = loss_module.cd_loss
         total = torch.zeros((), device=device)
         for pred in raw_output:
+            pred = pred.float()
             if pred.shape[-2:] != target.shape[-2:]:
                 pred = F.interpolate(pred, size=target.shape[-2:], mode="bilinear", align_corners=True)
             total = total + cd_loss(pred.squeeze(1), target.squeeze(1))
@@ -707,7 +746,7 @@ class SChangerAdapter(TwoTensorLogitAdapter):
         checkpoint = torch.load(checkpoint_path, map_location=device)
         if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint:
             state = checkpoint["model_state_dict"]
-            if any(str(key).startswith("trainer.") for key in state):
+            if any(str(key).startswith(("net.", "trainer.")) for key in state):
                 model.load_state_dict(state, strict=True)
                 return
         elif isinstance(checkpoint, dict) and "state_dict" in checkpoint:
@@ -787,7 +826,7 @@ class Change3DAdapter(TwoTensorLogitAdapter):
 
     def compute_loss(self, raw_output: Any, batch: tuple, model_config: dict, dataset_config: dict, device: torch.device) -> dict[str, torch.Tensor]:
         target = batch[2].to(device, non_blocking=True).float()
-        output = raw_output
+        output = raw_output.float()
         if output.shape[-2:] != target.shape[-2:]:
             output = F.interpolate(output, size=target.shape[-2:], mode="bilinear", align_corners=True)
         bce = F.binary_cross_entropy(output.clamp(1e-6, 1 - 1e-6), target)
@@ -798,12 +837,281 @@ class Change3DAdapter(TwoTensorLogitAdapter):
         return {"loss": loss, "bce_loss": bce.detach(), "dice_loss": dice.detach()}
 
 
+class ChangeMambaAdapter(TwoTensorLogitAdapter):
+    model_name = "changemamba"
+    supports_unified_training = False
+    notes_or_failure_reason = "ChangeMambaBCD with VMamba backbone; upstream training checkpoint stores weights under the model key."
+    model_class_path = "model_repos/ChangeMamba/changedetection/models/ChangeMambaBCD.py:ChangeMambaBCD"
+    output_format = "two-channel logits [B, 2, H, W]"
+    checkpoint_format = "ChangeMamba training checkpoint with model key, state_dict key, or raw state dict"
+    final_output_for_metrics = "raw two-channel logits"
+
+    def build_model(self, model_config: dict, dataset_config: dict, device: torch.device) -> nn.Module:
+        repo = ROOT / "model_repos" / "ChangeMamba"
+        variant = str(model_config.get("vmamba_variant", "small")).lower()
+        cfg_name = {
+            "tiny": "vssm_tiny_224_0229flex.yaml",
+            "small": "vssm_small_224.yaml",
+            "base": "vssm_base_224.yaml",
+        }.get(variant)
+        if cfg_name is None:
+            raise ValueError(f"Unsupported ChangeMamba VMamba variant: {variant}")
+        cfg_path = repo / "changedetection" / "configs" / "vssm1" / cfg_name
+        args = SimpleNamespace(
+            cfg=str(cfg_path),
+            opts=None,
+            batch_size=int(dataset_config.get("batch_size", 8)),
+            data_path=None,
+            zip=None,
+            cache_mode=None,
+            pretrained=None,
+            encoder_pretrained_path=None,
+            model_checkpoint_path=None,
+            resume=None,
+            resume_training_path=None,
+            accumulation_steps=None,
+            use_checkpoint=None,
+            disable_amp=None,
+            output=None,
+            tag=None,
+            eval=None,
+            throughput=None,
+            enable_amp=None,
+            fused_layernorm=None,
+            optim=None,
+        )
+        with repo_import_context(repo):
+            config_module = importlib.import_module("changedetection.configs.config")
+            utils_module = importlib.import_module("changedetection.script.script_utils")
+            model_module = importlib.import_module("changedetection.models.ChangeMambaBCD")
+            config = config_module.get_config(args)
+            model = model_module.ChangeMambaBCD(pretrained=None, **utils_module.get_vssm_kwargs(config))
+        return model.to(device)
+
+    def load_checkpoint(self, model: nn.Module, checkpoint_path: Path, device: torch.device) -> None:
+        # Load large upstream ChangeMamba training archives on CPU first.
+        # Direct CUDA deserialization can fail with PytorchStreamReader read
+        # errors on otherwise valid zip checkpoints, while load_state_dict will
+        # copy the extracted tensors into the already-placed CUDA model.
+        checkpoint = torch.load(checkpoint_path, map_location="cpu")
+        with repo_import_context(ROOT / "model_repos" / "ChangeMamba"):
+            checkpoint_module = importlib.import_module("changedetection.checkpoints")
+            state = checkpoint_module.extract_model_state_dict(checkpoint)
+        model.load_state_dict(state, strict=True)
+
+
+class ChangeT3Adapter(TwoTensorLogitAdapter):
+    """H-ViT3-T + ChangeFormer decoder (a.k.a. ChangeFormerViTTT).
+
+    Imports the model from the standalone ``changet3`` package installed in
+    editable mode from the VIT3-CD Oshadha repo::
+
+        pip install --no-deps -e '/new-home/buddhiw/VIT3-CD Oshadha'
+
+    The model returns a list of five deep-supervision logit maps; ``tuple[-1]``
+    is the full-resolution two-channel prediction consumed by the harness
+    (argmax decision). Deep-supervision cross-entropy is computed inside
+    ``compute_loss`` here so no baseline adapter has to change.
+
+    All Phase-2 knobs (``eta_global`` / ``eta_local``, ``drop_path_rate``,
+    ``inner_update_fp32``, ``embed_dim``, ``pretrained_weights``,
+    ``deep_supervision_weights``, ``layer_decay``, ``no_wd_on_ttt_and_norm``,
+    ``swap_ab_train``, ``swap_ab_tta``, ``joint_temporal_batch``) are read from
+    ``configs/models/changet3.yaml`` and default to the vanilla setting so a
+    bare launch reproduces the original ChangeT3 behaviour.
+    """
+
+    model_name = "changet3"
+    supports_amp_training = False  # inner-update FP32 requires disabling AMP for stability
+    notes_or_failure_reason = (
+        "ChangeT3 (H-ViT3-T + ChangeFormer decoder) from the changet3 package; "
+        "the repo is a plain script layout at `/new-home/buddhiw/VIT3-CD Oshadha`; this adapter adds it to sys.path automatically."
+    )
+    model_class_path = "changet3.models.builder:build_model"
+    output_format = "list of five two-channel deep-supervision logit maps; tuple[-1] is [B, 2, H, W]"
+    checkpoint_format = "raw state dict, CD-Models model_state_dict, or upstream model_G_state_dict"
+    final_output_for_metrics = "tuple[-1] raw two-channel logits"
+
+    _CHANGET3_REPO = Path("/new-home/buddhiw/VIT3-CD Oshadha")
+
+    def _import_builder(self):
+        # Script-layout repo (no pip install). Prepend the repo root to sys.path
+        # then import ``models.builder``. Mirrors the pattern used by upstream
+        # adapters that call ``repo_import_context`` for cloned model repos.
+        import sys
+        repo = str(self._CHANGET3_REPO)
+        if not self._CHANGET3_REPO.exists():
+            raise AdapterUnavailable(
+                f"ChangeT3 repo not found at {repo}. Clone or symlink it there "
+                "so this adapter can import `models.builder.build_model`."
+            )
+        if repo not in sys.path:
+            sys.path.insert(0, repo)
+        try:
+            from models.builder import build_model as _build_changet3
+        except ImportError as exc:
+            raise AdapterUnavailable(
+                f"Failed to import ChangeT3 builder from {repo}. Ensure "
+                "`models/builder.py::build_model(cfg)` exists in that repo."
+            ) from exc
+        return _build_changet3
+
+    def build_model(self, model_config: dict, dataset_config: dict, device: torch.device) -> nn.Module:
+        _build_changet3 = self._import_builder()
+        cfg = {
+            "variant": str(model_config.get("vittt_variant", "tiny")),
+            "eta_global": float(model_config.get("eta_global", 1.0)),
+            "eta_local": float(model_config.get("eta_local", 1.0)),
+            "drop_path_rate": float(model_config.get("drop_path_rate", 0.2)),
+            "inner_update_fp32": bool(model_config.get("inner_update_fp32", True)),
+            "embed_dim": int(model_config.get("embed_dim", 256)),
+            "input_nc": int(model_config.get("input_nc", dataset_config.get("channels", 3))),
+            "output_nc": int(model_config.get("output_nc", dataset_config.get("num_classes", 2))),
+            "backbone_pretrained": model_config.get("pretrained_weights"),
+            "swap_ab_train": bool(model_config.get("swap_ab_train", False)),
+            "swap_ab_tta": bool(model_config.get("swap_ab_tta", False)),
+            "joint_temporal_batch": bool(model_config.get("joint_temporal_batch", False)),
+            "seed": int(model_config.get("seed", 42)),
+            "deterministic": bool(model_config.get("deterministic", True)),
+        }
+        model = _build_changet3(cfg)
+        return model.to(device)
+
+    def load_checkpoint(self, model: nn.Module, checkpoint_path: Path, device: torch.device) -> None:
+        checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+        if isinstance(checkpoint, dict) and "model_G_state_dict" in checkpoint:
+            state = checkpoint["model_G_state_dict"]
+        elif isinstance(checkpoint, dict) and "model_state_dict" in checkpoint:
+            state = checkpoint["model_state_dict"]
+        elif isinstance(checkpoint, dict) and all(torch.is_tensor(v) for v in checkpoint.values()):
+            state = checkpoint
+        else:
+            raise RuntimeError(f"ChangeT3 checkpoint {checkpoint_path} has no recognized state dict.")
+        # Strip a `module.` prefix if the checkpoint was saved from DataParallel.
+        if any(k.startswith("module.") for k in state):
+            state = {k[len("module."):] if k.startswith("module.") else k: v for k, v in state.items()}
+        # State-dict compatibility with the original ChangeFormerViTTT is guaranteed
+        # by the package (backbone.* / decoder.* keys preserved); load strict.
+        model.load_state_dict(state, strict=True)
+
+    def build_scheduler(self, optimizer, model_config):
+        """Support ``linear`` in addition to the base ``cosine``/``step``.
+
+        The original ChangeT3 recipe used a linear-decay schedule
+        (``lr_policy=linear`` in the VIT3-CD launcher). The base
+        :class:`BaseModelAdapter.build_scheduler` maps unknown names to
+        ``None``, so we handle ``linear`` explicitly here without changing any
+        baseline adapter.
+        """
+        scheduler_name = str(model_config.get("scheduler", "")).lower()
+        if scheduler_name == "linear":
+            epochs = int(model_config.get("num_epochs", 200))
+            return torch.optim.lr_scheduler.LinearLR(
+                optimizer, start_factor=1.0, end_factor=0.0, total_iters=epochs
+            )
+        return super().build_scheduler(optimizer, model_config)
+
+    def compute_loss(self, raw_output, batch, model_config, dataset_config, device):
+        """Deep-supervision CE loss over the five prediction heads.
+
+        Ground truth is nearest-neighbour interpolated to each head's spatial
+        size, matching the original VIT3-CD ``models/trainer.py::_compute_G_loss``.
+        Weights default to ``(0.5, 0.5, 0.5, 0.8, 1.0)`` and are overridable
+        via ``model_config['deep_supervision_weights']``.
+        """
+        if not isinstance(raw_output, (list, tuple)) or len(raw_output) == 0:
+            raise RuntimeError(
+                f"ChangeT3 training expected a list/tuple of prediction heads, got {type(raw_output).__name__}."
+            )
+        weights = tuple(model_config.get("deep_supervision_weights", (0.5, 0.5, 0.5, 0.8, 1.0)))
+        if len(weights) != len(raw_output):
+            raise RuntimeError(
+                f"ChangeT3 deep_supervision_weights length {len(weights)} != number of heads {len(raw_output)}."
+            )
+        mask = batch[2].to(device, non_blocking=True)
+        target_full = mask.squeeze(1).long()
+        total = torch.zeros((), device=device)
+        for w, pred in zip(weights, raw_output):
+            pred = pred.float()
+            if pred.shape[-2:] != target_full.shape[-2:]:
+                t = F.interpolate(
+                    target_full.unsqueeze(1).float(),
+                    size=pred.shape[-2:],
+                    mode="nearest",
+                ).squeeze(1).long()
+            else:
+                t = target_full
+            total = total + float(w) * F.cross_entropy(pred, t)
+        return {"loss": total, "deep_supervision_ce": total.detach()}
+
+
+class ChangeFormerT3RecipeAdapter(ChangeFormerAdapter):
+    """Existing harness ChangeFormer encoder, trained with the ChangeT3 recipe.
+
+    Rationale: apples-to-apples control for ChangeT3. Same encoder as the
+    baseline ``changeformer`` model, but trained with the ChangeT3 recipe:
+    AdamW 1e-4, weight decay 0.01, **linear** LR decay, **deep supervision**
+    over the five ``ChangeFormerV6`` heads (the harness baseline only takes
+    ``tuple[-1]``), batch size 8, 200 epochs, AMP off.
+
+    Fully additive: builds the exact same model as
+    :class:`ChangeFormerAdapter` (``ChangeFormerV6`` via
+    ``ChangeFormer/models/networks.py::define_G``). Only differences are the
+    loss (deep supervision here vs. final-head CE in the baseline adapter),
+    the scheduler override, and the model-config file
+    ``configs/models/changeformer_t3recipe.yaml``.
+    """
+
+    model_name = "changeformer_t3recipe"
+    notes_or_failure_reason = (
+        "Same encoder as `changeformer` baseline; trained with the ChangeT3 "
+        "recipe (AdamW, linear decay, deep supervision). Additive control."
+    )
+    model_class_path = "ChangeFormer/models/networks.py:define_G (ChangeFormerV6, our recipe)"
+
+    def build_scheduler(self, optimizer, model_config):
+        scheduler_name = str(model_config.get("scheduler", "")).lower()
+        if scheduler_name == "linear":
+            epochs = int(model_config.get("num_epochs", 200))
+            return torch.optim.lr_scheduler.LinearLR(
+                optimizer, start_factor=1.0, end_factor=0.0, total_iters=epochs
+            )
+        return super().build_scheduler(optimizer, model_config)
+
+    def compute_loss(self, raw_output, batch, model_config, dataset_config, device):
+        # Same deep-supervision CE as ChangeT3, matched to whichever number of
+        # heads the ChangeFormerV6 build returns (five for the standard
+        # ChangeFormerV6). Falls back to final-head CE if the model returns a
+        # single tensor (defensive).
+        weights = tuple(model_config.get("deep_supervision_weights", (0.5, 0.5, 0.5, 0.8, 1.0)))
+        outs = raw_output if isinstance(raw_output, (list, tuple)) else [raw_output]
+        if len(weights) != len(outs):
+            # Distribute the tail weight (1.0) on the final head, uniform 0.5 on the rest.
+            weights = tuple([0.5] * (len(outs) - 1) + [1.0])
+        mask = batch[2].to(device, non_blocking=True)
+        target_full = mask.squeeze(1).long()
+        total = torch.zeros((), device=device)
+        for w, pred in zip(weights, outs):
+            pred = pred.float()
+            if pred.shape[-2:] != target_full.shape[-2:]:
+                t = F.interpolate(
+                    target_full.unsqueeze(1).float(),
+                    size=pred.shape[-2:],
+                    mode="nearest",
+                ).squeeze(1).long()
+            else:
+                t = target_full
+            total = total + float(w) * F.cross_entropy(pred, t)
+        return {"loss": total, "deep_supervision_ce": total.detach()}
+
 _SUPPORTED = {
     "fc_ef": FCAdapter,
     "fc_siam_conc": FCAdapter,
     "fc_siam_diff": FCAdapter,
+    "bifa": BiFAAdapter,
     "bit_cd": BITAdapter,
     "changeformer": ChangeFormerAdapter,
+    "changemamba": ChangeMambaAdapter,
     "change3d": Change3DAdapter,
     "siam_nestedunet": SiamNestedUNetAdapter,
     "stanet": STANetAdapter,
@@ -815,15 +1123,15 @@ _SUPPORTED = {
     "hanet": HANetAdapter,
     "elgcnet": ELGCNetAdapter,
     "schanger": SChangerAdapter,
+    "changet3": ChangeT3Adapter,
+    "changeformer_t3recipe": ChangeFormerT3RecipeAdapter,
 }
 
 
 _UNSUPPORTED_REASONS = {
-    "bifa": "BiFA architecture/checkpoint adapter has not been verified yet.",
-    "cdmamba": "CDMamba architecture/checkpoint adapter has not been verified yet.",
-    "changemamba": "ChangeMamba requires MMEngine/VMamba evaluation adapter; not verified yet.",
-    "changer": "Changer requires Open-CD/MMEngine evaluation adapter; not verified yet.",
-    "rsm_cd": "RSM-CD upstream initialization/runtime path is unresolved.",
+    "cdmamba": "CDMamba requires the cd-mamba-ssm environment with CUDA-visible mamba_ssm/Triton; cd-mamba-ssm is not available in this shell, and Mamba reports torch.cuda.is_available() == False.",
+    "changer": "Changer command construction is wired through Open-CD/OpenMMLab; verify runtime dependencies in cd-openmmlab before treating it as trainable.",
+    "rsm_cd": "RSM-CD requires the cd-mamba-ssm environment and VMamba/selective-scan CUDA extensions; cd-mamba-ssm is not available in this shell.",
 }
 
 

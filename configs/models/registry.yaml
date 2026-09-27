@@ -104,3 +104,13 @@ models:
     source_path: model_repos/Tiny_model_4_CD
     framework: pytorch
     pretrained_backbone: EfficientNet-B4
+  changet3:
+    script: train/train_changet3.py
+    source_path: ../VIT3-CD Oshadha
+    framework: pytorch
+    pretrained_backbone: H-ViT3-T
+  changeformer_t3recipe:
+    script: train/train_changeformer_t3recipe.py
+    source_path: ChangeFormer
+    framework: pytorch
+    pretrained_backbone: MiT-b4
