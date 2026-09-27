@@ -900,82 +900,192 @@ class ChangeMambaAdapter(TwoTensorLogitAdapter):
         model.load_state_dict(state, strict=True)
 
 
+# ---------------------------------------------------------------------------
+# ChangeT3 -- config-driven. Every scientific value comes from the ChangeT3
+# repo's config hierarchy; the harness model YAML is only a pointer.
+# ---------------------------------------------------------------------------
+
+CHANGET3_REPO = Path("/new-home/buddhiw/VIT3-CD Oshadha")
+
+# The ChangeT3 repo is a flat script layout whose top-level package names
+# (utils, models, data, engine) COLLIDE with CD-Models' own `utils` and
+# `datasets`. Importing it naively resolves to the harness's modules, so all
+# ChangeT3 imports happen inside this context, which shadows the colliding
+# names for the duration and restores the harness's afterwards. Same idea as
+# `repo_import_context` above, with the ChangeT3 prefixes.
+# `profile` is listed because a top-level module of that name in any repo
+# shadows the stdlib `profile` that cProfile (and hence torch._dynamo)
+# imports; purging it stops a stale shadow leaking out of the context.
+_CHANGET3_PREFIXES = ("utils", "models", "data", "engine", "profile")
+_CHANGET3_CACHE: dict = {}
+
+
+@contextmanager
+def changet3_import_context():
+    import sys
+    repo = str(CHANGET3_REPO)
+    if not CHANGET3_REPO.exists():
+        raise AdapterUnavailable(f"ChangeT3 repo not found at {repo}")
+    saved_path = list(sys.path)
+    saved_modules = {
+        name: mod for name, mod in sys.modules.items()
+        if any(name == pre or name.startswith(f"{pre}.") for pre in _CHANGET3_PREFIXES)
+    }
+    for name in saved_modules:
+        del sys.modules[name]
+    sys.path.insert(0, repo)
+    try:
+        yield repo
+    finally:
+        sys.path = saved_path
+        for name in [n for n in sys.modules
+                     if any(n == pre or n.startswith(f"{pre}.") for pre in _CHANGET3_PREFIXES)]:
+            del sys.modules[name]
+        sys.modules.update(saved_modules)
+
+
+def _changet3_api() -> dict:
+    """Import the ChangeT3 entry points once and cache the callables."""
+    if _CHANGET3_CACHE:
+        return _CHANGET3_CACHE
+    with changet3_import_context():
+        from utils.config import load_experiment_config
+        from utils.seed import seed_everything
+        from models.builder import build_model
+        from engine.optim import build_param_groups, describe_param_groups
+        _CHANGET3_CACHE.update(
+            load_experiment_config=load_experiment_config,
+            seed_everything=seed_everything,
+            build_model=build_model,
+            build_param_groups=build_param_groups,
+            describe_param_groups=describe_param_groups,
+        )
+    return _CHANGET3_CACHE
+
+
+def _changet3_resolve(model_config: dict) -> dict:
+    """Resolve the full ChangeT3 config named by `changet3_experiment`."""
+    ref = model_config.get("changet3_experiment")
+    if not ref:
+        raise AdapterUnavailable(
+            "The harness model config must set `changet3_experiment: "
+            "<phase>/<file stem>`. Regenerate it with "
+            "scripts/sync_harness_configs.py in the ChangeT3 repo."
+        )
+    api = _changet3_api()
+    with changet3_import_context():
+        return api["load_experiment_config"](
+            CHANGET3_REPO / "configs" / "experiments" / f"{ref}.yaml")
+
+
+class _LinearDecayAdamW(torch.optim.AdamW):
+    """AdamW that decays its own LR linearly on every ``step()``.
+
+    The harness unified trainer steps schedulers once per EPOCH, which over
+    ~40 epochs is far too coarse for the linear decay the ChangeT3 recipe
+    specifies. ``optimizer.step()`` is called once per ITERATION, so the
+    schedule lives here instead and ``build_scheduler`` returns ``None``.
+    Purely additive: no shared harness code is touched.
+
+        lr_t = base_lr * lr_scale * (1 - t / total_iters)
+    """
+
+    def __init__(self, params, *, total_iters: int, **kwargs):
+        super().__init__(params, **kwargs)
+        self.total_iters = max(1, int(total_iters))
+        self._iter = 0
+        for group in self.param_groups:
+            group.setdefault("base_lr", group["lr"])
+
+    def step(self, closure=None):  # type: ignore[override]
+        factor = max(0.0, 1.0 - self._iter / float(self.total_iters))
+        for group in self.param_groups:
+            group["lr"] = group["base_lr"] * factor
+        out = super().step(closure)
+        self._iter += 1
+        return out
+
+    def lr_at(self, iteration: int) -> float:
+        """LR the first param group would use at ``iteration`` (for dry runs)."""
+        factor = max(0.0, 1.0 - int(iteration) / float(self.total_iters))
+        return self.param_groups[0]["base_lr"] * factor
+
+
 class ChangeT3Adapter(TwoTensorLogitAdapter):
-    """H-ViT3-T + ChangeFormer decoder (a.k.a. ChangeFormerViTTT).
+    """H-ViT3-T + ChangeFormer decoder, driven by the ChangeT3 config system.
 
-    Imports the model from the standalone ``changet3`` package installed in
-    editable mode from the VIT3-CD Oshadha repo::
-
-        pip install --no-deps -e '/new-home/buddhiw/VIT3-CD Oshadha'
-
-    The model returns a list of five deep-supervision logit maps; ``tuple[-1]``
-    is the full-resolution two-channel prediction consumed by the harness
-    (argmax decision). Deep-supervision cross-entropy is computed inside
-    ``compute_loss`` here so no baseline adapter has to change.
-
-    All Phase-2 knobs (``eta_global`` / ``eta_local``, ``drop_path_rate``,
-    ``inner_update_fp32``, ``embed_dim``, ``pretrained_weights``,
-    ``deep_supervision_weights``, ``layer_decay``, ``no_wd_on_ttt_and_norm``,
-    ``swap_ab_train``, ``swap_ab_tta``, ``joint_temporal_batch``) are read from
-    ``configs/models/changet3.yaml`` and default to the vanilla setting so a
-    bare launch reproduces the original ChangeT3 behaviour.
+    The harness model YAML carries only `changet3_experiment`; architecture,
+    optimizer, schedule, loss, budget and seed all come from the resolved
+    ChangeT3 config. One shim (`train/train_changet3.py`) serves every
+    ChangeT3 experiment; the registry gives each its own results folder.
     """
 
     model_name = "changet3"
-    supports_amp_training = False  # inner-update FP32 requires disabling AMP for stability
+    supports_amp_training = False        # protocol.amp: false (matches changeformer)
     notes_or_failure_reason = (
-        "ChangeT3 (H-ViT3-T + ChangeFormer decoder) from the changet3 package; "
-        "the repo is a plain script layout at `/new-home/buddhiw/VIT3-CD Oshadha`; this adapter adds it to sys.path automatically."
+        "ChangeT3 from /new-home/buddhiw/VIT3-CD Oshadha (script layout, added to "
+        "sys.path; no install). Config resolved via its utils.config loader."
     )
-    model_class_path = "changet3.models.builder:build_model"
+    model_class_path = "models/builder.py:build_model  (ChangeT3 repo)"
     output_format = "list of five two-channel deep-supervision logit maps; tuple[-1] is [B, 2, H, W]"
     checkpoint_format = "raw state dict, CD-Models model_state_dict, or upstream model_G_state_dict"
     final_output_for_metrics = "tuple[-1] raw two-channel logits"
 
-    _CHANGET3_REPO = Path("/new-home/buddhiw/VIT3-CD Oshadha")
-
-    def _import_builder(self):
-        # Script-layout repo (no pip install). Prepend the repo root to sys.path
-        # then import ``models.builder``. Mirrors the pattern used by upstream
-        # adapters that call ``repo_import_context`` for cloned model repos.
-        import sys
-        repo = str(self._CHANGET3_REPO)
-        if not self._CHANGET3_REPO.exists():
-            raise AdapterUnavailable(
-                f"ChangeT3 repo not found at {repo}. Clone or symlink it there "
-                "so this adapter can import `models.builder.build_model`."
-            )
-        if repo not in sys.path:
-            sys.path.insert(0, repo)
-        try:
-            from models.builder import build_model as _build_changet3
-        except ImportError as exc:
-            raise AdapterUnavailable(
-                f"Failed to import ChangeT3 builder from {repo}. Ensure "
-                "`models/builder.py::build_model(cfg)` exists in that repo."
-            ) from exc
-        return _build_changet3
-
     def build_model(self, model_config: dict, dataset_config: dict, device: torch.device) -> nn.Module:
-        _build_changet3 = self._import_builder()
-        cfg = {
-            "variant": str(model_config.get("vittt_variant", "tiny")),
-            "eta_global": float(model_config.get("eta_global", 1.0)),
-            "eta_local": float(model_config.get("eta_local", 1.0)),
-            "drop_path_rate": float(model_config.get("drop_path_rate", 0.2)),
-            "inner_update_fp32": bool(model_config.get("inner_update_fp32", True)),
-            "embed_dim": int(model_config.get("embed_dim", 256)),
-            "input_nc": int(model_config.get("input_nc", dataset_config.get("channels", 3))),
-            "output_nc": int(model_config.get("output_nc", dataset_config.get("num_classes", 2))),
-            "backbone_pretrained": model_config.get("pretrained_weights"),
-            "swap_ab_train": bool(model_config.get("swap_ab_train", False)),
-            "swap_ab_tta": bool(model_config.get("swap_ab_tta", False)),
-            "joint_temporal_batch": bool(model_config.get("joint_temporal_batch", False)),
-            "seed": int(model_config.get("seed", 42)),
-            "deterministic": bool(model_config.get("deterministic", True)),
-        }
-        model = _build_changet3(cfg)
+        cfg = _changet3_resolve(model_config)
+        self._resolved = cfg
+        api = _changet3_api()
+        rep = cfg["reproducibility"]
+        api["seed_everything"](int(rep["seed"]), bool(rep["deterministic"]))
+
+        m = dict(cfg["model"])
+        model = api["build_model"]({
+            "variant": m.get("variant", "tiny"),
+            "eta_global": float(m.get("eta_global", 1.0)),
+            "eta_local": float(m.get("eta_local", 1.0)),
+            "drop_path_rate": float(m.get("drop_path_rate", 0.2)),
+            "inner_update_fp32": bool(m.get("inner_update_fp32", True)),
+            "embed_dim": int(m.get("embed_dim", 256)),
+            "input_nc": int(cfg["loading"]["channels"]),
+            "output_nc": int(cfg["loading"]["num_classes"]),
+            "backbone_pretrained": m.get("backbone_pretrained"),
+            "joint_temporal_batch": bool(m.get("joint_temporal_batch", False)),
+            "swap_ab_train": bool(m.get("swap_ab_train", False)),
+            "swap_ab_tta": bool(m.get("swap_ab_tta", False)),
+            "seed": int(rep["seed"]),
+            "deterministic": bool(rep["deterministic"]),
+        })
         return model.to(device)
+
+    def build_optimizer(self, model: nn.Module, model_config: dict):
+        """AdamW with per-iteration linear decay, optional layer decay / no-wd."""
+        cfg = getattr(self, "_resolved", None) or _changet3_resolve(model_config)
+        opt = cfg["optim"]
+        total_iters = int(cfg["budget"]["actual_iters"])
+
+        api = _changet3_api()
+        groups = api["build_param_groups"](model, {
+            "lr": float(opt["lr"]),
+            "weight_decay": float(opt["weight_decay"]),
+            "layer_decay": opt.get("layer_decay"),
+            "no_wd_on_ttt_and_norm": bool(opt.get("no_wd_on_ttt_and_norm", False)),
+        })
+        optimizer = _LinearDecayAdamW(
+            groups, total_iters=total_iters,
+            lr=float(opt["lr"]), weight_decay=float(opt["weight_decay"]),
+            betas=tuple(opt.get("betas", (0.9, 0.999))),
+        )
+        print(f"[CHANGET3] optimizer=AdamW(+per-iteration linear decay) "
+              f"groups={len(optimizer.param_groups)} base_lr={opt['lr']} "
+              f"wd={opt['weight_decay']} total_iters={total_iters}")
+        print(f"[CHANGET3] lr@0={optimizer.lr_at(0):.6e}  "
+              f"lr@{total_iters//2}={optimizer.lr_at(total_iters//2):.6e}  "
+              f"lr@{total_iters-1}={optimizer.lr_at(total_iters-1):.6e}")
+        return optimizer
+
+    def build_scheduler(self, optimizer, model_config):
+        """None: the LR schedule lives inside the optimizer (per-iteration)."""
+        return None
 
     def load_checkpoint(self, model: nn.Module, checkpoint_path: Path, device: torch.device) -> None:
         checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
@@ -987,122 +1097,65 @@ class ChangeT3Adapter(TwoTensorLogitAdapter):
             state = checkpoint
         else:
             raise RuntimeError(f"ChangeT3 checkpoint {checkpoint_path} has no recognized state dict.")
-        # Strip a `module.` prefix if the checkpoint was saved from DataParallel.
         if any(k.startswith("module.") for k in state):
             state = {k[len("module."):] if k.startswith("module.") else k: v for k, v in state.items()}
-        # State-dict compatibility with the original ChangeFormerViTTT is guaranteed
-        # by the package (backbone.* / decoder.* keys preserved); load strict.
         model.load_state_dict(state, strict=True)
 
-    def build_scheduler(self, optimizer, model_config):
-        """Support ``linear`` in addition to the base ``cosine``/``step``.
-
-        The original ChangeT3 recipe used a linear-decay schedule
-        (``lr_policy=linear`` in the VIT3-CD launcher). The base
-        :class:`BaseModelAdapter.build_scheduler` maps unknown names to
-        ``None``, so we handle ``linear`` explicitly here without changing any
-        baseline adapter.
-        """
-        scheduler_name = str(model_config.get("scheduler", "")).lower()
-        if scheduler_name == "linear":
-            epochs = int(model_config.get("num_epochs", 200))
-            return torch.optim.lr_scheduler.LinearLR(
-                optimizer, start_factor=1.0, end_factor=0.0, total_iters=epochs
-            )
-        return super().build_scheduler(optimizer, model_config)
-
     def compute_loss(self, raw_output, batch, model_config, dataset_config, device):
-        """Deep-supervision CE loss over the five prediction heads.
-
-        Ground truth is nearest-neighbour interpolated to each head's spatial
-        size, matching the original VIT3-CD ``models/trainer.py::_compute_G_loss``.
-        Weights default to ``(0.5, 0.5, 0.5, 0.8, 1.0)`` and are overridable
-        via ``model_config['deep_supervision_weights']``.
-        """
-        if not isinstance(raw_output, (list, tuple)) or len(raw_output) == 0:
+        """Deep-supervision CE with the weights from the resolved config."""
+        cfg = getattr(self, "_resolved", None) or _changet3_resolve(model_config)
+        weights = tuple(cfg["loss"]["weights"])
+        if not isinstance(raw_output, (list, tuple)) or not raw_output:
             raise RuntimeError(
-                f"ChangeT3 training expected a list/tuple of prediction heads, got {type(raw_output).__name__}."
-            )
-        weights = tuple(model_config.get("deep_supervision_weights", (0.5, 0.5, 0.5, 0.8, 1.0)))
+                f"ChangeT3 expected a list of prediction heads, got {type(raw_output).__name__}.")
         if len(weights) != len(raw_output):
             raise RuntimeError(
-                f"ChangeT3 deep_supervision_weights length {len(weights)} != number of heads {len(raw_output)}."
-            )
-        mask = batch[2].to(device, non_blocking=True)
-        target_full = mask.squeeze(1).long()
+                f"loss.weights has {len(weights)} entries but the model returned "
+                f"{len(raw_output)} heads.")
+        target_full = batch[2].to(device, non_blocking=True).squeeze(1).long()
         total = torch.zeros((), device=device)
         for w, pred in zip(weights, raw_output):
             pred = pred.float()
             if pred.shape[-2:] != target_full.shape[-2:]:
-                t = F.interpolate(
-                    target_full.unsqueeze(1).float(),
-                    size=pred.shape[-2:],
-                    mode="nearest",
-                ).squeeze(1).long()
+                t = F.interpolate(target_full.unsqueeze(1).float(),
+                                  size=pred.shape[-2:], mode="nearest").squeeze(1).long()
             else:
                 t = target_full
             total = total + float(w) * F.cross_entropy(pred, t)
         return {"loss": total, "deep_supervision_ce": total.detach()}
 
 
-class ChangeFormerT3RecipeAdapter(ChangeFormerAdapter):
-    """Existing harness ChangeFormer encoder, trained with the ChangeT3 recipe.
+class ChangeFormerT3RecipeAdapter(ChangeT3Adapter):
+    """Harness ChangeFormer encoder + decoder trained with the ChangeT3 recipe.
 
-    Rationale: apples-to-apples control for ChangeT3. Same encoder as the
-    baseline ``changeformer`` model, but trained with the ChangeT3 recipe:
-    AdamW 1e-4, weight decay 0.01, **linear** LR decay, **deep supervision**
-    over the five ``ChangeFormerV6`` heads (the harness baseline only takes
-    ``tuple[-1]``), batch size 8, 200 epochs, AMP off.
-
-    Fully additive: builds the exact same model as
-    :class:`ChangeFormerAdapter` (``ChangeFormerV6`` via
-    ``ChangeFormer/models/networks.py::define_G``). Only differences are the
-    loss (deep supervision here vs. final-head CE in the baseline adapter),
-    the scheduler override, and the model-config file
-    ``configs/models/changeformer_t3recipe.yaml``.
+    Identical to :class:`ChangeT3Adapter` in every respect except the model
+    it builds, so P0.1 vs P0.5 isolates the encoder. Note the stock harness
+    `changeformer` baseline does NOT use deep supervision (its adapter
+    inherits ``BaseModelAdapter.compute_loss``, which takes ``raw_output[-1]``
+    only); this control applies the same deep-supervision loss as ChangeT3 to
+    the same five ChangeFormerV6 heads.
     """
 
     model_name = "changeformer_t3recipe"
-    notes_or_failure_reason = (
-        "Same encoder as `changeformer` baseline; trained with the ChangeT3 "
-        "recipe (AdamW, linear decay, deep supervision). Additive control."
-    )
-    model_class_path = "ChangeFormer/models/networks.py:define_G (ChangeFormerV6, our recipe)"
+    model_class_path = "ChangeFormer/models/networks.py:define_G (ChangeFormerV6, ChangeT3 recipe)"
 
-    def build_scheduler(self, optimizer, model_config):
-        scheduler_name = str(model_config.get("scheduler", "")).lower()
-        if scheduler_name == "linear":
-            epochs = int(model_config.get("num_epochs", 200))
-            return torch.optim.lr_scheduler.LinearLR(
-                optimizer, start_factor=1.0, end_factor=0.0, total_iters=epochs
+    def build_model(self, model_config: dict, dataset_config: dict, device: torch.device) -> nn.Module:
+        cfg = _changet3_resolve(model_config)
+        self._resolved = cfg
+        api = _changet3_api()
+        rep = cfg["reproducibility"]
+        api["seed_everything"](int(rep["seed"]), bool(rep["deterministic"]))
+
+        repo = ROOT / "ChangeFormer"
+        with repo_import_context(repo):
+            networks = importlib.import_module("models.networks")
+            args = SimpleNamespace(
+                net_G="ChangeFormerV6",
+                embed_dim=int(cfg["model"].get("embed_dim", 256)),
+                lr_policy="linear", max_epochs=1,
             )
-        return super().build_scheduler(optimizer, model_config)
-
-    def compute_loss(self, raw_output, batch, model_config, dataset_config, device):
-        # Same deep-supervision CE as ChangeT3, matched to whichever number of
-        # heads the ChangeFormerV6 build returns (five for the standard
-        # ChangeFormerV6). Falls back to final-head CE if the model returns a
-        # single tensor (defensive).
-        weights = tuple(model_config.get("deep_supervision_weights", (0.5, 0.5, 0.5, 0.8, 1.0)))
-        outs = raw_output if isinstance(raw_output, (list, tuple)) else [raw_output]
-        if len(weights) != len(outs):
-            # Distribute the tail weight (1.0) on the final head, uniform 0.5 on the rest.
-            weights = tuple([0.5] * (len(outs) - 1) + [1.0])
-        mask = batch[2].to(device, non_blocking=True)
-        target_full = mask.squeeze(1).long()
-        total = torch.zeros((), device=device)
-        for w, pred in zip(weights, outs):
-            pred = pred.float()
-            if pred.shape[-2:] != target_full.shape[-2:]:
-                t = F.interpolate(
-                    target_full.unsqueeze(1).float(),
-                    size=pred.shape[-2:],
-                    mode="nearest",
-                ).squeeze(1).long()
-            else:
-                t = target_full
-            total = total + float(w) * F.cross_entropy(pred, t)
-        return {"loss": total, "deep_supervision_ce": total.detach()}
+            model = networks.define_G(args, gpu_ids=[])
+        return model.to(device)
 
 _SUPPORTED = {
     "fc_ef": FCAdapter,
@@ -1123,7 +1176,18 @@ _SUPPORTED = {
     "hanet": HANetAdapter,
     "elgcnet": ELGCNetAdapter,
     "schanger": SChangerAdapter,
+    # ChangeT3 Phase 0 experiments. One adapter, one shim; a separate
+    # registry/results name per experiment. Keep in sync with
+    # scripts/sync_harness_configs.py in the ChangeT3 repo.
     "changet3": ChangeT3Adapter,
+    "changet3_full": ChangeT3Adapter,
+    "changet3_noupd": ChangeT3Adapter,
+    "changet3_global": ChangeT3Adapter,
+    "changet3_local": ChangeT3Adapter,
+    "changet3_full_seed1": ChangeT3Adapter,
+    "changet3_full_seed2": ChangeT3Adapter,
+    "changet3_pre": ChangeT3Adapter,
+    "changet3_pre_ld": ChangeT3Adapter,
     "changeformer_t3recipe": ChangeFormerT3RecipeAdapter,
 }
 
@@ -1138,5 +1202,7 @@ _UNSUPPORTED_REASONS = {
 def get_model_adapter(model_name: str) -> BaseModelAdapter:
     if model_name in _SUPPORTED:
         cls = _SUPPORTED[model_name]
-        return cls(model_name) if cls in {FCAdapter, DSIFNAdapter} else cls()
+        return (cls(model_name)
+                if cls in {FCAdapter, DSIFNAdapter, ChangeT3Adapter, ChangeFormerT3RecipeAdapter}
+                else cls())
     return UnsupportedAdapter(model_name, _UNSUPPORTED_REASONS.get(model_name, "No adapter registered."))

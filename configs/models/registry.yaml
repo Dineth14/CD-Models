@@ -104,13 +104,48 @@ models:
     source_path: model_repos/Tiny_model_4_CD
     framework: pytorch
     pretrained_backbone: EfficientNet-B4
-  changet3:
-    script: train/train_changet3.py
+  changet3_full:
+    script: train/train_changet3_full.py
     source_path: ../VIT3-CD Oshadha
     framework: pytorch
-    pretrained_backbone: H-ViT3-T
+    pretrained_backbone: null
+  changet3_noupd:
+    script: train/train_changet3_noupd.py
+    source_path: ../VIT3-CD Oshadha
+    framework: pytorch
+    pretrained_backbone: null
+  changet3_global:
+    script: train/train_changet3_global.py
+    source_path: ../VIT3-CD Oshadha
+    framework: pytorch
+    pretrained_backbone: null
+  changet3_local:
+    script: train/train_changet3_local.py
+    source_path: ../VIT3-CD Oshadha
+    framework: pytorch
+    pretrained_backbone: null
   changeformer_t3recipe:
     script: train/train_changeformer_t3recipe.py
-    source_path: ChangeFormer
+    source_path: ../VIT3-CD Oshadha
     framework: pytorch
-    pretrained_backbone: MiT-b4
+    pretrained_backbone: null
+  changet3_full_seed1:
+    script: train/train_changet3_full_seed1.py
+    source_path: ../VIT3-CD Oshadha
+    framework: pytorch
+    pretrained_backbone: null
+  changet3_full_seed2:
+    script: train/train_changet3_full_seed2.py
+    source_path: ../VIT3-CD Oshadha
+    framework: pytorch
+    pretrained_backbone: null
+  changet3_pre:
+    script: train/train_changet3_pre.py
+    source_path: ../VIT3-CD Oshadha
+    framework: pytorch
+    pretrained_backbone: H-ViT3-T (ImageNet)
+  changet3_pre_ld:
+    script: train/train_changet3_pre_ld.py
+    source_path: ../VIT3-CD Oshadha
+    framework: pytorch
+    pretrained_backbone: H-ViT3-T (ImageNet)
