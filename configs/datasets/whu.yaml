@@ -1,0 +1,18 @@
+name: whu
+display_name: WHU-CD
+protocol_id: whu_6096_762_762
+root: ${CDBENCH_DATA_WHU:-/marc-projects/hsi/Datasets/WHU-CD}
+input_size: [256, 256]
+known_leakage: false
+builder:
+  kind: list_files
+  split_dirs: {train: train, val: val, test: test}
+  t1_dir: A
+  t2_dir: B
+  mask_dir: label
+  mask_exts: [png, tif, tiff]
+  protocol_notes: >
+    Historical ORBIT protocol: 6096 / 762 / 762 non-randomised spatial split.  UNVERIFIED on this
+    server: the dataset directory was unreadable to the account that built this framework, so
+    counts and file layout are taken from the task specification and must be confirmed by
+    'cdbench datasets audit --dataset whu'.

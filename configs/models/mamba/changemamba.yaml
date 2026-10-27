@@ -1,0 +1,21 @@
+name: changemamba
+display_name: ChangeMamba (MambaBCD-Small / VMamba-S)
+family: mamba
+status: ENV_BLOCKED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: changemamba
+output_kind: logits2
+environment: cdbench-mamba
+source:
+  lock_entry: ChangeMamba
+  url: https://github.com/ChenHongruixuan/ChangeMamba
+  commit: 9ce9cec
+  license: Apache-2.0
+paper:
+  title_as_stated_in_legacy_readme: ChangeMamba (IEEE TGRS 2024)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: needs mamba_ssm/selective-scan CUDA ext + VMamba weights; legacy training used an mmseg-style loss and 50k iterations

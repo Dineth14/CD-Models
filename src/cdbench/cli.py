@@ -1,0 +1,314 @@
+"""cdbench command line interface."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from cdbench import __version__
+
+
+def _die(msg: str, code: int = 2):
+    print(f"error: {msg}", file=sys.stderr)
+    sys.exit(code)
+
+
+def _overrides(args) -> dict:
+    from cdbench.configuration.loader import parse_overrides
+    ov = parse_overrides(getattr(args, "set", None))
+    t = ov.setdefault("training", {})
+    for flag, key in (("epochs", "epochs"), ("batch_size", "batch_size"), ("seed", "seed"),
+                      ("accumulation_steps", "accumulation_steps"), ("workers", "workers")):
+        if getattr(args, flag, None) is not None:
+            t[key] = getattr(args, flag)
+    if getattr(args, "amp", None):
+        t["mixed_precision"] = args.amp
+    return ov
+
+
+def _maybe_dispatch(spec, argv: list[str]) -> None:
+    """Re-run this command inside the model's verified conda env when it differs from the current one."""
+    cur = os.environ.get("CONDA_DEFAULT_ENV")
+    if spec.environment and cur and spec.environment != cur and not os.environ.get("CDBENCH_NO_DISPATCH"):
+        conda = os.environ.get("CONDA_EXE", "conda")
+        print(f"[dispatch] model '{spec.name}' requires env '{spec.environment}' (current: '{cur}')", file=sys.stderr)
+        env = dict(os.environ, CDBENCH_NO_DISPATCH="1")
+        sys.exit(subprocess.call([conda, "run", "--no-capture-output", "-n", spec.environment, "python", "-m", "cdbench.cli", *argv], env=env))
+
+
+# ---------------------------------------------------------------- commands
+def cmd_doctor(a):
+    from cdbench.utils.env import environment_info, git_info
+    from cdbench.utils.paths import legacy_root, repo_root
+    info = environment_info()
+    print(f"cdbench {__version__}\nrepo        {repo_root()}\nlegacy root {legacy_root()}\ngit         {git_info(repo_root())}")
+    for k in ("python", "torch", "cuda_runtime", "cuda_available", "gpu_count", "conda_env"):
+        print(f"{k:<12}{info.get(k)}")
+    for i, g in enumerate(info.get("gpus", [])):
+        print(f"  gpu{i}: {g}")
+    if info.get("cuda_available"):
+        import torch
+        try:
+            x = torch.randn(8, 8, device="cuda", requires_grad=True)
+            (x @ x).sum().backward()
+            print("gpu forward/backward: OK")
+        except Exception as e:
+            print(f"gpu forward/backward: FAILED ({e})")
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=index,name,memory.used,memory.total,utilization.gpu", "--format=csv,noheader"],
+                             capture_output=True, text=True, timeout=20).stdout.strip()
+        print("nvidia-smi (shared GPUs: check utilisation before launching):\n" + "\n".join("  " + l for l in out.splitlines()))
+    except Exception:
+        print("nvidia-smi unavailable")
+
+
+def cmd_models(a):
+    from cdbench.registry import get_spec, load_specs
+    if a.models_cmd == "list":
+        specs = load_specs()
+        print(f"{'model':<28}{'family':<12}{'status':<18}{'env':<18}source")
+        for s in sorted(specs.values(), key=lambda s: (s.family, s.name)):
+            if a.family and s.family != a.family:
+                continue
+            print(f"{s.name:<28}{s.family:<12}{s.status:<18}{s.environment:<18}{s.source.get('url', '-')}")
+    else:
+        s = get_spec(a.model)
+        print(json.dumps(s.raw, indent=2, default=str))
+
+
+def cmd_datasets(a):
+    from cdbench.configuration.loader import load_dataset_config
+    from cdbench.data.audit import audit_manifest
+    from cdbench.data.manifest import ManifestSet
+    from cdbench.data.prepare import prepare_dataset
+    from cdbench.engine.pipeline import manifest_dir_for
+    from cdbench.utils.paths import repo_root
+    names = sorted(p.stem for p in (repo_root() / "configs" / "datasets").glob("*.yaml"))
+    if a.datasets_cmd == "list":
+        for n in names:
+            d = load_dataset_config(n)
+            md = manifest_dir_for({"dataset": d})
+            state = "manifest ready" if (md / "split_manifest.json").exists() else "not prepared"
+            audit = md / "audit.json"
+            st = json.loads(audit.read_text())["status"] if audit.exists() else "not audited"
+            print(f"{n:<16}{d['protocol_id']:<34}{state:<16}audit: {st}")
+        return
+    targets = names if getattr(a, "all", False) else [a.dataset]
+    for n in targets:
+        if n is None:
+            _die("give --dataset NAME or --all")
+        d = load_dataset_config(n)
+        cfg = {"dataset": d}
+        if a.datasets_cmd == "prepare":
+            ms = prepare_dataset(cfg, force=a.force)
+            print(f"{n}: wrote {ms.directory} counts={ms.meta['counts']} hash={ms.manifest_hash()[:12]}")
+        else:
+            md = manifest_dir_for(cfg)
+            if not (md / "split_manifest.json").exists():
+                print(f"{n}: no manifest ({md}); run 'cdbench datasets prepare --dataset {n}'")
+                continue
+            ms = ManifestSet.load(md)
+            rep = audit_manifest(ms, d.get("mask_encoding", "0_255"), max_samples=a.sample, out_path=md / "audit.json")
+            print(f"{n}: {rep['status']}  counts={ms.meta['counts']}  problems={rep['problems'][:3]} leakage={rep['leakage']}")
+
+
+def _build(a, protocol_default="standardized"):
+    from cdbench.configuration.loader import resolve_run_config
+    from cdbench.registry import build_adapter, get_spec
+    spec = get_spec(a.model)
+    if spec.status in ("SOURCE_UNVERIFIED", "ENV_BLOCKED"):
+        _die(f"model '{a.model}' is {spec.status}: {spec.notes}", 3)
+    if spec.datasets and a.dataset not in spec.datasets:
+        _die(f"model '{a.model}' does not support dataset '{a.dataset}' (supported: {spec.datasets})")
+    cfg = resolve_run_config(a.model, a.dataset, protocol=getattr(a, "protocol", protocol_default), overrides=_overrides(a))
+    return spec, cfg, build_adapter(cfg)
+
+
+def cmd_train(a):
+    from cdbench.engine.pipeline import execute_run
+    spec, cfg, adapter = _build(a)
+    if a.smoke_batches:
+        cfg["smoke"] = True
+    if spec.status != "READY" and not a.allow_unready:
+        print(f"warning: model status is {spec.status}; result will be labelled accordingly", file=sys.stderr)
+    _maybe_dispatch(spec, sys.argv[1:])
+    if a.devices and len(a.devices.split(",")) > 1:
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=a.devices)
+        rest = [x for x in sys.argv[1:]]
+        i = rest.index("--devices")
+        del rest[i:i + 2]
+        sys.exit(subprocess.call(["torchrun", f"--nproc_per_node={len(a.devices.split(','))}", "-m", "cdbench.cli", *rest, "--device", "cuda"], env=env))
+    summary = execute_run(cfg, adapter, family=spec.family, device=a.device, allow_known_leakage=a.allow_known_leakage,
+                          max_train_batches=a.smoke_batches, max_val_batches=a.smoke_batches,
+                          max_test_batches=a.smoke_batches, save_predictions=a.save_predictions)
+    print(json.dumps(summary, indent=2))
+
+
+def cmd_resume(a):
+    from cdbench.engine.pipeline import manifest_dir_for, finish_run
+    from cdbench.engine.run import find_run
+    from cdbench.data.manifest import ManifestSet
+    from cdbench.engine.trainer import train_run
+    from cdbench.registry import build_adapter
+    run = find_run(a.run)
+    cfg = run.read_config()
+    adapter = build_adapter(cfg)
+    ms = ManifestSet.load(manifest_dir_for(cfg))
+    train_run(cfg, adapter, run, ms, resume=True, device=a.device)
+    print(json.dumps(finish_run(cfg, adapter, run, ms, device=a.device), indent=2))
+
+
+def cmd_test(a):
+    from cdbench.engine.pipeline import retest_run
+    from cdbench.registry import build_adapter
+    if a.run:
+        res = retest_run(a.run, build_adapter, device=a.device, checkpoint=a.checkpoint, save_predictions=a.save_predictions)
+    else:
+        if not (a.model and a.dataset and a.checkpoint):
+            _die("use --run RUN_ID, or --model, --dataset and --checkpoint")
+        from cdbench.configuration.loader import resolve_run_config
+        from cdbench.data.manifest import ManifestSet
+        from cdbench.engine.checkpoint import load_checkpoint
+        from cdbench.engine.pipeline import manifest_dir_for
+        from cdbench.engine.run import RunDir
+        from cdbench.engine.tester import run_test
+        ck = load_checkpoint(Path(a.checkpoint))
+        cfg = ck.get("config") or resolve_run_config(a.model, a.dataset)  # config comes from checkpoint metadata when present
+        ms = ManifestSet.load(manifest_dir_for(cfg))
+        out = Path(a.output) if a.output else Path(a.checkpoint).parent.parent / "retest"
+        rd = RunDir(out); [d.mkdir(parents=True, exist_ok=True) for d in (rd.metrics, rd.path / "predictions")]
+        res = run_test(cfg, build_adapter(cfg), rd, ms, device=a.device, checkpoint=Path(a.checkpoint))
+    print(json.dumps({k: res[k] for k in ("precision", "recall", "f1", "iou", "oa", "bf1", "threshold", "n_samples")}, indent=2))
+
+
+def cmd_runs(a):
+    from cdbench.engine.run import find_run
+    from cdbench.utils.io import read_json
+    from cdbench.utils.paths import experiments_root
+    if a.runs_cmd == "list":
+        print(f"{'run_id':<64}{'status':<14}{'ep':<5}{'F1(test)':<10}")
+        for d in sorted(experiments_root().glob("*/*/*/run_*")):
+            if not (d / ".cdbench_run").exists():
+                continue
+            m = read_json(d / "run_manifest.json") if (d / "run_manifest.json").exists() else {}
+            s = read_json(d / "summary.json") if (d / "summary.json").exists() else {}
+            f1 = (s.get("test") or {}).get("f1")
+            print(f"{d.parents[1].name + '__' + d.parents[0].name + '__' + d.name:<64}{m.get('status', '?'):<14}{m.get('epochs_completed', ''):<5}{'' if f1 is None else format(f1, '.4f'):<10}")
+    else:
+        r = find_run(a.run)
+        print(json.dumps(r.read_manifest(), indent=2, default=str))
+
+
+def cmd_leaderboard(a):
+    from cdbench.reporting.leaderboard import build_leaderboard, collect_runs, render_text
+    rows = collect_runs()
+    print(render_text(build_leaderboard(rows, dataset=None if a.all else a.dataset, sort=a.sort)))
+
+
+def cmd_results(a):
+    from cdbench.reporting.leaderboard import build_leaderboard, collect_runs, export_csv, export_latex
+    rows = collect_runs()
+    out = Path(a.output) if a.output else Path("results/leaderboards") / f"leaderboard.{a.format}"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if a.format == "csv":
+        export_csv(rows, out)
+    else:
+        out.write_text(export_latex(build_leaderboard(rows)))
+    print(f"wrote {out}")
+
+
+def cmd_setup(a):
+    sys.exit(subprocess.call([sys.executable, str(Path(__file__).resolve().parents[2] / "scripts" / "validate_install.py")]))
+
+
+def cmd_benchmark(a):
+    from cdbench.engine.benchmark import run_benchmark
+    run_benchmark(Path(a.config), dry_run=a.dry_run, device=a.device)
+
+
+def cmd_reproduce(a):
+    from cdbench.engine.benchmark import reproduce
+    reproduce(a.run, execute=a.execute, device=a.device)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="cdbench", description="Unified binary change detection benchmark.")
+    p.add_argument("--version", action="version", version=__version__)
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("doctor", help="print environment, GPU and repository diagnostics").set_defaults(f=cmd_doctor)
+
+    m = sub.add_parser("models", help="list / inspect registered models")
+    ms = m.add_subparsers(dest="models_cmd", required=True)
+    ml = ms.add_parser("list"); ml.add_argument("--family")
+    mi = ms.add_parser("inspect"); mi.add_argument("--model", required=True)
+    m.set_defaults(f=cmd_models)
+
+    d = sub.add_parser("datasets", help="list / prepare manifests / audit integrity")
+    ds = d.add_subparsers(dest="datasets_cmd", required=True)
+    ds.add_parser("list")
+    dp = ds.add_parser("prepare"); dp.add_argument("--dataset"); dp.add_argument("--all", action="store_true"); dp.add_argument("--force", action="store_true")
+    da = ds.add_parser("audit"); da.add_argument("--dataset"); da.add_argument("--all", action="store_true")
+    da.add_argument("--sample", type=int, default=None, help="audit only the first N samples per split (result is PASS_PARTIAL, not accepted for training)")
+    d.set_defaults(f=cmd_datasets)
+
+    def common(sp):
+        sp.add_argument("--device", default="cuda:0")
+        sp.add_argument("--devices", help="comma list of GPU ids; >1 launches torchrun DDP")
+        sp.add_argument("--epochs", type=int); sp.add_argument("--batch-size", dest="batch_size", type=int)
+        sp.add_argument("--accumulation-steps", dest="accumulation_steps", type=int)
+        sp.add_argument("--workers", type=int); sp.add_argument("--seed", type=int)
+        sp.add_argument("--amp", choices=["auto", "bf16", "fp16", "off"])
+        sp.add_argument("--set", action="append", metavar="KEY=VAL", help="override any resolved config value, e.g. training.optimizer.lr=3e-4")
+
+    t = sub.add_parser("train", help="train, validate every epoch, then run the final test once")
+    t.add_argument("--model", required=True); t.add_argument("--dataset", required=True)
+    t.add_argument("--protocol", choices=["standardized", "native"], default="standardized")
+    t.add_argument("--allow-known-leakage", action="store_true", help="permit datasets whose audit found documented leakage (run is flagged)")
+    t.add_argument("--allow-unready", action="store_true"); t.add_argument("--save-predictions", action="store_true")
+    t.add_argument("--smoke-batches", type=int, help="limit every loop to N batches; marks the run as smoke (never ranked)")
+    common(t); t.set_defaults(f=cmd_train)
+
+    r = sub.add_parser("resume", help="resume an interrupted run from latest.pth"); r.add_argument("--run", required=True)
+    r.add_argument("--device", default="cuda:0"); r.set_defaults(f=cmd_resume)
+
+    te = sub.add_parser("test", help="re-evaluate the test split with best.pth and its stored threshold")
+    te.add_argument("--run"); te.add_argument("--model"); te.add_argument("--dataset"); te.add_argument("--checkpoint"); te.add_argument("--output")
+    te.add_argument("--device", default="cuda:0"); te.add_argument("--save-predictions", action="store_true"); te.set_defaults(f=cmd_test)
+
+    ru = sub.add_parser("runs", help="list / inspect runs")
+    rs = ru.add_subparsers(dest="runs_cmd", required=True); rs.add_parser("list")
+    ri = rs.add_parser("inspect"); ri.add_argument("--run", required=True); ru.set_defaults(f=cmd_runs)
+
+    lb = sub.add_parser("leaderboard", help="ranked tables of completed, comparable runs")
+    lb.add_argument("--dataset"); lb.add_argument("--all", action="store_true")
+    lb.add_argument("--sort", default="f1", choices=["f1", "iou", "bf1", "precision", "recall", "oa", "params", "fps", "memory"]); lb.set_defaults(f=cmd_leaderboard)
+
+    re_ = sub.add_parser("results", help="export results")
+    res = re_.add_subparsers(dest="results_cmd", required=True)
+    ex = res.add_parser("export"); ex.add_argument("--format", choices=["csv", "latex"], required=True); ex.add_argument("--output")
+    re_.set_defaults(f=cmd_results)
+
+    bm = sub.add_parser("benchmark", help="model x dataset x seed matrix (use --dry-run first)")
+    bm.add_argument("--config", required=True); bm.add_argument("--dry-run", action="store_true"); bm.add_argument("--device", default="cuda:0")
+    bm.set_defaults(f=cmd_benchmark)
+
+    rp = sub.add_parser("reproduce", help="rebuild the command / config of a finished run")
+    rp.add_argument("--run", required=True); rp.add_argument("--execute", action="store_true"); rp.add_argument("--device", default="cuda:0")
+    rp.set_defaults(f=cmd_reproduce)
+
+    se = sub.add_parser("setup", help="installation checks"); ses = se.add_subparsers(dest="setup_cmd", required=True)
+    ses.add_parser("verify"); se.set_defaults(f=cmd_setup)
+
+    a = p.parse_args(argv)
+    try:
+        a.f(a)
+    except (FileNotFoundError, KeyError, ValueError, RuntimeError) as e:
+        _die(f"{type(e).__name__}: {e}", 1)
+
+
+if __name__ == "__main__":
+    main()

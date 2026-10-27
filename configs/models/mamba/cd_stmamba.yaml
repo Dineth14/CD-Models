@@ -1,0 +1,14 @@
+adapter: null
+environment: cdbench-mamba
+datasets: []
+name: cd_stmamba
+display_name: CD-STMamba
+family: mamba
+status: SOURCE_UNVERIFIED
+source:
+  url: null
+paper:
+  title: 'CD-STMamba: Spatio-Temporal Interaction Mamba'
+  verified: false
+notes: 'Source search 2026-10-27: no result named CD-STMamba (search surfaced ChangeMamba and CDMamba only). No author-authorised implementation
+  located; nothing integrated.'

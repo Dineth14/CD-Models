@@ -1,0 +1,21 @@
+name: change3d
+display_name: Change3D
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: change3d
+output_kind: probs
+environment: cdbench
+source:
+  lock_entry: Change3D
+  url: https://github.com/zhuduowang/Change3D
+  commit: 2f51dea
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: Change3D (CVPR 2025)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: X3D-L pretrained weights required

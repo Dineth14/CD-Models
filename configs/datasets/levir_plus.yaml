@@ -1,0 +1,19 @@
+name: levir_plus
+display_name: LEVIR-CD+
+protocol_id: levir_plus_legacy_test_as_val
+root: ${CDBENCH_DATA_LEVIR:-/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val}
+input_size: [256, 256]
+known_leakage: true        # validation split IS the test split (see known_issues)
+builder:
+  kind: list_files
+  split_dirs: {train: train, val: val, test: test}
+  t1_dir: A
+  t2_dir: B
+  mask_dir: label
+  mask_exts: [png]
+  source_regex: '^(?P<source>.+)_y(?P<y>\d+)_x(?P<x>\d+)\.'
+  known_issues:
+    - "val == test (5568 identical patches): checkpoint selection and threshold selection see the test set. Literature-comparable only; NOT an unbiased protocol."
+  protocol_notes: >
+    Legacy CD-Models protocol: official train (637 pairs -> 10192 patches) for training, official
+    test (348 pairs -> 5568 patches) for both validation and test.

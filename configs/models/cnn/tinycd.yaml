@@ -1,0 +1,21 @@
+name: tinycd
+display_name: TinyCD
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: tinycd
+output_kind: probs
+environment: cdbench
+source:
+  lock_entry: Tiny_model_4_CD
+  url: https://github.com/AndreaCodegoni/Tiny_model_4_CD
+  commit: '1696827'
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: TinyCD (Neural Computing and Applications 2023)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: EfficientNet-B4 weights via timm/torchvision

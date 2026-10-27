@@ -1,0 +1,21 @@
+name: fc_siam_conc
+display_name: FC-Siam-conc
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: fc_siam_conc
+output_kind: logits2
+environment: cdbench
+source:
+  lock_entry: fully_convolutional_change_detection
+  url: https://github.com/rcdaudt/fully_convolutional_change_detection
+  commit: 4dd8323
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: Fully Convolutional Siamese Concatenation (ICIP 2018)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: ''

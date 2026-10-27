@@ -1,0 +1,24 @@
+# Standardized benchmark protocol (NOT any model's native paper protocol).
+seed: 42
+epochs: 200
+batch_size: 8                   # per device; per-model overrides in configs/models/*.yaml `training:`
+accumulation_steps: 1
+input_size: [256, 256]
+workers: 4
+optimizer: {name: adamw, lr: 1.0e-4, weight_decay: 0.01, betas: [0.9, 0.999]}
+scheduler: {name: cosine, warmup_epochs: 0, min_lr_ratio: 0.0}
+loss: bce_dice                  # shared loss; native protocols keep the model's original loss
+mixed_precision: auto
+grad_clip_norm: null
+validation_interval: 1
+checkpoint_metric: val_f1
+checkpoint_mode: max
+threshold_source: validation    # validation | native | fixed
+final_test: true
+save_best: true
+save_latest: true
+keep_latest_after_success: false
+early_stopping: {enabled: false, patience: 20}
+deterministic: false
+tensorboard: true
+val_bf1: true

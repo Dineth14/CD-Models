@@ -1,0 +1,21 @@
+name: bifa
+display_name: BiFA
+family: transformer
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: bifa
+output_kind: logits2
+environment: cdbench
+source:
+  lock_entry: BiFA
+  url: https://github.com/zmoka-zht/BiFA
+  commit: 4b439a4
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: 'BiFA: Remote Sensing Image Change Detection with Bitemporal Feature Alignment'
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: ''

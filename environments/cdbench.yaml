@@ -1,0 +1,31 @@
+# Primary benchmark environment. Chosen from the server probe in
+# environments/compatibility/ada_probe.md:
+#   driver 580.x (CUDA 13.0 capable) -> any cu12x wheel runs; cu124 matches the
+#   torch 2.6.0 stack the legacy CD-Models results were produced with and the
+#   prebuilt mamba_ssm / mmcv wheel matrix used by ChangeMamba / CDMamba.
+name: cdbench
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - ninja
+  - cmake
+  - git
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - torch==2.6.0+cu124
+      - torchvision==0.21.0+cu124
+      - numpy<2
+      - scipy
+      - pillow
+      - pyyaml
+      - pandas
+      - opencv-python-headless
+      - scikit-image
+      - tensorboard
+      - tqdm
+      - einops
+      - timm
+      - fvcore
+      - pytest

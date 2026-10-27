@@ -1,0 +1,15 @@
+adapter: null
+environment: cdbench-foundation
+datasets: []
+name: peftcd_sam2
+display_name: PeftCD (SAM2)
+family: foundation
+status: SOURCE_UNVERIFIED
+source:
+  url: https://github.com/dyzy41/PeftCD
+  candidate_head: 2c889c6e96d73b64dec8203c88922566c0efe396
+  license: UNVERIFIED
+paper:
+  verified: false
+notes: User-supplied repo exists; not cloned/verified. Optional foundation-model variant (needs gated/large pretrained weights). No
+  adapter yet.

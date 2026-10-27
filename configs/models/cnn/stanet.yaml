@@ -1,0 +1,21 @@
+name: stanet
+display_name: STANet
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: stanet
+output_kind: distance
+environment: cdbench
+source:
+  lock_entry: STANet
+  url: https://github.com/justchenhao/STANet
+  commit: 6152d72
+  license: BSD-2-Clause
+paper:
+  title_as_stated_in_legacy_readme: Spatial-Temporal Attention Network (Remote Sensing 2020)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: outputs an L2 feature-distance map; legacy decision rule is distance > 1.0 (mapped to logit = d - 1)

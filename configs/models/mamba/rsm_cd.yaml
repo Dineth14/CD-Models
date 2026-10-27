@@ -1,0 +1,21 @@
+name: rsm_cd
+display_name: RSM-CD (RS-Mamba)
+family: mamba
+status: ENV_BLOCKED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: rsm_cd
+output_kind: logits2
+environment: cdbench-mamba
+source:
+  lock_entry: RSM-CD
+  url: https://github.com/NJU-LHRS/Official_Remote_Sensing_Mamba
+  commit: 997866c
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: RS-Mamba for Large Remote Sensing Image Dense Prediction (arXiv 2024)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: legacy README marks the run as Failed

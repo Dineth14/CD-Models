@@ -1,0 +1,602 @@
+{
+ "dee158d5d9953acd:14": [
+  "third_party/EdgeRefNet/samples_WHU/list/test.txt",
+  "third_party/EdgeRefNet/samples_WHU/list/train.txt",
+  "third_party/EdgeRefNet/samples_WHU/list/val.txt"
+ ],
+ "9b48dee899ddea3e:153": [
+  "third_party/EdgeRefNet/samples_LEVIR/list/demo.txt",
+  "ChangeFormer/samples_LEVIR/list/demo.txt",
+  "BIT_CD/samples/list/demo.txt"
+ ],
+ "012793688e6a3ddc:11711": [
+  "third_party/EdgeRefNet/misc/imutils.py",
+  "ChangeFormer/misc/imutils.py",
+  "BIT_CD/misc/imutils.py",
+  "AEGFNet/misc/imutils.py"
+ ],
+ "5db4f74d291a57f3:1892": [
+  "third_party/EdgeRefNet/misc/logger_tool.py",
+  "model_repos/elgcnet/misc/logger_tool.py",
+  "ChangeFormer/misc/logger_tool.py",
+  "BIT_CD/misc/logger_tool.py",
+  "AEGFNet/misc/logger_tool.py"
+ ],
+ "6028641b3b98a7b2:5411": [
+  "third_party/EdgeRefNet/misc/metric_tool.py",
+  "ChangeFormer/misc/metric_tool.py",
+  "BIT_CD/misc/metric_tool.py"
+ ],
+ "5a8a89bc331d1dcc:991": [
+  "third_party/EdgeRefNet/misc/pyutils.py",
+  "ChangeFormer/misc/pyutils.py",
+  "BIT_CD/misc/pyutils.py",
+  "AEGFNet/misc/pyutils.py"
+ ],
+ "3bb49b0f87fbe94d:19710": [
+  "third_party/EdgeRefNet/misc/torchutils.py",
+  "BIT_CD/misc/torchutils.py"
+ ],
+ "896b6dc7686b1591:7065": [
+  "third_party/EdgeRefNet/datasets/data_utils.py",
+  "ChangeFormer/datasets/data_utils.py"
+ ],
+ "2f8968d5601036a4:5075": [
+  "third_party/EdgeRefNet/custom_models/ChangeFormerBaseNetworks.py",
+  "third_party/EdgeRefNet/custom_models/TransformerBaseNetworks.py",
+  "ChangeFormer/models/ChangeFormerBaseNetworks.py"
+ ],
+ "da2c8292836c8b58:12005": [
+  "third_party/EdgeRefNet/custom_models/DTCDSCN.py",
+  "ChangeFormer/models/DTCDSCN.py"
+ ],
+ "acd75be12d21488c:22": [
+  "third_party/EdgeRefNet/custom_models/__init__.py",
+  "ChangeFormer/models/__init__.py",
+  "BIT_CD/models/__init__.py"
+ ],
+ "49313cf3eb1aec3e:2292": [
+  "third_party/EdgeRefNet/custom_models/basic_model.py",
+  "BIT_CD/models/basic_model.py"
+ ],
+ "7f9cb1f860a75680:6097": [
+  "third_party/EdgeRefNet/custom_models/help_funcs.py",
+  "BIT_CD/models/help_funcs.py"
+ ],
+ "b9ec63a09859afe4:2721": [
+  "results/tinycd/dsifn_cd/logs/run_0001/models/change_classifier.py",
+  "results/tinycd/dsifn_cd/logs/run_0000/models/change_classifier.py",
+  "model_repos/Tiny_model_4_CD/models/change_classifier.py",
+  "model_repos/TinyCD/models/change_classifier.py"
+ ],
+ "5fcfef498f68b53e:3277": [
+  "results/tinycd/dsifn_cd/logs/run_0001/models/layers.py",
+  "results/tinycd/dsifn_cd/logs/run_0000/models/layers.py",
+  "model_repos/Tiny_model_4_CD/models/layers.py",
+  "model_repos/TinyCD/models/layers.py"
+ ],
+ "8447e3373787f050:1403": [
+  "results/stanet/sysu_cd/metrics_test.json",
+  "results/stanet/sysu_cd/metrics/test_metrics.json"
+ ],
+ "4530d6b127ee7e32:1432": [
+  "results/stanet/levir_cd_test_as_val/metrics_test.json",
+  "results/stanet/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "0e11f421e0caab59:1922": [
+  "results/stanet/dsifn_cd/metrics_test.json",
+  "results/stanet/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "42f09ec02e67906e:1462": [
+  "results/siam_nestedunet/levir_cd_test_as_val/metrics_test.json",
+  "results/siam_nestedunet/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "2a62610eb4ec67b8:1965": [
+  "results/siam_nestedunet/dsifn_cd/metrics_test.json",
+  "results/siam_nestedunet/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "8148cac109cfd191:1449": [
+  "results/schanger/levir_cd_test_as_val/metrics_test.json",
+  "results/schanger/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "d3ec5ef58da62c89:1421": [
+  "results/schanger/dsifn_cd/metrics_test.json",
+  "results/schanger/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "9d0702070c6e39e5:1949": [
+  "results/ifnet/whu_cd/metrics_test.json",
+  "results/ifnet/whu_cd/metrics/test_metrics.json"
+ ],
+ "b5edbca12a7f9886:1423": [
+  "results/ifnet/sysu_cd/metrics_test.json",
+  "results/ifnet/sysu_cd/metrics/test_metrics.json"
+ ],
+ "3211fe2e80a6936b:1993": [
+  "results/ifnet/levir_cd_test_as_val/metrics_test.json",
+  "results/ifnet/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "b98010a2b48d9702:1952": [
+  "results/ifnet/dsifn_cd/metrics_test.json",
+  "results/ifnet/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "b198c357e60711c3:1440": [
+  "results/hanet/levir_cd_test_as_val/metrics_test.json",
+  "results/hanet/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "6105616be89238c1:1934": [
+  "results/hanet/dsifn_cd/metrics_test.json",
+  "results/hanet/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "3f1b0888c4f9cef7:1944": [
+  "results/fc_siam_diff/whu_cd/metrics_test.json",
+  "results/fc_siam_diff/whu_cd/metrics/test_metrics.json"
+ ],
+ "a026ab1eabf8f062:1963": [
+  "results/fc_siam_diff/sysu_cd/metrics_test.json",
+  "results/fc_siam_diff/sysu_cd/metrics/test_metrics.json"
+ ],
+ "78eaeb83fb3aa235:1997": [
+  "results/fc_siam_diff/levir_cd_test_as_val/metrics_test.json",
+  "results/fc_siam_diff/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "3e2fad6eec771b71:1951": [
+  "results/fc_siam_diff/dsifn_cd/metrics_test.json",
+  "results/fc_siam_diff/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "f54023cfdc76f921:1943": [
+  "results/fc_siam_conc/whu_cd/metrics_test.json",
+  "results/fc_siam_conc/whu_cd/metrics/test_metrics.json"
+ ],
+ "e839345e863069d9:1959": [
+  "results/fc_siam_conc/sysu_cd/metrics_test.json",
+  "results/fc_siam_conc/sysu_cd/metrics/test_metrics.json"
+ ],
+ "70163c8a301ed5c2:1992": [
+  "results/fc_siam_conc/levir_cd_test_as_val/metrics_test.json",
+  "results/fc_siam_conc/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "542f563c7a3db10f:1941": [
+  "results/fc_siam_conc/dsifn_cd/metrics_test.json",
+  "results/fc_siam_conc/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "6adca31e2f7feb90:1932": [
+  "results/fc_ef/whu_cd/metrics_test.json",
+  "results/fc_ef/whu_cd/metrics/test_metrics.json"
+ ],
+ "faedd7be6d4c3402:1940": [
+  "results/fc_ef/sysu_cd/metrics_test.json",
+  "results/fc_ef/sysu_cd/metrics/test_metrics.json"
+ ],
+ "57033b587d3f25d4:1975": [
+  "results/fc_ef/levir_cd_test_as_val/metrics_test.json",
+  "results/fc_ef/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "edc212fd58ff9a33:1933": [
+  "results/fc_ef/dsifn_cd/metrics_test.json",
+  "results/fc_ef/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "ef623eb30170b94c:1930": [
+  "results/dsamnet/whu_cd/metrics_test.json",
+  "results/dsamnet/whu_cd/metrics/test_metrics.json"
+ ],
+ "6045db6d68e91a29:1984": [
+  "results/dsamnet/levir_cd_test_as_val/metrics_test.json",
+  "results/dsamnet/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "3169132cae02702a:1940": [
+  "results/dsamnet/dsifn_cd/metrics_test.json",
+  "results/dsamnet/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "113fb0730c43ed96:1548": [
+  "results/changemamba/whu_cd/logs/eval_stderr.log",
+  "results/changemamba/sysu_cd/logs/eval_stderr.log",
+  "results/changemamba/dsifn_cd/logs/eval_stderr.log"
+ ],
+ "de9517f26b08b6b6:649038370": [
+  "results/changemamba/whu_cd/checkpoints/best_model.pth",
+  "results/changemamba/whu_cd/checkpoints/latest.pth",
+  "results/changemamba/whu_cd/checkpoints/WHU/MambaBCD_Small_1783258442.9214964/best_model.pth"
+ ],
+ "d81cc52e9abbfdb3:649382498": [
+  "results/changemamba/sysu_cd/checkpoints/best_model.pth",
+  "results/changemamba/sysu_cd/checkpoints/latest.pth",
+  "results/changemamba/sysu_cd/checkpoints/SYSU-CD/MambaBCD_Small_1783163077.0729709/best_model.pth"
+ ],
+ "fc5ad6c62b1a0560:649519586": [
+  "results/changemamba/levir_val_as_test/checkpoints/best_model.pth",
+  "results/changemamba/levir_val_as_test/checkpoints/latest.pth",
+  "results/changemamba/levir_val_as_test/checkpoints/LEVIR/MambaBCD_Small_1783799387.0019937/best_model.pth"
+ ],
+ "916d7e4599c4caa4:648967138": [
+  "results/changemamba/dsifn_cd/checkpoints/best_model.pth",
+  "results/changemamba/dsifn_cd/checkpoints/latest.pth",
+  "results/changemamba/dsifn_cd/checkpoints/DSIFN/MambaBCD_Small_1783059195.2871742/best_model.pth"
+ ],
+ "f1478c6723c1d272:1966": [
+  "results/changeformer/sysu_cd/metrics_test.json",
+  "results/changeformer/sysu_cd/metrics/test_metrics.json"
+ ],
+ "fcb29ed80f70b37c:2003": [
+  "results/changeformer/levir_cd_test_as_val/metrics_test.json",
+  "results/changeformer/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "f3689fa7a8241f1b:1955": [
+  "results/changeformer/dsifn_cd/metrics_test.json",
+  "results/changeformer/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "291599e6d59450b6:1941": [
+  "results/cgnet/whu_cd/metrics_test.json",
+  "results/cgnet/whu_cd/metrics/test_metrics.json"
+ ],
+ "d7fba1e8132465ab:1988": [
+  "results/cgnet/levir_cd_test_as_val/metrics_test.json",
+  "results/cgnet/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "208bc5ffe9bfee8b:1929": [
+  "results/cgnet/dsifn_cd/metrics_test.json",
+  "results/cgnet/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "3757b8991754b305:1940": [
+  "results/bit_cd/whu_cd/metrics_test.json",
+  "results/bit_cd/whu_cd/metrics/test_metrics.json"
+ ],
+ "312976a80b13970b:817": [
+  "results/bit_cd/whu_cd/logs/train_stderr.log",
+  "results/bit_cd/dsifn_cd/logs/train_stderr.log"
+ ],
+ "a9ac0c3ac83c40e1:5": [
+  "results/bit_cd/whu_cd/logs/train_stdout.log",
+  "results/bit_cd/dsifn_cd/logs/train_stdout.log"
+ ],
+ "ec23e094486d5327:1948": [
+  "results/bit_cd/sysu_cd/metrics_test.json",
+  "results/bit_cd/sysu_cd/metrics/test_metrics.json"
+ ],
+ "48bb077a28d04678:1985": [
+  "results/bit_cd/levir_cd_test_as_val/metrics_test.json",
+  "results/bit_cd/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "fc7a50ac90e98c02:1943": [
+  "results/bit_cd/dsifn_cd/metrics_test.json",
+  "results/bit_cd/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "17bb8d717e4ee5b5:1980": [
+  "results/bifa/levir_cd_test_as_val/metrics_test.json",
+  "results/bifa/levir_cd_test_as_val/metrics/test_metrics.json"
+ ],
+ "0ac6058840dbbc21:1937": [
+  "results/bifa/dsifn_cd/metrics_test.json",
+  "results/bifa/dsifn_cd/metrics/test_metrics.json"
+ ],
+ "c37e28bc3c905d07:83": [
+  "model_repos/open-cd/requirements.txt",
+  "BSCNet/requirements.txt"
+ ],
+ "1f7e2a939ff1101f:566": [
+  "model_repos/open-cd/tools/slurm_test.sh",
+  "BSCNet/tools/slurm_test.sh"
+ ],
+ "f6e6b17e8eee0a69:539": [
+  "model_repos/open-cd/tools/slurm_train.sh",
+  "BSCNet/tools/slurm_train.sh"
+ ],
+ "d67275d69b781a3b:172": [
+  "model_repos/open-cd/requirements/docs.txt",
+  "BSCNet/requirements/docs.txt"
+ ],
+ "63d400c16912b965:35": [
+  "model_repos/open-cd/requirements/readthedocs.txt",
+  "BSCNet/requirements/readthedocs.txt"
+ ],
+ "7659c54aa7df9525:2821": [
+  "model_repos/elgcnet/utils.py",
+  "ChangeFormer/utils.py",
+  "BIT_CD/utils.py"
+ ],
+ "c0c822a46d2cc1ab:8519": [
+  "model_repos/elgcnet/models/losses.py",
+  "ChangeFormer/models/losses.py"
+ ],
+ "c97844fb3fe80eab:4336": [
+  "model_repos/Tiny_model_4_CD/README.md",
+  "model_repos/TinyCD/README.md"
+ ],
+ "91a82efac70581ca:4883": [
+  "model_repos/Tiny_model_4_CD/requirements.txt",
+  "model_repos/TinyCD/requirements.txt"
+ ],
+ "c3bead0033391c3f:2836": [
+  "model_repos/Tiny_model_4_CD/test_ondata.py",
+  "model_repos/TinyCD/test_ondata.py"
+ ],
+ "743645b87199c96b:1276499": [
+  "model_repos/Tiny_model_4_CD/pretrained_models/levir_best.pth",
+  "model_repos/TinyCD/pretrained_models/levir_best.pth"
+ ],
+ "13759cd8ccaa1397:1276627": [
+  "model_repos/Tiny_model_4_CD/pretrained_models/whu_best.pth",
+  "model_repos/TinyCD/pretrained_models/whu_best.pth"
+ ],
+ "26ad0156dc32448f:5797": [
+  "model_repos/Tiny_model_4_CD/metrics/metric_tool.py",
+  "model_repos/TinyCD/metrics/metric_tool.py"
+ ],
+ "5bf668f17db1e8da:3196": [
+  "model_repos/ChangeMamba/kernels/selective_scan/README.md",
+  "CDMamba/models/changemamba_cd_help/kernels/selective_scan/README.md"
+ ],
+ "a859881b5c879f08:22104": [
+  "model_repos/ChangeMamba/kernels/selective_scan/test_selective_scan.py",
+  "CDMamba/models/changemamba_cd_help/kernels/selective_scan/test_selective_scan.py"
+ ],
+ "a5eb3a92d0200324:40000": [
+  "model_repos/ChangeMamba/changedetection/datasets/data_name_list/SYSU-CD/test_set.txt",
+  "model_repos/ChangeMamba/changedetection/datasets/data_name_list/SYSU-CD/val_set.txt"
+ ],
+ "4299d34ed7aacd57:10558": [
+  "generated_dataset_views/whu_cd/tinycd/list/test.txt",
+  "generated_dataset_views/whu_cd/legacy_list/list/test.txt"
+ ],
+ "caf2a58af9de3318:96426": [
+  "generated_dataset_views/whu_cd/tinycd/list/train.txt",
+  "generated_dataset_views/whu_cd/legacy_list/list/train.txt",
+  "generated_dataset_views/whu_cd/changemamba/train_set.txt"
+ ],
+ "2afdae0c6d592ec1:9796": [
+  "generated_dataset_views/whu_cd/tinycd/list/val.txt",
+  "generated_dataset_views/whu_cd/legacy_list/list/val.txt",
+  "generated_dataset_views/whu_cd/changemamba/test_set.txt"
+ ],
+ "6603a16a35f1a916:288000": [
+  "generated_dataset_views/sysu_cd/legacy_list/list/train.txt",
+  "generated_dataset_views/sysu_cd/changemamba/train_set.txt"
+ ],
+ "c20e3469151d4826:80000": [
+  "generated_dataset_views/sysu_cd/legacy_list/list/val.txt",
+  "generated_dataset_views/sysu_cd/changemamba/test_set.txt"
+ ],
+ "a4851fee3cb62ac0:172608": [
+  "generated_dataset_views/levir_val_as_test/changemamba/test_set.txt",
+  "generated_dataset_views/levir_cd_test_as_val/legacy_list/list/val.txt",
+  "generated_dataset_views/levir_cd_test_as_val/changemamba/test_set.txt"
+ ],
+ "3a47d603c4d40619:334608": [
+  "generated_dataset_views/levir_val_as_test/changemamba/train_set.txt",
+  "generated_dataset_views/levir_cd_test_as_val/legacy_list/list/train.txt",
+  "generated_dataset_views/levir_cd_test_as_val/changemamba/train_set.txt"
+ ],
+ "b1c934c563d257c4:614": [
+  "generated_dataset_views/dsifn_cd/tinycd/list/test.txt",
+  "generated_dataset_views/dsifn_cd/legacy_list/list/test.txt"
+ ],
+ "6e574c1af6f048df:56588": [
+  "generated_dataset_views/dsifn_cd/tinycd/list/train.txt",
+  "generated_dataset_views/dsifn_cd/legacy_list/list/train.txt",
+  "generated_dataset_views/dsifn_cd/changemamba/train_set.txt"
+ ],
+ "375d3baebc465e4c:4665": [
+  "generated_dataset_views/dsifn_cd/tinycd/list/val.txt",
+  "generated_dataset_views/dsifn_cd/legacy_list/list/val.txt",
+  "generated_dataset_views/dsifn_cd/changemamba/test_set.txt"
+ ],
+ "b10e18a7087187c0:227": [
+  "archive/pre_integration_results_20260702T000000Z/rsm_cd/wildfire_s2/logs/train_stderr.log",
+  "archive/pre_integration_results_20260702T000000Z/rsm_cd/whu_cd/logs/train_stderr.log",
+  "archive/pre_integration_results_20260702T000000Z/rsm_cd/sysu_cd/logs/train_stderr.log",
+  "archive/pre_integration_results_20260702T000000Z/rsm_cd/levir_cd_test_as_val/logs/train_stderr.log",
+  "archive/pre_integration_results_20260702T000000Z/rsm_cd/dsifn_cd/logs/train_stderr.log"
+ ],
+ "63821bbde87b76fc:1533": [
+  "archive/pre_integration_results_20260702T000000Z/changemamba/wildfire_s2/logs/train_stderr.log",
+  "archive/pre_integration_results_20260702T000000Z/changemamba/whu_cd/logs/train_stderr.log",
+  "archive/pre_integration_results_20260702T000000Z/changemamba/sysu_cd/logs/train_stderr.log",
+  "archive/pre_integration_results_20260702T000000Z/changemamba/levir_cd_test_as_val/logs/train_stderr.log"
+ ],
+ "ce2f6b137bb9268f:489": [
+  "Siam-NestedUNet/utils/losses.py",
+  "AEGFNet/tool/losses.py"
+ ],
+ "4537007de8fec9bf:2119": [
+  "RSM-CD/semantic_segmentation_mamba/utils/losses.py",
+  "RSM-CD/change_detection_mamba/utils/losses.py"
+ ],
+ "7ce266f1ab5679be:4509": [
+  "RSM-CD/change_detection_mamba/wandb/offline-run-20260531_170248-3i04bmx4/files/requirements.txt",
+  "RSM-CD/change_detection_mamba/wandb/offline-run-20260531_165549-dh664m3x/files/requirements.txt",
+  "RSM-CD/change_detection_mamba/wandb/offline-run-20260531_163640-hhhm7fee/files/requirements.txt",
+  "RSM-CD/change_detection_mamba/wandb/offline-run-20260531_163011-k64pd3s4/files/requirements.txt",
+  "RSM-CD/change_detection_mamba/wandb/offline-run-20260531_162528-dirs6v0b/files/requirements.txt",
+  "RSM-CD/change_detection_mamba/wandb/offline-run-20260531_134346-vjxyzbci/files/requirements.txt"
+ ],
+ "6551077888e9514f:3518": [
+  "EGRCNN/evaluate_boundaries.py",
+  "AEGFNet/evaluate_boundaries.py"
+ ],
+ "048f53e6ca01ac58:38": [
+  "EGRCNN/.vscode/settings.json",
+  ".vscode/settings.json"
+ ],
+ "d02e91fe125b82e6:21": [
+  "Change3D/eval_func/meteor/__init__.py",
+  "Change3D/eval_func/cider/__init__.py",
+  "Change3D/eval_func/bleu/__init__.py"
+ ],
+ "fc5e04d797bc1240:18268": [
+  "CDMamba/models/acabfnet.py",
+  "BiFA/models/acabfnet.py"
+ ],
+ "22cc170e8760d300:20375": [
+  "CDMamba/models/darnet.py",
+  "BiFA/models/darnet.py"
+ ],
+ "353e885b54160322:5715": [
+  "CDMamba/models/deformconv.py",
+  "BiFA/models/deformconv.py"
+ ],
+ "4de1211ad01c560a:12144": [
+  "CDMamba/models/dminet.py",
+  "BiFA/models/dminet.py"
+ ],
+ "dc399b34a2570b19:5905": [
+  "CDMamba/models/fc_ef.py",
+  "BiFA/models/fc_ef.py"
+ ],
+ "275698bc57c51cb8:6019": [
+  "CDMamba/models/fc_siam_conc.py",
+  "BiFA/models/fc_siam_conc.py"
+ ],
+ "5076d6f4ddbd2699:6090": [
+  "CDMamba/models/fc_sima_diff.py",
+  "BiFA/models/fc_sima_diff.py"
+ ],
+ "1f96097184848224:6094": [
+  "CDMamba/models/help_funcs.py",
+  "BiFA/models/help_funcs.py"
+ ],
+ "13c8d7618448287b:1285": [
+  "CDMamba/models/help_funs.py",
+  "BiFA/models/help_funs.py"
+ ],
+ "ec99484975e7f9ae:6314": [
+  "CDMamba/models/ifnet.py",
+  "BiFA/models/ifnet.py"
+ ],
+ "c437ccf11e3b85a3:5703": [
+  "CDMamba/models/mscanet.py",
+  "BiFA/models/mscanet.py"
+ ],
+ "3bc2a8bdea87f706:3554": [
+  "CDMamba/models/networks.py",
+  "BiFA/models/networks.py"
+ ],
+ "863ab3f24925839c:4460": [
+  "CDMamba/models/paformer.py",
+  "BiFA/models/paformer.py"
+ ],
+ "1d83424b36a4ecb4:14372": [
+  "CDMamba/models/resnet.py",
+  "BiFA/models/resnet.py"
+ ],
+ "49b174e4123d8445:8621": [
+  "CDMamba/models/snunet.py",
+  "BiFA/models/snunet.py"
+ ],
+ "a31691df8d617564:10422": [
+  "CDMamba/models/snunet_help/model_help.py",
+  "CDMamba/models/darnet_help/models_help.py",
+  "BiFA/models/snunet_help/model_help.py",
+  "BiFA/models/darnet_help/models_help.py"
+ ],
+ "2974e4bba88f0e66:9745": [
+  "CDMamba/models/paformer_help/backbone_help.py",
+  "BiFA/models/paformer_help/backbone_help.py"
+ ],
+ "1ca1e1ca7a15130c:6772": [
+  "CDMamba/models/paformer_help/transmodel.py",
+  "BiFA/models/paformer_help/transmodel.py"
+ ],
+ "e0b455e2cf7bf5e6:10119": [
+  "CDMamba/models/mscanet_help/backbone_help.py",
+  "BiFA/models/mscanet_help/backbone_help.py"
+ ],
+ "01ffb0ad88411d42:5174": [
+  "CDMamba/models/mscanet_help/transmodel.py",
+  "BiFA/models/mscanet_help/transmodel.py"
+ ],
+ "595829886a7bbacc:1588": [
+  "CDMamba/models/ifnet_help/_block.py",
+  "BiFA/models/ifnet_help/_block.py"
+ ],
+ "c20c1cd12eb5da70:1372": [
+  "CDMamba/models/ifnet_help/_common.py",
+  "BiFA/models/ifnet_help/_common.py"
+ ],
+ "f46c71379e8b807c:3222": [
+  "CDMamba/models/fc_ef_help/_block.py",
+  "BiFA/models/fc_ef_help/_block.py"
+ ],
+ "f91614784b2a4e2f:512": [
+  "CDMamba/models/fc_ef_help/_utils.py",
+  "BiFA/models/fc_ef_help/_utils.py"
+ ],
+ "47973339f0b0d5c8:2175": [
+  "CDMamba/models/darnet_help/init_weights.py",
+  "BiFA/models/darnet_help/init_weights.py"
+ ],
+ "c4b3b3bc4a5e781c:11087": [
+  "CDMamba/models/darnet_help/layers.py",
+  "BiFA/models/darnet_help/layers.py"
+ ],
+ "50f7e4cfe6e4ced3:2963": [
+  "CDMamba/models/darnet_help/loss_help.py",
+  "BiFA/models/darnet_help/loss_help.py"
+ ],
+ "01ba4719c80b6fe9:1": [
+  "CDMamba/models/changemamba_cd_help/kernels/selective_scan/selective_scan.egg-info/dependency_links.txt",
+  "BSCNet/mmsegmentation.egg-info/dependency_links.txt"
+ ],
+ "ade0838a4235dd17:9393": [
+  "CDMamba/models/backbone/ConvNeXt.py",
+  "BiFA/models/backbone/ConvNeXt.py"
+ ],
+ "5807c2deb1a72be1:1472": [
+  "CDMamba/models/backbone/SeparableCov.py",
+  "BiFA/models/backbone/SeparableCov.py"
+ ],
+ "fb35a5586003758a:7888": [
+  "CDMamba/models/backbone/c2fn.py",
+  "BiFA/models/backbone/c2fn.py"
+ ],
+ "cce51830245a05b1:7566": [
+  "CDMamba/models/backbone/my_transformer.py",
+  "BiFA/models/backbone/my_transformer.py"
+ ],
+ "602f346053fcb88d:29439": [
+  "CDMamba/models/backbone/swin.py",
+  "BiFA/models/backbone/swin.py"
+ ],
+ "7423d7d00a8875d0:29087": [
+  "CDMamba/models/backbone/swin_z.py",
+  "BiFA/models/backbone/swin_z.py"
+ ],
+ "85c1b97ed5da3341:18579": [
+  "CDMamba/models/backbone/vit.py",
+  "BiFA/models/backbone/vit.py"
+ ],
+ "f5960fdfeaec26c8:938": [
+  "CDMamba/models/backbone/window_process.py",
+  "BiFA/models/backbone/window_process.py"
+ ],
+ "3977d5ce6a7f8d8b:48": [
+  "BSCNet/tests/__init__.py",
+  "BSCNet/tests/test_models/__init__.py",
+  "BSCNet/tests/test_models/test_segmentors/__init__.py",
+  "BSCNet/tests/test_models/test_necks/__init__.py",
+  "BSCNet/tests/test_models/test_losses/__init__.py",
+  "BSCNet/tests/test_models/test_heads/__init__.py"
+ ],
+ "ef2471a9f03b3fb2:13068": [
+  "BSCNet/mmseg/models/backbones/erfnet.py",
+  "BSCNet/mmseg/models/backbones/else/erfnet.py"
+ ],
+ "080ca6b76ae59446:25804": [
+  "BSCNet/mmseg/models/backbones/resnet.py",
+  "BSCNet/mmseg/models/backbones/else/resnet.py"
+ ],
+ "9aae9adf868f699c:802": [
+  "BSCNet/docs_zh-CN/api.rst",
+  "BSCNet/docs/api.rst"
+ ],
+ "1d41d3136fbf2940:157": [
+  "BSCNet/docs_zh-CN/switch_language.md",
+  "BSCNet/docs/switch_language.md"
+ ],
+ "f25ee2343e8ec3ae:157": [
+  "BSCNet/docs_zh-CN/tutorials/index.rst",
+  "BSCNet/docs/tutorials/index.rst"
+ ],
+ "069b947d1738db0c:14438": [
+  "AEGFNet/models/resnet.py",
+  "AEGFNet/compare/resnet.py"
+ ]
+}

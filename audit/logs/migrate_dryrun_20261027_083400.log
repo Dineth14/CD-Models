@@ -1,0 +1,81 @@
+[1/5] scanning /marc-projects/hsi/CD-Models (read-only, symlinks not followed)
+      50000 entries
+      100000 entries
+      150000 entries
+      200000 entries
+      250000 entries
+      300000 entries
+      350000 entries
+      400000 entries
+      450000 entries
+      500000 entries
+      550000 entries
+      600000 entries
+      650000 entries
+      700000 entries
+      709445 entries; git repos: 27; unreadable dirs: 0
+[2/5] hashing important artifacts
+      hashed 2000/13075 (1282s)
+      hashed 4000/13075 (1465s)
+      hashed 6000/13075 (1976s)
+      hashed 8000/13075 (4452s)
+      hashed 10000/13075 (4632s)
+      hashed 12000/13075 (6381s)
+[3/5] analysing duplicates, symlinks, external dependencies
+[4/5] writing migration_manifest.csv (dry-run plan)
+[5/5] summary
+{
+ "entries": 709445,
+ "total_bytes": 75357412460,
+ "by_type": {
+  "checkpoint": {
+   "count": 439,
+   "bytes": 69209895203
+  },
+  "doc": {
+   "count": 134,
+   "bytes": 1125440
+  },
+  "image": {
+   "count": 377654,
+   "bytes": 5483098174
+  },
+  "log": {
+   "count": 234,
+   "bytes": 63705939
+  },
+  "other": {
+   "count": 357,
+   "bytes": 469417387
+  },
+  "result_metric": {
+   "count": 9650,
+   "bytes": 102839299
+  },
+  "source_or_config": {
+   "count": 2614,
+   "bytes": 25705030
+  },
+  "symlink": {
+   "count": 318344,
+   "bytes": 0
+  },
+  "tensorboard": {
+   "count": 19,
+   "bytes": 1625988
+  }
+ },
+ "duplicate_groups": 139,
+ "duplicate_files": 322,
+ "symlinks": 318344,
+ "manifest_rows": 709445,
+ "verification_counts": {
+  "planned": 709445
+ },
+ "actions": {
+  "alias_dirs": [],
+  "copied": 0,
+  "collisions": [],
+  "verify_fail": []
+ }
+}

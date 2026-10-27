@@ -1,0 +1,21 @@
+name: cgnet
+display_name: CGNet
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: cgnet
+output_kind: logits
+environment: cdbench
+source:
+  lock_entry: CGNet-CD
+  url: https://github.com/ChengxiHAN/CGNet-CD
+  commit: 7db98be
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: 'Change Guiding Network (legacy README: IEEE JSTARS 2023)'
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: coarse + final one-channel logits

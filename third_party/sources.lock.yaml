@@ -1,0 +1,370 @@
+schema_version: 1
+comment: Pinned upstream sources. `scripts/setup_models.py` clones EXACTLY these commits into third_party/sources/<name>. Never track `latest`.
+sources:
+  BIT_CD:
+    url: https://github.com/justchenhao/BIT_CD
+    commit: adcd7ae
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: Remote Sensing Image Change Detection with Transformers (IEEE TGRS 2021)
+    paper_verified: false
+    legacy_clone: BIT_CD
+    used_by:
+    - bit_cd
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  ChangeFormer:
+    url: https://github.com/wgcban/ChangeFormer
+    commit: afd1b7e
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: MIT
+    paper_as_stated_in_legacy_readme: A Transformer-Based Siamese Network for Change Detection (IGARSS 2022)
+    paper_verified: false
+    legacy_clone: ChangeFormer
+    used_by:
+    - changeformer
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  BiFA:
+    url: https://github.com/zmoka-zht/BiFA
+    commit: 4b439a4
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: 'BiFA: Remote Sensing Image Change Detection with Bitemporal Feature Alignment'
+    paper_verified: false
+    legacy_clone: BiFA
+    used_by:
+    - bifa
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  CDMamba:
+    url: https://github.com/zmoka-zht/CDMamba
+    commit: bc07c72
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: 'CDMamba: Incorporating Local Clues into Mamba for Remote Sensing Image Binary Change Detection'
+    paper_verified: false
+    legacy_clone: CDMamba
+    used_by:
+    - cdmamba
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  ChangeMamba:
+    url: https://github.com/ChenHongruixuan/ChangeMamba
+    commit: 9ce9cec
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: Apache-2.0
+    paper_as_stated_in_legacy_readme: 'ChangeMamba: Remote Sensing Change Detection with Spatio-Temporal State Space Model (IEEE TGRS 2024)'
+    paper_verified: false
+    legacy_clone: model_repos/ChangeMamba
+    used_by:
+    - changemamba
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  Change3D:
+    url: https://github.com/zhuduowang/Change3D
+    commit: 2f51dea
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: 'Change3D: Revisiting Change Detection and Captioning from a Video Modeling Perspective (CVPR 2025)'
+    paper_verified: false
+    legacy_clone: Change3D
+    used_by:
+    - change3d
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  IFNet:
+    url: https://github.com/GeoZcx/A-deeply-supervised-image-fusion-network-for-change-detection-in-remote-sensing-images
+    commit: 0ddad93
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: A deeply supervised image fusion network for change detection in high resolution bi-temporal remote sensing
+      images (ISPRS JPRS 2020)
+    paper_verified: false
+    legacy_clone: IFNet
+    used_by:
+    - ifnet
+    - dsifn
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  RSM-CD:
+    url: https://github.com/NJU-LHRS/Official_Remote_Sensing_Mamba
+    commit: 997866c
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: RS-Mamba for Large Remote Sensing Image Dense Prediction (arXiv 2024)
+    paper_verified: false
+    legacy_clone: RSM-CD
+    used_by:
+    - rsm_cd
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  SChanger:
+    url: https://github.com/zhouziyu-cn/SChanger
+    commit: bc016f5
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: 'SChanger (legacy README: IEEE JSTARS 2025)'
+    paper_verified: false
+    legacy_clone: SChanger
+    used_by:
+    - schanger
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  Siam-NestedUNet:
+    url: https://github.com/likyoo/Siam-NestedUNet
+    commit: aed3f18
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: MIT
+    paper_as_stated_in_legacy_readme: SNUNet-CD (IEEE GRSL 2021)
+    paper_verified: false
+    legacy_clone: Siam-NestedUNet
+    used_by:
+    - siam_nestedunet
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  STANet:
+    url: https://github.com/justchenhao/STANet
+    commit: 6152d72
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: BSD-2-Clause
+    paper_as_stated_in_legacy_readme: A Spatial-Temporal Attention-Based Method and a New Dataset for Remote Sensing Image Change Detection (Remote
+      Sensing 2020)
+    paper_verified: false
+    legacy_clone: STANet
+    used_by:
+    - stanet
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  CGNet-CD:
+    url: https://github.com/ChengxiHAN/CGNet-CD
+    commit: 7db98be
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: 'Change Guiding Network (legacy README: IEEE JSTARS 2023)'
+    paper_verified: false
+    legacy_clone: model_repos/CGNet-CD
+    used_by:
+    - cgnet
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  DSAMNet:
+    url: https://github.com/liumency/DSAMNet
+    commit: 165a061
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: A Deeply Supervised Attention Metric-Based Network and an Open Aerial Image Dataset for Remote Sensing Change
+      Detection (IEEE TGRS 2021)
+    paper_verified: false
+    legacy_clone: model_repos/DSAMNet
+    used_by:
+    - dsamnet
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  elgcnet:
+    url: https://github.com/techmn/elgcnet
+    commit: 9cf7522
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: Apache-2.0
+    paper_as_stated_in_legacy_readme: 'ELGC-Net: Efficient Local-Global Context Aggregation for Remote Sensing Change Detection'
+    paper_verified: false
+    legacy_clone: model_repos/elgcnet
+    used_by:
+    - elgcnet
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  fully_convolutional_change_detection:
+    url: https://github.com/rcdaudt/fully_convolutional_change_detection
+    commit: 4dd8323
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: Fully Convolutional Siamese Networks for Change Detection (ICIP 2018)
+    paper_verified: false
+    legacy_clone: model_repos/fully_convolutional_change_detection
+    used_by:
+    - fc_ef
+    - fc_siam_conc
+    - fc_siam_diff
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  HANet-CD:
+    url: https://github.com/ChengxiHAN/HANet-CD
+    commit: a0b2cfb
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: 'HANet (legacy README: IEEE JSTARS 2023)'
+    paper_verified: false
+    legacy_clone: model_repos/HANet-CD
+    used_by:
+    - hanet
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  open-cd:
+    url: https://github.com/likyoo/open-cd
+    commit: 790a197
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: Apache-2.0
+    paper_as_stated_in_legacy_readme: 'Changer: Feature Interaction is What You Need for Change Detection (IEEE TGRS 2023)'
+    paper_verified: false
+    legacy_clone: model_repos/open-cd
+    used_by:
+    - changer
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  Tiny_model_4_CD:
+    url: https://github.com/AndreaCodegoni/Tiny_model_4_CD
+    commit: '1696827'
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: 'TinyCD: A (Not So) Deep Learning Model For Change Detection (Neural Computing and Applications 2023)'
+    paper_verified: false
+    legacy_clone: model_repos/Tiny_model_4_CD
+    used_by:
+    - tinycd
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  EdgeRefNet:
+    url: https://github.com/Wafaa-Hima/EdgeRefNet
+    commit: ba6f872fd077dccb6e53418d9e88c65839b4ded4
+    commit_note: full hash
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: EdgeRefNet
+    paper_verified: false
+    legacy_clone: third_party/EdgeRefNet
+    used_by:
+    - edgerefnet
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  EGPNet:
+    url: https://github.com/Lvkyky/EGPNet
+    commit: 5f5392e9d5fa60d4df2487c794da8f8484f5f43c
+    commit_note: full hash
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: EGPNet
+    paper_verified: false
+    legacy_clone: third_party/EGPNet
+    used_by:
+    - egpnet
+    integration_status: UNVERIFIED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  AEGFNet:
+    url: https://github.com/HyperSystemAndImageProc/AEGFNet
+    commit: 3fbdbe1
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: AEGFNet (external comparison model; no adapter)
+    paper_verified: false
+    legacy_clone: AEGFNet
+    used_by: []
+    integration_status: NOT_INTEGRATED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  AERNet:
+    url: https://github.com/zjd1836/AERNet
+    commit: 31615d3
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: Apache-2.0
+    paper_as_stated_in_legacy_readme: AERNet (external; no adapter)
+    paper_verified: false
+    legacy_clone: AERNet
+    used_by: []
+    integration_status: NOT_INTEGRATED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  BSCNet:
+    url: https://github.com/IVIPLab/BSCNet
+    commit: 9f3b25e
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: Apache-2.0
+    paper_as_stated_in_legacy_readme: BSCNet (external; no adapter)
+    paper_verified: false
+    legacy_clone: BSCNet
+    used_by: []
+    integration_status: NOT_INTEGRATED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  DMSHNet:
+    url: https://github.com/ahlpc/DMSHNet
+    commit: 1cb28bc
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: DMSHNet (external; no adapter)
+    paper_verified: false
+    legacy_clone: DMSHNet
+    used_by: []
+    integration_status: NOT_INTEGRATED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+  EGRCNN:
+    url: https://github.com/luting-hnu/EGRCNN
+    commit: b5eac99
+    commit_note: abbreviated hash as found in the legacy checkout; setup_models resolves it against the remote
+    license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+    paper_as_stated_in_legacy_readme: EGRCNN (external; has historical results; no adapter yet)
+    paper_verified: false
+    legacy_clone: EGRCNN
+    used_by: []
+    integration_status: NOT_INTEGRATED
+    patches: []
+    dependencies: see upstream requirements; recorded per-env in environments/compatibility/
+    notes: ''
+not_yet_pinned_candidates:
+  CD-Lamba:
+    url: https://github.com/xwmaxwma/rschange
+    status: 'CANDIDATE: user-supplied URL; not yet cloned, pinned or architecture-verified'
+  SAM-Mamba:
+    url: https://github.com/lytwxyyyds/Sam-Mamba
+    status: 'CANDIDATE: user-supplied URL; not yet cloned/verified'
+  PeftCD:
+    url: https://github.com/dyzy41/PeftCD
+    status: 'CANDIDATE: user-supplied URL (SAM2 / DINOv3 variants); not yet cloned/verified'
+  Mamba-CD:
+    url: null
+    status: 'SOURCE_UNVERIFIED: no author-authorised repository located yet'
+  CD-STMamba:
+    url: null
+    status: 'SOURCE_UNVERIFIED: no author-authorised repository located yet'

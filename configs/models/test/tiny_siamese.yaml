@@ -1,0 +1,8 @@
+name: tiny_siamese
+display_name: Tiny Siamese (test fixture)
+family: test
+status: TEST_ONLY
+adapter: cdbench.adapters.reference:TinySiameseAdapter
+environment: cdbench
+notes: Minimal Siamese CNN so engine tests and CPU smoke runs need no upstream code. Never ranked.
+width: 8

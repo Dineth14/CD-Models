@@ -1,0 +1,15 @@
+adapter: null
+environment: cdbench-foundation
+datasets: []
+name: sam_mamba_hiera_base
+display_name: SAM-Mamba (Hiera-B)
+family: foundation
+status: SOURCE_UNVERIFIED
+source:
+  url: https://github.com/lytwxyyyds/Sam-Mamba
+  candidate_head: 3b23b6b0ba2ea1fec61106f8db68d37c14303a0f
+  license: UNVERIFIED
+paper:
+  verified: false
+notes: User-supplied repo exists; not cloned/verified; variant (backbone size) to be confirmed from its configs. Optional, GPU-heavy;
+  estimate memory before training. No adapter yet.

@@ -1,0 +1,22 @@
+name: changet3_noupd
+display_name: changet3_noupd
+family: transformer
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: changet3_noupd
+output_kind: logits2
+environment: cdbench
+source:
+  lock_entry: null
+  url: null
+  commit: null
+  license: UNVERIFIED
+paper:
+  title_as_stated_in_legacy_readme: ChangeT3 Phase-0 experiment (in-house)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: recipe lives in the external VIT3-CD source tree
+notes: Source tree is outside the legacy repo ('../VIT3-CD Oshadha' in the legacy registry) and is not pinned in sources.lock.yaml;
+  in-house experiment variant, not a published model.

@@ -1,0 +1,21 @@
+name: edgerefnet
+display_name: EdgeRefNet
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: edgerefnet
+output_kind: logits2
+environment: cdbench
+source:
+  lock_entry: EdgeRefNet
+  url: https://github.com/Wafaa-Hima/EdgeRefNet
+  commit: ba6f872fd077dccb6e53418d9e88c65839b4ded4
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: EdgeRefNet
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: change CE + weighted edge MSE loss; see legacy reports/edge_models_protocol.md

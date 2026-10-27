@@ -1,0 +1,21 @@
+name: dsifn
+display_name: DSIFN
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: dsifn
+output_kind: probs
+environment: cdbench
+source:
+  lock_entry: IFNet
+  url: https://github.com/GeoZcx/A-deeply-supervised-image-fusion-network-for-change-detection-in-remote-sensing-images
+  commit: 0ddad93
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: Deeply Supervised Image Fusion Network (ISPRS JPRS 2020)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: same source as ifnet; legacy registry lists both names

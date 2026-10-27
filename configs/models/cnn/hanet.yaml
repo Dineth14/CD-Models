@@ -1,0 +1,21 @@
+name: hanet
+display_name: HANet
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: hanet
+output_kind: logits2
+environment: cdbench
+source:
+  lock_entry: HANet-CD
+  url: https://github.com/ChengxiHAN/HANet-CD
+  commit: a0b2cfb
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: 'HANet (legacy README: IEEE JSTARS 2023)'
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: ''

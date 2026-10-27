@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdbench"
+version = "0.1.0"
+description = "Unified binary remote-sensing change detection benchmark"
+requires-python = ">=3.10"
+dependencies = ["numpy<2", "scipy", "pillow", "pyyaml", "pandas", "torch>=2.1"]
+
+[project.scripts]
+cdbench = "cdbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: needs a CUDA device", "slow: longer-running integration test"]

@@ -1,0 +1,21 @@
+name: changer
+display_name: Changer
+family: cnn
+status: ENV_BLOCKED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: changer
+output_kind: logits2
+environment: cdbench-openmmlab
+source:
+  lock_entry: open-cd
+  url: https://github.com/likyoo/open-cd
+  commit: 790a197
+  license: Apache-2.0
+paper:
+  title_as_stated_in_legacy_readme: 'Changer: Feature Interaction is What You Need for Change Detection'
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: 'needs mmengine/mmcv/mmseg stack (legacy: ''cd-openmmlab'' env); not integrated in the new engine'

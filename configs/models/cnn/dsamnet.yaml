@@ -1,0 +1,21 @@
+name: dsamnet
+display_name: DSAMNet
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: dsamnet
+output_kind: distance
+environment: cdbench
+source:
+  lock_entry: DSAMNet
+  url: https://github.com/liumency/DSAMNet
+  commit: 165a061
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: Deeply-supervised Attention Metric-based Network (IEEE TGRS 2021)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: metric-learning (BCL) loss must be kept; distance > 1.0 rule

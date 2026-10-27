@@ -1,0 +1,21 @@
+name: levir_plus_v2
+display_name: LEVIR-CD+ (source-level split)
+protocol_id: levir_plus_source_split_v1
+root: ${CDBENCH_DATA_LEVIR:-/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val}
+input_size: [256, 256]
+known_leakage: false
+builder:
+  kind: levir_source_split    # derived: official train sources partitioned into train/val BEFORE patching
+  base: levir_plus
+  val_fraction: 0.10
+  seed: 42
+  split_dirs: {train: train, val: train, test: test}   # derived val patches physically live in train/
+  t1_dir: A
+  t2_dir: B
+  mask_dir: label
+  mask_exts: [png]
+  source_regex: '^(?P<source>.+)_y(?P<y>\d+)_x(?P<x>\d+)\.'
+  protocol_notes: >
+    DERIVED protocol (cdbench, not an official split): official train source pairs are partitioned
+    by source id (seeded) into train/val so no source image contributes patches to both; the official
+    test pairs stay held out.  Results are NOT comparable with legacy test-as-val numbers.

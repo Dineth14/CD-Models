@@ -1,0 +1,16 @@
+name: sysu
+display_name: SYSU-CD
+protocol_id: sysu_12000_4000_4000
+root: ${CDBENCH_DATA_SYSU:-/marc-projects/hsi/Datasets/SYSU-CD}
+input_size: [256, 256]
+known_leakage: false
+builder:
+  kind: list_files
+  split_dirs: {train: train, val: val, test: test}
+  t1_dir: A
+  t2_dir: B
+  mask_dir: label
+  mask_exts: [png]
+  protocol_notes: >
+    Standard partition 12000 / 4000 / 4000.  No source-image provenance is available in the file
+    names, so source-level leakage cannot be checked (only exact-duplicate content).

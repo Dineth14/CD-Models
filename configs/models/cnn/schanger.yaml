@@ -1,0 +1,21 @@
+name: schanger
+display_name: SChanger
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: schanger
+output_kind: probs
+environment: cdbench
+source:
+  lock_entry: SChanger
+  url: https://github.com/zhouziyu-cn/SChanger
+  commit: bc016f5
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: 'SChanger (legacy README: IEEE JSTARS 2025)'
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: ''

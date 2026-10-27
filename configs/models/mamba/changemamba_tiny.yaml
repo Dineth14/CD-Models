@@ -1,0 +1,15 @@
+adapter: null
+environment: cdbench-mamba
+datasets: []
+name: changemamba_tiny
+display_name: ChangeMamba MambaBCD-Tiny
+family: mamba
+status: ENV_BLOCKED
+source:
+  url: https://github.com/ChenHongruixuan/ChangeMamba
+  commit: 9ce9cec
+  license: Apache-2.0
+paper:
+  verified: false
+notes: Variant of the pinned ChangeMamba source (VMamba-tiny backbone); needs mamba_ssm/selective-scan build in env cdbench-mamba; not
+  yet integrated. Legacy 'changemamba' entry is the Small variant.

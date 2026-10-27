@@ -1,0 +1,21 @@
+name: siam_nestedunet
+display_name: Siam-NestedUNet (SNUNet-CD)
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: siam_nestedunet
+output_kind: logits2
+environment: cdbench
+source:
+  lock_entry: Siam-NestedUNet
+  url: https://github.com/likyoo/Siam-NestedUNet
+  commit: aed3f18
+  license: MIT
+paper:
+  title_as_stated_in_legacy_readme: SNUNet-CD (IEEE GRSL 2021)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: ''

@@ -1,0 +1,14 @@
+adapter: null
+environment: cdbench-mamba
+datasets: []
+name: mamba_cd
+display_name: Mamba-CD (Change Region-Aware Attention + Recursive Context Refinement)
+family: mamba
+status: SOURCE_UNVERIFIED
+source:
+  url: null
+paper:
+  title: Mamba-Based Change Detection Network with Change Region-Aware Attention and Recursive Context Refinement
+  verified: false
+notes: 'Source search 2026-10-27: web search found no paper/repo with this exact title (nearest: M-CD WACV 2025, MSRNet; neither is
+  this). No author-authorised implementation located. NOT to be confused with CDMamba. Nothing integrated; no approximation substituted.'

@@ -1,0 +1,21 @@
+name: elgcnet
+display_name: ELGC-Net
+family: cnn
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: elgcnet
+output_kind: logits2
+environment: cdbench
+source:
+  lock_entry: elgcnet
+  url: https://github.com/techmn/elgcnet
+  commit: 9cf7522
+  license: Apache-2.0
+paper:
+  title_as_stated_in_legacy_readme: ELGC-Net (IEEE TGRS 2024 per legacy README)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: no historical results

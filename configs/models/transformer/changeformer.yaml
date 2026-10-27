@@ -1,0 +1,21 @@
+name: changeformer
+display_name: ChangeFormer (V6, embed 64)
+family: transformer
+status: UNVERIFIED
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: changeformer
+output_kind: logits2
+environment: cdbench
+source:
+  lock_entry: ChangeFormer
+  url: https://github.com/wgcban/ChangeFormer
+  commit: afd1b7e
+  license: MIT
+paper:
+  title_as_stated_in_legacy_readme: A Transformer-Based Siamese Network for Change Detection (IGARSS 2022)
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: 'legacy adapter uses ChangeFormerV6 embed_dim=64 (not the MiT-b4 stated in the legacy README table: verify)'
