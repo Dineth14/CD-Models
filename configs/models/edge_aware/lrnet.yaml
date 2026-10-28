@@ -1,0 +1,30 @@
+name: lrnet
+display_name: LRNet
+family: cnn
+category: [edge_aware]
+status: NOT_IMPLEMENTED
+adapter: null
+environment: cdbench
+source:
+  url: https://github.com/Pl-2000/LRNet
+  commit: 999380d25b3b695c1e34205718579da7fcf9d300
+  license: UNVERIFIED (none stated in README)
+paper:
+  title: "LRNet (localization-then-refinement, edge-area alignment module); full title UNVERIFIED"
+  venue: "UNVERIFIED"
+  year: UNVERIFIED
+  verified: false
+  evidence: "2026-10-28 web survey: public repo, README visible; venue/year not shown. Surveyed candidate, not yet read in detail."
+edge_strategy: [contour_refinement, boundary_constrained_loss]
+edge_target_type: UNVERIFIED
+auxiliary_boundary_head: UNVERIFIED
+boundary_loss: UNVERIFIED
+semantic_edge_fusion: UNVERIFIED
+edge_features_used_at_inference: UNVERIFIED
+publication_year: UNVERIFIED
+publication_venue: "UNVERIFIED"
+implementation_commit: 999380d25b3b695c1e34205718579da7fcf9d300
+supported_datasets: LEVIR-CD, WHU-CD (README)
+training_dependencies: UNVERIFIED
+datasets: []
+notes: "Public PyTorch code located and pinned; no adapter written yet."

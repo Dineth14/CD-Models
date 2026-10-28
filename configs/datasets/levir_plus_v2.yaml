@@ -1,18 +1,19 @@
 name: levir_plus_v2
 display_name: LEVIR-CD+ (source-level split)
-protocol_id: levir_plus_source_split_v1
+protocol_id: levir_plus_source_split_v1_val20_dedup
 root: ${CDBENCH_DATA_LEVIR:-/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val}
 input_size: [256, 256]
 known_leakage: false
 builder:
   kind: levir_source_split    # derived: official train sources partitioned into train/val BEFORE patching
   base: levir_plus
-  val_fraction: 0.10
+  val_fraction: 0.20
+  dedup_val: move_to_train   # val patches whose T1 or T2 bytes equal a train patch are moved to train (user decision 2026-10-28)
   seed: 42
   split_dirs: {train: train, val: train, test: test}   # derived val patches physically live in train/
   t1_dir: A
   t2_dir: B
-  mask_dir: label
+  mask_dir: Mask    # `label` is a symlink into an unreadable home; Mask/ is the readable real dir
   mask_exts: [png]
   source_regex: '^(?P<source>.+)_y(?P<y>\d+)_x(?P<x>\d+)\.'
   protocol_notes: >

@@ -1,0 +1,90 @@
+{
+ "model": "elgcnet",
+ "device": "cuda:0",
+ "steps": {
+  "instantiate": {
+   "ok": true,
+   "s": 43.4
+  },
+  "forward_256": {
+   "ok": true,
+   "s": 0.7
+  },
+  "output_shape": {
+   "ok": true,
+   "s": 0.0,
+   "value": [
+    2,
+    1,
+    256,
+    256
+   ]
+  },
+  "logits_finite": {
+   "ok": true,
+   "s": 0.0
+  },
+  "backward": {
+   "ok": true,
+   "s": 0.2,
+   "value": {
+    "loss": 0.6976462006568909
+   }
+  },
+  "nonzero_grads": {
+   "ok": true,
+   "s": 0.4,
+   "value": {
+    "params_with_nonzero_grad": 224,
+    "trainable_tensors": 224
+   }
+  },
+  "train_step": {
+   "ok": true,
+   "s": 0.2,
+   "value": {
+    "loss_after": 0.6891263723373413
+   }
+  },
+  "checkpoint_roundtrip": {
+   "ok": true,
+   "s": 1.2,
+   "value": {
+    "max_abs_diff": 0.0
+   }
+  },
+  "params": {
+   "ok": true,
+   "s": 0.0,
+   "value": 10574338
+  },
+  "engine_run": {
+   "ok": true,
+   "s": 13.1,
+   "value": {
+    "final_test_f1": 0.07129182938969293
+   }
+  }
+ },
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "engine_summary": {
+  "status": "completed",
+  "test": {
+   "precision": 0.047215741961659397,
+   "recall": 0.14546875,
+   "f1": 0.07129182938969293,
+   "iou": 0.03696351292333346,
+   "oa": 0.907470703125,
+   "bf1": 0.037596173437211965,
+   "threshold": 0.505
+  },
+  "latest_removed": true,
+  "best_exists": true
+ },
+ "engine_checks": {
+  "epochs": 2,
+  "best_is_max_val_f1": true,
+  "bf1_recomputed_from_saved_predictions": 0.037596173437211965
+ },
+ "all_ok": true
+}

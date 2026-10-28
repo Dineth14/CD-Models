@@ -1,0 +1,43 @@
+=== cd_lamba sysu
+  "smoke": true,
+  "known_leakage": false,
+  "test": {
+    "precision": 0.3156131313331702,
+    "recall": 0.6100743088932066,
+    "f1": 0.4160096693731033,
+    "iou": 0.26263397025186314,
+    "oa": 0.6166276931762695,
+    "bf1": 0.049236254451543504,
+    "threshold": 0.351
+  }
+}
+exit=0
+=== cd_lamba whu
+  "smoke": true,
+  "known_leakage": false,
+  "test": {
+    "precision": 0.009139291908721838,
+    "recall": 0.9706008124866368,
+    "f1": 0.018108076034373234,
+    "iou": 0.009136762613240909,
+    "oa": 0.061013221740722656,
+    "bf1": 0.0040671471867590025,
+    "threshold": 0.323
+  }
+}
+exit=0
+=== sam_mamba_hiera_base whu
+  "smoke": true,
+  "known_leakage": false,
+  "test": {
+    "precision": 0.012283884343415645,
+    "recall": 0.35471456061577933,
+    "f1": 0.023745455586408268,
+    "iou": 0.012015383166875494,
+    "oa": 0.7398109436035156,
+    "bf1": 0.006584755332460403,
+    "threshold": 0.12
+  }
+}
+exit=0
+REALCLI-DONE

@@ -1,0 +1,72 @@
+diff --git a/models/__pycache__/HANet.cpython-38.pyc b/models/__pycache__/HANet.cpython-38.pyc
+deleted file mode 100644
+index 8897cad..0000000
+Binary files a/models/__pycache__/HANet.cpython-38.pyc and /dev/null differ
+diff --git a/models/__pycache__/MSPSNet.cpython-38.pyc b/models/__pycache__/MSPSNet.cpython-38.pyc
+deleted file mode 100644
+index 6975509..0000000
+Binary files a/models/__pycache__/MSPSNet.cpython-38.pyc and /dev/null differ
+diff --git a/models/__pycache__/MSPSNetHCX.cpython-38.pyc b/models/__pycache__/MSPSNetHCX.cpython-38.pyc
+deleted file mode 100644
+index aaec9bc..0000000
+Binary files a/models/__pycache__/MSPSNetHCX.cpython-38.pyc and /dev/null differ
+diff --git a/trainHCX.py b/trainHCX.py
+index da20277..846962c 100644
+--- a/trainHCX.py
++++ b/trainHCX.py
+@@ -71,7 +71,7 @@ if __name__ == '__main__':
+ 
+     traindataset = HCXDataset(opt.dataset_dir + 'train', is_training=True)
+     train_loader = DataLoader(traindataset, batch_size=opt.batch_size, shuffle=True, num_workers=opt.num_workers)
+-     valdataset = HCXDataset(opt.dataset_dir + 'val', is_training=False)
++    valdataset = HCXDataset(opt.dataset_dir + 'val', is_training=False)
+     val_loader = DataLoader(valdataset, batch_size=opt.batch_size, shuffle=False, drop_last=False,
+                             num_workers=opt.num_workers)
+ 
+@@ -257,4 +257,4 @@ if __name__ == '__main__':
+ 
+ time_end = time.perf_counter()  # 记录结束时间
+ time_sum = time_end - time_start  # 计算的时间差为程序的执行时间，单位为秒/s
+-print('总时间为：h',time_sum/3600)
+\ No newline at end of file
++print('总时间为：h',time_sum/3600)
+diff --git a/utils/__pycache__/Related.cpython-38.pyc b/utils/__pycache__/Related.cpython-38.pyc
+deleted file mode 100644
+index 690bce8..0000000
+Binary files a/utils/__pycache__/Related.cpython-38.pyc and /dev/null differ
+diff --git a/utils/__pycache__/dataloaders.cpython-38.pyc b/utils/__pycache__/dataloaders.cpython-38.pyc
+deleted file mode 100644
+index 75d4945..0000000
+Binary files a/utils/__pycache__/dataloaders.cpython-38.pyc and /dev/null differ
+diff --git a/utils/__pycache__/datasetHCX.cpython-38.pyc b/utils/__pycache__/datasetHCX.cpython-38.pyc
+deleted file mode 100644
+index d05b13a..0000000
+Binary files a/utils/__pycache__/datasetHCX.cpython-38.pyc and /dev/null differ
+diff --git a/utils/__pycache__/losses.cpython-38.pyc b/utils/__pycache__/losses.cpython-38.pyc
+deleted file mode 100644
+index 8a7b3de..0000000
+Binary files a/utils/__pycache__/losses.cpython-38.pyc and /dev/null differ
+diff --git a/utils/__pycache__/parser.cpython-38.pyc b/utils/__pycache__/parser.cpython-38.pyc
+deleted file mode 100644
+index 3c8dd50..0000000
+Binary files a/utils/__pycache__/parser.cpython-38.pyc and /dev/null differ
+diff --git a/utils/__pycache__/transforms.cpython-38.pyc b/utils/__pycache__/transforms.cpython-38.pyc
+deleted file mode 100644
+index 6cec0ab..0000000
+Binary files a/utils/__pycache__/transforms.cpython-38.pyc and /dev/null differ
+diff --git a/utils/parser.py b/utils/parser.py
+index e93756a..b042f45 100644
+--- a/utils/parser.py
++++ b/utils/parser.py
+@@ -3,9 +3,11 @@ Implementation setting
+ """
+ import argparse as ag
+ import json
++import os
+ 
+ def get_parser_with_args(metadata_json='metadata.json'):
+     parser = ag.ArgumentParser(description='Training change detection network')
++    metadata_json = os.environ.get('HANET_METADATA_JSON', metadata_json)
+ 
+     with open(metadata_json, 'r') as fin:
+         metadata = json.load(fin)

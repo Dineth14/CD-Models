@@ -1,0 +1,26 @@
+=> merge config from /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/configs/vssm.yaml
+{
+  "model": "sam_mamba_hiera_base",
+  "profile_resolution": [
+    256,
+    256
+  ],
+  "batch": 1,
+  "device": "NVIDIA RTX 6000 Ada Generation",
+  "cuda_visible_devices": "2",
+  "torch": "2.6.0+cu124",
+  "precision": "fp32 (no autocast)",
+  "protocol": "paired random inputs, warmup+median timing, cuda synchronised; synthetic data (no loader cost)",
+  "params_total": 89020046,
+  "params_trainable": 20344334,
+  "params_inference": 89020046,
+  "gflops": "N/A",
+  "gflops_note": "KeyError: Sigmoid()",
+  "infer_fps": 29.34758154347838,
+  "infer_latency_ms_per_batch": 34.07435800181702,
+  "infer_peak_mem_mb": 522.5302734375,
+  "train_throughput_img_s": 7.691199212836387,
+  "train_peak_mem_mb": 1709.7763671875,
+  "checkpoint_mb": 339.9665336608887,
+  "fps": 29.34758154347838
+}

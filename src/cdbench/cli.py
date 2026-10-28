@@ -30,13 +30,20 @@ def _overrides(args) -> dict:
 
 
 def _maybe_dispatch(spec, argv: list[str]) -> None:
-    """Re-run this command inside the model's verified conda env when it differs from the current one."""
-    cur = os.environ.get("CONDA_DEFAULT_ENV")
-    if spec.environment and cur and spec.environment != cur and not os.environ.get("CDBENCH_NO_DISPATCH"):
-        conda = os.environ.get("CONDA_EXE", "conda")
-        print(f"[dispatch] model '{spec.name}' requires env '{spec.environment}' (current: '{cur}')", file=sys.stderr)
-        env = dict(os.environ, CDBENCH_NO_DISPATCH="1")
-        sys.exit(subprocess.call([conda, "run", "--no-capture-output", "-n", spec.environment, "python", "-m", "cdbench.cli", *argv], env=env))
+    """Re-run this command inside the model's verified conda env when it differs from the current one.
+    The current env is taken from the interpreter's prefix (works without `conda activate`)."""
+    from pathlib import Path
+    prefix = Path(sys.prefix)
+    cur = os.environ.get("CONDA_DEFAULT_ENV") or (prefix.name if prefix.parent.name == "envs" else None)
+    if not (spec.environment and cur and spec.environment != cur) or os.environ.get("CDBENCH_NO_DISPATCH"):
+        return
+    print(f"[dispatch] model '{spec.name}' requires env '{spec.environment}' (current: '{cur}')", file=sys.stderr)
+    env = dict(os.environ, CDBENCH_NO_DISPATCH="1")
+    target = prefix.parent / spec.environment / "bin" / "python" if prefix.parent.name == "envs" else None
+    if target is not None and target.exists():     # direct interpreter: no conda activation needed
+        sys.exit(subprocess.call([str(target), "-m", "cdbench.cli", *argv], env=env))
+    conda = os.environ.get("CONDA_EXE", "conda")
+    sys.exit(subprocess.call([conda, "run", "--no-capture-output", "-n", spec.environment, "python", "-m", "cdbench.cli", *argv], env=env))
 
 
 # ---------------------------------------------------------------- commands
@@ -73,6 +80,8 @@ def cmd_models(a):
         for s in sorted(specs.values(), key=lambda s: (s.family, s.name)):
             if a.family and s.family != a.family:
                 continue
+            if a.category and a.category not in s.categories:
+                continue
             print(f"{s.name:<28}{s.family:<12}{s.status:<18}{s.environment:<18}{s.source.get('url', '-')}")
     else:
         s = get_spec(a.model)
@@ -103,8 +112,11 @@ def cmd_datasets(a):
         d = load_dataset_config(n)
         cfg = {"dataset": d}
         if a.datasets_cmd == "prepare":
-            ms = prepare_dataset(cfg, force=a.force)
-            print(f"{n}: wrote {ms.directory} counts={ms.meta['counts']} hash={ms.manifest_hash()[:12]}")
+            try:
+                ms = prepare_dataset(cfg, force=a.force)
+                print(f"{n}: wrote {ms.directory} counts={ms.meta['counts']} hash={ms.manifest_hash()[:12]}")
+            except (PermissionError, FileExistsError, FileNotFoundError) as e:
+                print(f"{n}: NOT prepared - {type(e).__name__}: {e}")
         else:
             md = manifest_dir_for(cfg)
             if not (md / "split_manifest.json").exists():
@@ -129,12 +141,13 @@ def _build(a, protocol_default="standardized"):
 
 def cmd_train(a):
     from cdbench.engine.pipeline import execute_run
+    from cdbench.registry import get_spec
+    _maybe_dispatch(get_spec(a.model), sys.argv[1:])      # before any model-specific import
     spec, cfg, adapter = _build(a)
     if a.smoke_batches:
         cfg["smoke"] = True
     if spec.status != "READY" and not a.allow_unready:
         print(f"warning: model status is {spec.status}; result will be labelled accordingly", file=sys.stderr)
-    _maybe_dispatch(spec, sys.argv[1:])
     if a.devices and len(a.devices.split(",")) > 1:
         env = dict(os.environ, CUDA_VISIBLE_DEVICES=a.devices)
         rest = [x for x in sys.argv[1:]]
@@ -155,6 +168,8 @@ def cmd_resume(a):
     from cdbench.registry import build_adapter
     run = find_run(a.run)
     cfg = run.read_config()
+    from cdbench.registry import get_spec
+    _maybe_dispatch(get_spec(cfg["model"]["name"]), sys.argv[1:])
     adapter = build_adapter(cfg)
     ms = ManifestSet.load(manifest_dir_for(cfg))
     train_run(cfg, adapter, run, ms, resume=True, device=a.device)
@@ -165,6 +180,9 @@ def cmd_test(a):
     from cdbench.engine.pipeline import retest_run
     from cdbench.registry import build_adapter
     if a.run:
+        from cdbench.engine.run import find_run
+        from cdbench.registry import get_spec
+        _maybe_dispatch(get_spec(find_run(a.run).read_config()["model"]["name"]), sys.argv[1:])
         res = retest_run(a.run, build_adapter, device=a.device, checkpoint=a.checkpoint, save_predictions=a.save_predictions)
     else:
         if not (a.model and a.dataset and a.checkpoint):
@@ -205,12 +223,32 @@ def cmd_runs(a):
 def cmd_leaderboard(a):
     from cdbench.reporting.leaderboard import build_leaderboard, collect_runs, render_text
     rows = collect_runs()
-    print(render_text(build_leaderboard(rows, dataset=None if a.all else a.dataset, sort=a.sort)))
+    print(render_text(build_leaderboard(rows, dataset=None if a.all else a.dataset, sort=a.sort, category=a.category)))
+    if a.category:   # also (re)write the per-category artifacts: only completed, non-smoke runs
+        from cdbench.reporting.leaderboard import export_category
+        n = export_category(rows, a.category, Path(f"results/leaderboards/{a.category}.csv"), Path(f"results/leaderboards/{a.category}.tex"),
+                            Path(f"results/reports/{a.category}_comparison.md"))
+        print(f"wrote results/leaderboards/{a.category}.csv|.tex and results/reports/{a.category}_comparison.md ({n} rows)")
+
+
+def cmd_figures(a):
+    from cdbench.reporting.figures import make_figures
+    doc = make_figures(a.runs, Path(a.out), per_category=a.per_category, seed=a.seed, device=a.device)
+    print(f"wrote {len(doc['figures'])} figures + selection.json to {a.out}")
+    for cat, ids in doc["selection"].items():
+        print(f"  {cat:<24}{ids if ids else '(no qualifying sample)'}")
 
 
 def cmd_results(a):
     from cdbench.reporting.leaderboard import build_leaderboard, collect_runs, export_csv, export_latex
-    rows = collect_runs()
+    rows = collect_runs() if a.results_cmd == "export" else []
+    if a.results_cmd == "index-historical":
+        from cdbench.reporting.historical import build_index
+        rows = build_index()
+        from collections import Counter
+        print(f"indexed {len(rows)} legacy (model, dataset) result directories: {dict(Counter(r['status'] for r in rows))}")
+        print("wrote results/historical/index.csv (legacy protocols; NOT comparable with standardized runs)")
+        return
     out = Path(a.output) if a.output else Path("results/leaderboards") / f"leaderboard.{a.format}"
     out.parent.mkdir(parents=True, exist_ok=True)
     if a.format == "csv":
@@ -243,7 +281,7 @@ def main(argv=None):
 
     m = sub.add_parser("models", help="list / inspect registered models")
     ms = m.add_subparsers(dest="models_cmd", required=True)
-    ml = ms.add_parser("list"); ml.add_argument("--family")
+    ml = ms.add_parser("list"); ml.add_argument("--family"); ml.add_argument("--category", help="e.g. edge_aware, foundation, mamba")
     mi = ms.add_parser("inspect"); mi.add_argument("--model", required=True)
     m.set_defaults(f=cmd_models)
 
@@ -283,12 +321,18 @@ def main(argv=None):
     rs = ru.add_subparsers(dest="runs_cmd", required=True); rs.add_parser("list")
     ri = rs.add_parser("inspect"); ri.add_argument("--run", required=True); ru.set_defaults(f=cmd_runs)
 
+    fg = sub.add_parser("figures", help="standardised qualitative comparison figures for completed runs (test split)")
+    fg.add_argument("--runs", nargs="+", required=True, help="run ids/paths; the first is the reference model for sample selection")
+    fg.add_argument("--out", default="results/figures/edge_aware"); fg.add_argument("--per-category", type=int, default=1)
+    fg.add_argument("--seed", type=int, default=0); fg.add_argument("--device", default="cuda:0"); fg.set_defaults(f=cmd_figures)
+
     lb = sub.add_parser("leaderboard", help="ranked tables of completed, comparable runs")
     lb.add_argument("--dataset"); lb.add_argument("--all", action="store_true")
-    lb.add_argument("--sort", default="f1", choices=["f1", "iou", "bf1", "precision", "recall", "oa", "params", "fps", "memory"]); lb.set_defaults(f=cmd_leaderboard)
+    lb.add_argument("--sort", default="f1", choices=["f1", "iou", "bf1", "precision", "recall", "oa", "params", "fps", "memory"]); lb.add_argument("--category", help="e.g. edge_aware / mamba / cnn / transformer / foundation"); lb.set_defaults(f=cmd_leaderboard)
 
     re_ = sub.add_parser("results", help="export results")
     res = re_.add_subparsers(dest="results_cmd", required=True)
+    res.add_parser("index-historical", help="index legacy CD-Models results (read-only) into results/historical/index.csv")
     ex = res.add_parser("export"); ex.add_argument("--format", choices=["csv", "latex"], required=True); ex.add_argument("--output")
     re_.set_defaults(f=cmd_results)
 

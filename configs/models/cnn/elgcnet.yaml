@@ -1,7 +1,7 @@
 name: elgcnet
 display_name: ELGC-Net
 family: cnn
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: elgcnet
 output_kind: logits2

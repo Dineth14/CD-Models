@@ -1,0 +1,31 @@
+{
+  "protocol_id": "sysu_12000_4000_4000",
+  "root": "/marc-projects/hsi/Datasets/SYSU-CD",
+  "split_source": "existing list files /marc-projects/hsi/Datasets/SYSU-CD/list/{train,val,test}.txt",
+  "split_seed": null,
+  "counts": {
+    "train": 12000,
+    "val": 4000,
+    "test": 4000
+  },
+  "notes": "Standard partition 12000 / 4000 / 4000.  No source-image provenance is available in the file names, so source-level leakage cannot be checked (only exact-duplicate content).",
+  "known_issues": [
+    "mask encoding could not be detected for split(s) ['train', 'val'] (files unreadable at prepare time); defaulted to 0_255"
+  ],
+  "dataset": "sysu",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": null,
+    "val": null,
+    "test": "0_255"
+  },
+  "sha256": {
+    "train": "db085fa003748f6ee0c340bc8cc650b83d570289fbc6a0407479dca4dab60b32",
+    "val": "563a9f6dd7ad451d2049a8c72b996c4058d67dc0161f7b7555ba8ae234525716",
+    "test": "1d557cf100e1628b3ce30fcbb6844b07269d4a5b16f08cc03bcafcac0b0fc2a6"
+  },
+  "manifest_hash": "11b5487fcb37dbffc55da168f1be7d31f7ca83fe775a08e6f1a78f08fa2bec69"
+}

@@ -1,0 +1,58 @@
+.............F.                                                          [100%]
+=================================== FAILURES ===================================
+__ test_qualitative_figures_are_reproducible_and_follow_the_colour_convention __
+
+synthetic = ({'name': 'synth', 'display_name': 'synthetic', 'protocol_id': 'synth_v1', 'root': '/tmp/pytest-of-dinethp/pytest-5/te...4e4e33e645ae21464b4488e38'}), PosixPath('/tmp/pytest-of-dinethp/pytest-5/test_qualitative_figures_are_r0/experiments'))
+tmp_path = PosixPath('/tmp/pytest-of-dinethp/pytest-5/test_qualitative_figures_are_r0')
+
+    def test_qualitative_figures_are_reproducible_and_follow_the_colour_convention(synthetic, tmp_path):
+        import numpy as np
+        from cdbench.reporting.figures import GREEN, RED, BLUE, YELLOW, DARK, boundary_map, error_map, make_figures
+        p = np.array([[1, 1, 0, 0]] * 4, bool); g = np.array([[0, 1, 1, 0]] * 4, bool)
+        e = error_map(p, g)
+        assert tuple(e[0, 0]) == RED and tuple(e[0, 1]) == GREEN and tuple(e[0, 2]) == BLUE and tuple(e[0, 3]) == DARK
+        assert tuple(boundary_map(g, g)[1, 1]) == YELLOW
+        dcfg, ms, exp = synthetic
+        for seed in (1, 2):
+            execute_run(make_cfg(dcfg, epochs=1, seed=seed), TinySiameseAdapter(), family="test", device="cpu", experiments=exp)
+        runs = [str(d) for d in sorted(exp.glob("*/*/*/run_*"))]
+>       a = make_figures(runs, tmp_path / "a", per_category=1, seed=7, device="cpu")
+
+tests/integration/test_engine_e2e.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cdbench/reporting/figures.py:154: in make_figures
+    preds = [predict_run(r, device, max_batches) for r in run_refs]
+src/cdbench/reporting/figures.py:154: in <listcomp>
+    preds = [predict_run(r, device, max_batches) for r in run_refs]
+/marc-home/dinethp/miniforge3/envs/cdbench/lib/python3.10/site-packages/torch/utils/_contextlib.py:116: in decorate_context
+    return func(*args, **kwargs)
+src/cdbench/reporting/figures.py:109: in predict_run
+    adapter = build_adapter(cfg)
+src/cdbench/registry.py:76: in build_adapter
+    name = cfg_or_name["model"]["name"] if isinstance(cfg_or_name, dict) else cfg_or_name
+src/cdbench/registry.py:67: in get_spec
+    def get_spec(name: str, root: Path | None = None) -> ModelSpec:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/marc-projects/hsi/cd-models')
+
+    
+    def load_specs(root: Path | None = None) -> dict[str, ModelSpec]:
+        root = root or repo_root()
+        specs: dict[str, ModelSpec] = {}
+        for p in sorted((root / "configs" / "models").rglob("*.yaml")):
+            d = load_yaml(p)
+            if "name" not in d:
+                continue
+>           if d.get("status") not in STATUSES:
+E           ValueError: /marc-projects/hsi/cd-models/configs/models/edge_aware/egctnet.yaml: status must be one of ('READY', 'UNVERIFIED', 'ENV_BLOCKED', 'SOURCE_UNVERIFIED', 'TEST_ONLY'), got 'NOT_IMPLEMENTED'
+
+src/cdbench/registry.py:55: ValueError
+----------------------------- Captured stderr call -----------------------------
+2026-10-28 04:55:32,282 INFO epoch 001/1 loss 1.6307 val_f1 0.7215 val_iou 0.5644 val_bf1 0.9603 thr 0.544 lr 0.00e+00 *best*
+2026-10-28 04:55:32,299 INFO run finalised; removed ['/tmp/pytest-of-dinethp/pytest-5/test_qualitative_figures_are_r0/experiments/test/tiny_siamese/synth/run_20261028_045530/checkpoints/latest.pth']
+2026-10-28 04:55:33,079 INFO epoch 001/1 loss 1.4057 val_f1 0.5649 val_iou 0.3936 val_bf1 0.9214 thr 0.384 lr 0.00e+00 *best*
+2026-10-28 04:55:33,097 INFO run finalised; removed ['/tmp/pytest-of-dinethp/pytest-5/test_qualitative_figures_are_r0/experiments/test/tiny_siamese/synth/run_20261028_045532/checkpoints/latest.pth']
+=========================== short test summary info ============================
+FAILED tests/integration/test_engine_e2e.py::test_qualitative_figures_are_reproducible_and_follow_the_colour_convention
+1 failed, 14 passed in 90.91s (0:01:30)

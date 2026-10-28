@@ -36,5 +36,20 @@ def test_cli_override_wins():
 
 def test_registry_statuses_valid_and_no_fake_ready():
     specs = load_specs()
-    assert specs and all(s.status in ("READY", "UNVERIFIED", "ENV_BLOCKED", "SOURCE_UNVERIFIED", "TEST_ONLY") for s in specs.values())
+    assert specs and all(s.status in ("READY", "UNVERIFIED", "ENV_BLOCKED", "SOURCE_UNVERIFIED", "NOT_IMPLEMENTED", "TEST_ONLY") for s in specs.values())
     assert get_spec("tiny_siamese").status == "TEST_ONLY"
+
+
+def test_ready_models_have_a_strict_smoke_record_and_unrunnable_ones_have_no_adapter_claims():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    for n, s in load_specs().items():
+        if s.status == "READY":
+            f = root / "audit" / "reports" / "smoke" / f"{n}.json"
+            if not f.exists():
+                continue        # smoke reports are local artifacts; only check them where present
+            d = json.loads(f.read_text())
+            assert d["all_ok"] and d.get("engine_checks"), f"{n} is READY without a passing strict smoke record"
+        if s.status in ("SOURCE_UNVERIFIED", "NOT_IMPLEMENTED"):
+            assert not s.adapter, f"{n}: status {s.status} must not carry an adapter"

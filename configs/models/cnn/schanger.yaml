@@ -1,10 +1,11 @@
 name: schanger
 display_name: SChanger
 family: cnn
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: schanger
 output_kind: probs
+train_final_channel: 0
 environment: cdbench
 source:
   lock_entry: SChanger

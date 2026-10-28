@@ -1,0 +1,177 @@
+diff --git a/change_detection_mamba/train.py b/change_detection_mamba/train.py
+index 7661cb4..c9f3b7a 100644
+--- a/change_detection_mamba/train.py
++++ b/change_detection_mamba/train.py
+@@ -139,10 +139,10 @@ def train_net(dataset_name):
+ 
+     best_metrics = dict.fromkeys(['best_f1score', 'lowest loss'], 0)  # best evaluation metrics
+     metric_collection = MetricCollection({
+-        'accuracy': Accuracy().to(device=device),
+-        'precision': Precision().to(device=device),
+-        'recall': Recall().to(device=device),
+-        'f1score': F1Score().to(device=device)
++        'accuracy': Accuracy(task='binary').to(device=device),
++        'precision': Precision(task='binary').to(device=device),
++        'recall': Recall(task='binary').to(device=device),
++        'f1score': F1Score(task='binary').to(device=device)
+     })  # metrics calculator
+ 
+     to_pilimg = T.ToPILImage()  # convert to PIL image to log in wandb
+diff --git a/change_detection_mamba/utils/__pycache__/data_loading.cpython-310.pyc b/change_detection_mamba/utils/__pycache__/data_loading.cpython-310.pyc
+deleted file mode 100644
+index d37adc3..0000000
+Binary files a/change_detection_mamba/utils/__pycache__/data_loading.cpython-310.pyc and /dev/null differ
+diff --git a/change_detection_mamba/utils/__pycache__/data_loading.cpython-312.pyc b/change_detection_mamba/utils/__pycache__/data_loading.cpython-312.pyc
+deleted file mode 100644
+index 422597f..0000000
+Binary files a/change_detection_mamba/utils/__pycache__/data_loading.cpython-312.pyc and /dev/null differ
+diff --git a/change_detection_mamba/utils/__pycache__/dataset_process.cpython-310.pyc b/change_detection_mamba/utils/__pycache__/dataset_process.cpython-310.pyc
+deleted file mode 100644
+index 0cce44d..0000000
+Binary files a/change_detection_mamba/utils/__pycache__/dataset_process.cpython-310.pyc and /dev/null differ
+diff --git a/change_detection_mamba/utils/__pycache__/losses.cpython-310.pyc b/change_detection_mamba/utils/__pycache__/losses.cpython-310.pyc
+deleted file mode 100644
+index 6e1595b..0000000
+Binary files a/change_detection_mamba/utils/__pycache__/losses.cpython-310.pyc and /dev/null differ
+diff --git a/change_detection_mamba/utils/__pycache__/path_hyperparameter.cpython-310.pyc b/change_detection_mamba/utils/__pycache__/path_hyperparameter.cpython-310.pyc
+deleted file mode 100644
+index 08bf798..0000000
+Binary files a/change_detection_mamba/utils/__pycache__/path_hyperparameter.cpython-310.pyc and /dev/null differ
+diff --git a/change_detection_mamba/utils/__pycache__/path_hyperparameter.cpython-312.pyc b/change_detection_mamba/utils/__pycache__/path_hyperparameter.cpython-312.pyc
+deleted file mode 100644
+index 984396d..0000000
+Binary files a/change_detection_mamba/utils/__pycache__/path_hyperparameter.cpython-312.pyc and /dev/null differ
+diff --git a/change_detection_mamba/utils/__pycache__/path_hyperparameter.cpython-38.pyc b/change_detection_mamba/utils/__pycache__/path_hyperparameter.cpython-38.pyc
+deleted file mode 100644
+index f94eba9..0000000
+Binary files a/change_detection_mamba/utils/__pycache__/path_hyperparameter.cpython-38.pyc and /dev/null differ
+diff --git a/change_detection_mamba/utils/__pycache__/utils.cpython-310.pyc b/change_detection_mamba/utils/__pycache__/utils.cpython-310.pyc
+deleted file mode 100644
+index 4ea9e05..0000000
+Binary files a/change_detection_mamba/utils/__pycache__/utils.cpython-310.pyc and /dev/null differ
+diff --git a/change_detection_mamba/utils/data_loading.py b/change_detection_mamba/utils/data_loading.py
+index 790b4bc..4f4b584 100644
+--- a/change_detection_mamba/utils/data_loading.py
++++ b/change_detection_mamba/utils/data_loading.py
+@@ -57,12 +57,17 @@ class BasicDataset(Dataset):
+         logging.info(f'Creating dataset with {len(self.t1_ids)} examples')
+ 
+         self.train_transforms_all = A.Compose([
+-            A.Flip(p=0.5),
++            A.Resize(height=256, width=256),
++            A.HorizontalFlip(p=0.5),
+             A.Transpose(p=0.5),
+             # 使用最简单的数据增强方法
+             # A.Rotate(45, p=0.3),
+             # A.ShiftScaleRotate(p=0.3),
+-        ], additional_targets={'image1': 'image'})
++        ], additional_targets={'image1': 'image'}, is_check_shapes=False)
++
++        self.val_resize_transform = A.Compose([
++            A.Resize(height=256, width=256),
++        ], additional_targets={'image1': 'image'}, is_check_shapes=False)
+ 
+         self.t1_normalize = A.Compose([
+             A.Normalize()
+@@ -91,7 +96,16 @@ class BasicDataset(Dataset):
+     def load(cls, filename):
+         """Open image and convert image to array."""
+ 
+-        img = Image.open(filename)
++        img = Image.open(filename).convert('RGB')
++        img = np.array(img).astype(np.uint8)
++
++        return img
++
++    @classmethod
++    def load_label(cls, filename):
++        """Open label image and convert to single-channel array."""
++
++        img = Image.open(filename).convert('L')
+         img = np.array(img).astype(np.uint8)
+ 
+         return img
+@@ -128,12 +142,15 @@ class BasicDataset(Dataset):
+         t1_img = self.load(t1_img_file[0])
+         t2_img = self.load(t2_img_file[0])
+ 
+-        label = self.load(label_file[0])
++        label = self.load_label(label_file[0])
+         label = self.label_preprocess(label)
+ 
+         if self.train:
+             sample = self.train_transforms_all(image=t1_img, image1=t2_img, mask=label)
+             t1_img, t2_img, label = sample['image'], sample['image1'], sample['mask']
++        else:
++            sample = self.val_resize_transform(image=t1_img, image1=t2_img, mask=label)
++            t1_img, t2_img, label = sample['image'], sample['image1'], sample['mask']
+             # sample = self.train_transforms_image(image=t1_img, image1=t2_img)
+             # t1_img, t2_img = sample['image'], sample['image1']
+ 
+@@ -145,8 +162,9 @@ class BasicDataset(Dataset):
+                 t1_img, t2_img = t2_img, t1_img
+         sample = self.to_tensor(image=t1_img, image1=t2_img, mask=label)
+         # ipdb.set_trace()
+-        t1_tensor, t2_tensor, label_tensor = sample['image'].contiguous(),\
+-                                             sample['image1'].contiguous(), sample['mask'].contiguous()
++        t1_tensor = sample['image'].clone().contiguous()
++        t2_tensor = sample['image1'].clone().contiguous()
++        label_tensor = sample['mask'].clone().contiguous()
+         name = t1_name
+ 
+         return t1_tensor, t2_tensor, label_tensor, name
+diff --git a/change_detection_mamba/utils/path_hyperparameter.py b/change_detection_mamba/utils/path_hyperparameter.py
+index d2621ea..f20b8bc 100644
+--- a/change_detection_mamba/utils/path_hyperparameter.py
++++ b/change_detection_mamba/utils/path_hyperparameter.py
+@@ -33,14 +33,14 @@ class Path_Hyperparameter:
+     ssm_dt_rank = "auto"
+     ssm_ratio = 2.0
+     mlp_ratio = 4.0
+-    # downsample_version = "v3"
+-    # patchembed_version = "v2"
++    downsample_version = "v3"
++    patchembed_version = "v2"
+ 
+     # data parameter
+     image_size = 256
+     downsample_raito = 1
+-    dataset_name = 'your_dataset_name'
+-    root_dir = '.'  # the root dir of your dataset
++    dataset_name = 'WildFireS2'
++    root_dir = '/home/buddhiw/SemanticSegmentation/WildFire-S2'  # the root dir of your dataset
+ 
+     # inference parameter
+     log_path = './log_feature/'
+diff --git a/semantic_segmentation_mamba/utils/__pycache__/data_loading.cpython-310.pyc b/semantic_segmentation_mamba/utils/__pycache__/data_loading.cpython-310.pyc
+deleted file mode 100644
+index d37adc3..0000000
+Binary files a/semantic_segmentation_mamba/utils/__pycache__/data_loading.cpython-310.pyc and /dev/null differ
+diff --git a/semantic_segmentation_mamba/utils/__pycache__/data_loading.cpython-312.pyc b/semantic_segmentation_mamba/utils/__pycache__/data_loading.cpython-312.pyc
+deleted file mode 100644
+index 422597f..0000000
+Binary files a/semantic_segmentation_mamba/utils/__pycache__/data_loading.cpython-312.pyc and /dev/null differ
+diff --git a/semantic_segmentation_mamba/utils/__pycache__/dataset_process.cpython-310.pyc b/semantic_segmentation_mamba/utils/__pycache__/dataset_process.cpython-310.pyc
+deleted file mode 100644
+index 0cce44d..0000000
+Binary files a/semantic_segmentation_mamba/utils/__pycache__/dataset_process.cpython-310.pyc and /dev/null differ
+diff --git a/semantic_segmentation_mamba/utils/__pycache__/losses.cpython-310.pyc b/semantic_segmentation_mamba/utils/__pycache__/losses.cpython-310.pyc
+deleted file mode 100644
+index 6e1595b..0000000
+Binary files a/semantic_segmentation_mamba/utils/__pycache__/losses.cpython-310.pyc and /dev/null differ
+diff --git a/semantic_segmentation_mamba/utils/__pycache__/path_hyperparameter.cpython-310.pyc b/semantic_segmentation_mamba/utils/__pycache__/path_hyperparameter.cpython-310.pyc
+deleted file mode 100644
+index 08bf798..0000000
+Binary files a/semantic_segmentation_mamba/utils/__pycache__/path_hyperparameter.cpython-310.pyc and /dev/null differ
+diff --git a/semantic_segmentation_mamba/utils/__pycache__/path_hyperparameter.cpython-312.pyc b/semantic_segmentation_mamba/utils/__pycache__/path_hyperparameter.cpython-312.pyc
+deleted file mode 100644
+index 984396d..0000000
+Binary files a/semantic_segmentation_mamba/utils/__pycache__/path_hyperparameter.cpython-312.pyc and /dev/null differ
+diff --git a/semantic_segmentation_mamba/utils/__pycache__/path_hyperparameter.cpython-38.pyc b/semantic_segmentation_mamba/utils/__pycache__/path_hyperparameter.cpython-38.pyc
+deleted file mode 100644
+index f94eba9..0000000
+Binary files a/semantic_segmentation_mamba/utils/__pycache__/path_hyperparameter.cpython-38.pyc and /dev/null differ
+diff --git a/semantic_segmentation_mamba/utils/__pycache__/utils.cpython-310.pyc b/semantic_segmentation_mamba/utils/__pycache__/utils.cpython-310.pyc
+deleted file mode 100644
+index 4ea9e05..0000000
+Binary files a/semantic_segmentation_mamba/utils/__pycache__/utils.cpython-310.pyc and /dev/null differ

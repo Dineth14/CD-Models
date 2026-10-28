@@ -1,7 +1,7 @@
 name: tinycd
 display_name: TinyCD
 family: cnn
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: tinycd
 output_kind: probs

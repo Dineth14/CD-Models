@@ -1,0 +1,57 @@
+name: egrcnn
+display_name: EGRCNN
+family: cnn
+category: [edge_aware]
+status: READY
+adapter: cdbench.adapters.edge.egrcnn:EGRCNNAdapter
+environment: cdbench
+output_kind: logits2   # upstream emits 2-channel class logits; final map = d2_out; adapter converts changed-unchanged -> [B,1,H,W]
+source:
+  url: https://github.com/luting-hnu/EGRCNN
+  commit: b5eac99167423e04c12d479c01fc89f6a546f5ce
+  clone_path: third_party/src_edge/EGRCNN   # gitignored; upstream files are never modified
+  license: UNVERIFIED (no LICENSE file in the repository; check with the authors before redistribution)
+paper:
+  title: Edge-Guided Recurrent Convolutional Neural Network for Multi-Temporal Remote Sensing Image Building Change Detection
+  venue: IEEE Transactions on Geoscience and Remote Sensing, vol. 60, pp. 1-13, Art. no. 5610613
+  year: 2022
+  doi: 10.1109/TGRS.2021.3106697
+  provenance: as stated in the upstream README (title/citation); not independently checked against IEEE Xplore
+  verified: false
+edge_strategy: [auxiliary_edge_supervision, explicit_edge_feature_fusion, deep_supervision, recurrent_convlstm_encoder]
+edge_target_type: "Canny(50,150) of the 0/255 change mask (1-px contour), two-class one-hot (bg/edge) for an MSE on softmax; upstream 'generate edges.py'"
+edge_target_native: {method: canny, canny_low: 50, canny_high: 150}
+edge_targets: {method: canny, canny_low: 50, canny_high: 150, kernel_size: 3, iterations: 1, dilate_edge: 0}
+auxiliary_boundary_head: true       # two edge heads: d3_edge (H/2, upsampled x2) and d2_edge (H)
+boundary_loss: "10 * (MSE(softmax(d2_edge), onehot(edge)) + MSE(softmax(d3_edge), onehot(edge)))  [nn.MSELoss over both channels]"
+semantic_loss: "sum of FocalLoss(gamma=2, alpha=0.25 -> [0.25,0.75]) on d2_out, d3_out, d4_out, d5_out, d6_out (deep supervision, equal weights); total = semantic + boundary"
+semantic_edge_fusion: "edge logits -> BatchNorm+ReLU (BN_Re, shared module for both scales) -> concatenated with decoder features -> 1x1 conv gives d3_out / d2_out"
+edge_features_used_at_inference: true   # d2_out (the final prediction) is computed from the concatenated edge-head features
+publication_year: 2022
+publication_venue: IEEE TGRS
+implementation_commit: b5eac99167423e04c12d479c01fc89f6a546f5ce
+supported_datasets: [LEVIR-CD, WHU-CD (building)]   # upstream README; 256x256 pre-cropped patches. The adapter itself is dataset-agnostic.
+training_dependencies: [torch, torchvision, opencv-python (edge labels / EdgeSpec canny)]   # upstream also imports tensorboard, matplotlib, tqdm, seg_metrics (not needed by the adapter)
+pretrained_required: false   # trained from scratch; README links a Google-Drive checkpoint for test.py, not needed and not downloaded
+datasets: []
+native_protocol:
+  available: true
+  source_files: [train.py, UNet_mloss_train.py, test.py]
+  epochs: 100
+  optimizer: Adam
+  lr: 1.0e-4 * num_gpu      # train.py scales batch size and lr by torch.cuda.device_count()
+  batch_size: 12 * num_gpu
+  scheduler: ReduceLROnPlateau(mode=max on val F1, patience=15, factor=0.1 default)
+  input_size: [256, 256]    # fixed; ConvLSTM peephole weights are tied to the patch size
+  augmentation: [Resize(256), CenterCrop(256), RandomGrayscale(p=0.2), ColorJitter(brightness=0.5, contrast=0.5)]   # train only
+  normalization: none (ToTensor, [0,1]); the cdbench engine applies ImageNet mean/std instead (flagged deviation)
+  seed: 20
+  decision_rule: argmax over 2 classes of d2_out (== sigmoid(logit_changed - logit_unchanged) > 0.5)
+  model_selection: best val F1 (whole-model torch.save)
+  note: "per-GPU count used upstream is not stated; native protocol YAML is not transcribed under configs/training/original_protocols"
+notes: >
+  Upstream model and FocalLoss imported untouched from the pinned clone under private module names; only
+  ConvLSTM's hard-coded .cuda() calls are re-bound on the loaded module (same computation; device-agnostic).
+  Input size must be a square multiple of 16 equal to training.input_size (build-time patch size).
+  Known upstream quirks kept as-is: Conv_1x1_3_edge_ BN is shared between the d3 and d2 edge branches; upstream README
+  names the edge folder label_edge while generate-edges.py writes to edge/; the repo ships no LICENSE.

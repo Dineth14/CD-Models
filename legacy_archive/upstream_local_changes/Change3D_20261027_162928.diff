@@ -1,0 +1,242 @@
+diff --git a/data/Levir_CC_dataset/LevirCCcaptions.json b/data/Levir_CC_dataset/LevirCCcaptions.json
+old mode 100755
+new mode 100644
+diff --git a/data/dataset.py b/data/dataset.py
+old mode 100755
+new mode 100644
+index 80921fc..e6df6c1
+--- a/data/dataset.py
++++ b/data/dataset.py
+@@ -6,8 +6,12 @@ from skimage import io
+ import numpy as np
+ import torch.utils.data
+ import os
+-import h5py
+ import json
++
++try:
++    import h5py
++except ImportError:
++    h5py = None  # only required for CaptionDataset
+ from os.path import join as osp
+ from typing import List, Tuple, Optional, Dict, Any, Union
+ 
+@@ -111,7 +115,77 @@ class BCDDataset(torch.utils.data.Dataset):
+             raise IOError(f"Failed to load image for info: {self.pre_images[idx]}")
+             
+         return {"height": img.shape[0], "width": img.shape[1]}
+-    
++
++
++class WildFireDataset(torch.utils.data.Dataset):
++    """
++    Dataset class for the WildFire-S2 change detection dataset.
++
++    Expects structure:
++        file_root/
++            A/          pre-fire images
++            B/          post-fire images
++            label/      binary change masks (white=change, black=no-change)
++            list/
++                train.txt
++                val.txt
++                test.txt
++    """
++
++    def __init__(self, file_root: str, split: str, transform=None):
++        if not os.path.exists(file_root):
++            raise FileNotFoundError(f"Dataset root path does not exist: {file_root}")
++
++        list_path = osp(file_root, 'list', f'{split}.txt')
++        if not os.path.exists(list_path):
++            raise FileNotFoundError(f"Split list not found: {list_path}")
++
++        with open(list_path, 'r') as f:
++            self.file_list = [line.strip() for line in f if line.strip()]
++
++        self.pre_images   = [osp(file_root, 'A',     x) for x in self.file_list]
++        self.post_images  = [osp(file_root, 'B',     x) for x in self.file_list]
++        self.label_change = [osp(file_root, 'label', x) for x in self.file_list]
++
++        self.transform = transform
++
++    def __len__(self) -> int:
++        return len(self.file_list)
++
++    def __getitem__(self, idx: int) -> Tuple[np.ndarray, np.ndarray]:
++        pre_image  = io.imread(self.pre_images[idx])
++        post_image = io.imread(self.post_images[idx])
++        label      = io.imread(self.label_change[idx], as_gray=True)
++
++        # Ensure RGB (drop alpha channel if present)
++        if pre_image.ndim == 2:
++            pre_image = np.stack([pre_image] * 3, axis=2)
++        elif pre_image.shape[2] == 4:
++            pre_image = pre_image[:, :, :3]
++
++        if post_image.ndim == 2:
++            post_image = np.stack([post_image] * 3, axis=2)
++        elif post_image.shape[2] == 4:
++            post_image = post_image[:, :, :3]
++
++        # Ensure pre, post, and label all share the same spatial dimensions
++        h, w = pre_image.shape[:2]
++        if post_image.shape[:2] != (h, w):
++            post_image = cv2.resize(post_image, (w, h))
++        if label.shape[:2] != (h, w):
++            label = cv2.resize(label, (w, h), interpolation=cv2.INTER_NEAREST)
++
++        img = np.concatenate((pre_image, post_image), axis=2)
++
++        if self.transform:
++            img, label = self.transform(img, label)
++
++        return img, label
++
++    def get_img_info(self, idx: int) -> Dict[str, int]:
++        img = cv2.imread(self.pre_images[idx])
++        return {"height": img.shape[0], "width": img.shape[1]}
++
+ 
+ class SCDDataset(torch.utils.data.Dataset):
+     """
+diff --git a/data/transforms.py b/data/transforms.py
+old mode 100755
+new mode 100644
+diff --git a/eval_func/bleu/LICENSE b/eval_func/bleu/LICENSE
+old mode 100755
+new mode 100644
+diff --git a/eval_func/bleu/__init__.py b/eval_func/bleu/__init__.py
+old mode 100755
+new mode 100644
+diff --git a/eval_func/bleu/bleu.py b/eval_func/bleu/bleu.py
+old mode 100755
+new mode 100644
+diff --git a/eval_func/bleu/bleu_scorer.py b/eval_func/bleu/bleu_scorer.py
+old mode 100755
+new mode 100644
+diff --git a/eval_func/cider/__init__.py b/eval_func/cider/__init__.py
+old mode 100755
+new mode 100644
+diff --git a/eval_func/cider/cider.py b/eval_func/cider/cider.py
+old mode 100755
+new mode 100644
+diff --git a/eval_func/cider/cider_scorer.py b/eval_func/cider/cider_scorer.py
+old mode 100755
+new mode 100644
+diff --git a/eval_func/meteor/__init__.py b/eval_func/meteor/__init__.py
+old mode 100755
+new mode 100644
+diff --git a/eval_func/meteor/data/paraphrase-en.gz b/eval_func/meteor/data/paraphrase-en.gz
+old mode 100755
+new mode 100644
+diff --git a/eval_func/meteor/meteor-1.5.jar b/eval_func/meteor/meteor-1.5.jar
+old mode 100755
+new mode 100644
+diff --git a/eval_func/meteor/meteor.py b/eval_func/meteor/meteor.py
+old mode 100755
+new mode 100644
+diff --git a/eval_func/rouge/__init__.py b/eval_func/rouge/__init__.py
+old mode 100755
+new mode 100644
+diff --git a/eval_func/rouge/rouge.py b/eval_func/rouge/rouge.py
+old mode 100755
+new mode 100644
+diff --git a/model/caption_decoder.py b/model/caption_decoder.py
+old mode 100755
+new mode 100644
+diff --git a/model/change_decoder.py b/model/change_decoder.py
+old mode 100755
+new mode 100644
+diff --git a/model/trainer.py b/model/trainer.py
+old mode 100755
+new mode 100644
+diff --git a/model/utils.py b/model/utils.py
+old mode 100755
+new mode 100644
+index 5137459..88c1b16
+--- a/model/utils.py
++++ b/model/utils.py
+@@ -252,7 +252,7 @@ def setup_logger(args, save_path):
+         print(f"{arg}: {value}")
+     logger.write('\n' + '-' * 60)
+ 
+-    if args.dataset in ['LEVIR-CD', 'WHU-CD', 'CLCD']:
++    if args.dataset in ['LEVIR-CD', 'WHU-CD', 'CLCD', 'WildFireS2-CD']:
+         logger.write("\n%s\t%s\t%s\t%s\t%s\t%s" % 
+             ('Epoch', 'Kappa (val)', 'IoU (val)', 'F1 (val)', 'R (val)', 'P (val)'))
+ 
+diff --git a/model/x3d.py b/model/x3d.py
+old mode 100755
+new mode 100644
+diff --git a/requirements.txt b/requirements.txt
+old mode 100755
+new mode 100644
+diff --git a/scripts/train_BCD.py b/scripts/train_BCD.py
+old mode 100755
+new mode 100644
+index 4dea2e8..280a973
+--- a/scripts/train_BCD.py
++++ b/scripts/train_BCD.py
+@@ -40,8 +40,15 @@ def create_data_loaders(args, train_transform, val_transform):
+     Returns:
+         tuple: (train_loader, val_loader, test_loader, max_batches).
+     """
++    # Select dataset class based on dataset name
++    DatasetClass = (
++        RSDataset.WildFireDataset
++        if args.dataset == 'WildFireS2-CD'
++        else RSDataset.BCDDataset
++    )
++
+     # Training data
+-    train_data = RSDataset.BCDDataset(
++    train_data = DatasetClass(
+         file_root=args.file_root,
+         split="train",
+         transform=train_transform
+@@ -54,9 +61,9 @@ def create_data_loaders(args, train_transform, val_transform):
+         pin_memory=True,
+         drop_last=False
+     )
+-    
++
+     # Validation data
+-    val_data = RSDataset.BCDDataset(
++    val_data = DatasetClass(
+         file_root=args.file_root,
+         split="val",
+         transform=val_transform
+@@ -68,9 +75,9 @@ def create_data_loaders(args, train_transform, val_transform):
+         num_workers=args.num_workers,
+         pin_memory=True
+     )
+-    
++
+     # Test data
+-    test_data = RSDataset.BCDDataset(
++    test_data = DatasetClass(
+         file_root=args.file_root,
+         split="test",
+         transform=val_transform
+@@ -388,7 +395,7 @@ if __name__ == '__main__':
+     parser.add_argument(
+         '--dataset',
+         default="LEVIR-CD",
+-        help='Dataset selection | LEVIR-CD | WHU-CD | CLCD'
++        help='Dataset selection | LEVIR-CD | WHU-CD | CLCD | WildFireS2-CD'
+     )
+     parser.add_argument(
+         '--file_root',
+diff --git a/scripts/train_BDA.py b/scripts/train_BDA.py
+old mode 100755
+new mode 100644
+diff --git a/scripts/train_CC.py b/scripts/train_CC.py
+old mode 100755
+new mode 100644
+diff --git a/scripts/train_SCD.py b/scripts/train_SCD.py
+old mode 100755
+new mode 100644
+diff --git a/utils/metric_tool.py b/utils/metric_tool.py
+old mode 100755
+new mode 100644

@@ -1,0 +1,48 @@
+{
+  "protocol_id": "sysu_hf_mirror_12000_4000_4000",
+  "manifest_hash": "d0a192f5efdef0ad23aa3c8e33d804c0820b380e0f38d2f0a5560edd4ad88b08",
+  "root": "/marc-projects/hsi/Datasets/SYSU-CD-hf",
+  "splits": {
+    "train": {
+      "count": 12000,
+      "scanned": 12000,
+      "image_sizes_WxH": {
+        "256x256": 12000
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 12000,
+      "error_examples": []
+    },
+    "val": {
+      "count": 4000,
+      "scanned": 4000,
+      "image_sizes_WxH": {
+        "256x256": 4000
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 4000,
+      "error_examples": []
+    },
+    "test": {
+      "count": 4000,
+      "scanned": 4000,
+      "image_sizes_WxH": {
+        "256x256": 4000
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 4000,
+      "error_examples": []
+    }
+  },
+  "problems": [],
+  "warnings": [
+    "documented: third-party mirror (ericyu/SYSU_CD): labels/val/test provenance not verifiable against the authors' release on this server"
+  ],
+  "full_scan": true,
+  "leakage": [],
+  "status": "WARN",
+  "seconds": 2153.2
+}

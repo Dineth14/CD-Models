@@ -1,7 +1,7 @@
 name: changeformer
 display_name: ChangeFormer (V6, embed 64)
 family: transformer
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: changeformer
 output_kind: logits2

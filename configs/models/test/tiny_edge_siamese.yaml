@@ -1,0 +1,10 @@
+name: tiny_edge_siamese
+display_name: Tiny edge-aware Siamese (test fixture)
+family: test
+category: test
+status: TEST_ONLY
+adapter: cdbench.adapters.reference:TinyEdgeSiameseAdapter
+environment: cdbench
+notes: Test fixture with an auxiliary edge head; verifies edge targets, named losses and edge-head diagnostics. Never ranked.
+width: 8
+edge_targets: {method: morph_gradient, kernel: ellipse, kernel_size: 3, iterations: 1}

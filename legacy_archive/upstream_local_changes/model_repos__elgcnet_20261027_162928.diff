@@ -1,0 +1,26 @@
+diff --git a/data_config.py b/data_config.py
+index a056a0d..a14d7b9 100644
+--- a/data_config.py
++++ b/data_config.py
+@@ -1,4 +1,7 @@
+ 
++import os
++
++
+ class DataConfig:
+     data_name = ""
+     root_dir = ""
+@@ -10,7 +13,7 @@ class DataConfig:
+             self.root_dir = './datasets/CD/LEVIR-CD-256/'
+         elif data_name == 'DSIFN':
+             self.label_transform = "norm"
+-            self.root_dir =  './dataset/CD/DSIFN-CD-256/'
++            self.root_dir = os.environ.get('CD_MODELS_DSIFN_ROOT', os.environ.get('CD_MODELS_DATASET_ROOT', './dataset/CD/DSIFN-CD-256/'))
+         elif data_name == 'CDD':
+             self.label_transform = "norm"
+             self.root_dir =  './dataset/CD/CDD-CD-256/'
+@@ -24,4 +27,3 @@ if __name__ == '__main__':
+     print(data.data_name)
+     print(data.root_dir)
+     print(data.label_transform)
+-

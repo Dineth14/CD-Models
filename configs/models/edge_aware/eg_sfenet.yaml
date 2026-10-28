@@ -1,0 +1,30 @@
+name: eg_sfenet
+display_name: EG-SFENet
+family: cnn
+category: [edge_aware]
+status: SOURCE_UNVERIFIED
+adapter: null
+environment: cdbench
+source:
+  url: none found
+  commit: none
+  license: n/a
+paper:
+  title: "Edge-Guided Spatio-Temporal Feature Fusion Enhancement Network for Remote Sensing Change Detection"
+  venue: "Expert Systems with Applications 320:132168 (as reported by search snippets)"
+  year: 2026
+  verified: false
+  evidence: "2026-10-28 web survey: no GitHub repository found under the title, acronym or authors; publisher pages not readable (403/redirect)."
+edge_strategy: [explicit_edge_feature_fusion]
+edge_target_type: UNVERIFIED
+auxiliary_boundary_head: UNVERIFIED
+boundary_loss: UNVERIFIED
+semantic_edge_fusion: UNVERIFIED
+edge_features_used_at_inference: UNVERIFIED
+publication_year: 2026
+publication_venue: "Expert Systems with Applications 320:132168 (as reported by search snippets)"
+implementation_commit: none
+supported_datasets: UNVERIFIED (abstract claims LEVIR-CD, WHU-CD, CDD)
+training_dependencies: UNVERIFIED
+datasets: []
+notes: "No author-released implementation found. Nothing integrated."

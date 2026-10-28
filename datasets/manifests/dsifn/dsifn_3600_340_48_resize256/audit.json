@@ -1,0 +1,57 @@
+{
+  "protocol_id": "dsifn_3600_340_48_resize256",
+  "manifest_hash": "6760cc03a0b2ff86d4046457b41a712a9655252647571dd53ea1d4c938e54aa7",
+  "root": "/marc-projects/hsi/Datasets/DSIFN-CD",
+  "splits": {
+    "train": {
+      "count": 3600,
+      "scanned": 3600,
+      "image_sizes_WxH": {
+        "512x512": 3600
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 3431,
+      "error_examples": []
+    },
+    "val": {
+      "count": 340,
+      "scanned": 340,
+      "image_sizes_WxH": {
+        "512x512": 340
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 323,
+      "error_examples": []
+    },
+    "test": {
+      "count": 48,
+      "scanned": 48,
+      "image_sizes_WxH": {
+        "512x512": 48
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 48,
+      "error_examples": []
+    }
+  },
+  "problems": [
+    "leakage train/val: 65 x exact_duplicate_t2_sha"
+  ],
+  "warnings": [
+    "documented: 65 validation samples have a T2 image and mask byte-identical to a training sample (T1 differs); verified with sha256 over train/val. Test split has no duplicates. Kept as-is by user decision; train with --allow-known-leakage. Validation F1/threshold selection may be slightly optimistic.",
+    "documented: dataset mixes mask encodings 0_1 and 0_255 across files; encoding is recorded per row in the manifest"
+  ],
+  "full_scan": true,
+  "leakage": [
+    {
+      "pair": "train/val",
+      "kind": "exact_duplicate_t2_sha",
+      "count": 65
+    }
+  ],
+  "status": "FAIL",
+  "seconds": 431.4
+}

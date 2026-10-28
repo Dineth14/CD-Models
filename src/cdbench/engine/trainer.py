@@ -44,9 +44,27 @@ def set_seed(seed: int, deterministic: bool) -> dict:
                      if deterministic else "nondeterministic CUDA kernels (atomicAdd in backward of e.g. interpolate/index ops) are not excluded")}
 
 
+def edge_spec_for(cfg: dict):
+    """EdgeSpec from the model's ``edge_targets:`` block (None for non-edge models)."""
+    from cdbench.data.edge import EdgeSpec
+    from cdbench.registry import get_spec
+    block = (cfg.get("model") or {}).get("edge_targets")
+    if block is None:
+        try:
+            block = get_spec(cfg["model"]["name"]).raw.get("edge_targets")
+        except Exception:
+            block = None
+    return EdgeSpec.from_cfg(block)
+
+
+def _loss_kwargs(adapter, batch, device) -> dict:
+    return {"edge": batch["edge"].to(device, non_blocking=True)} if getattr(adapter, "needs_edge_target", False) else {}
+
+
 def build_loaders(cfg: dict, manifest: ManifestSet, *, distributed: bool = False):
     t, d = cfg["training"], cfg["dataset"]
-    kw = dict(input_size=t["input_size"], mask_encoding=d["mask_encoding"], seed=t["seed"])
+    kw = dict(input_size=t["input_size"], mask_encoding=d.get("mask_encoding", "0_255"), seed=t["seed"],
+              edge_spec=edge_spec_for(cfg))
     train_ds = ChangeDetectionDataset(manifest, "train", **kw)
     val_ds = ChangeDetectionDataset(manifest, "val", **kw)
     sampler = None
@@ -139,7 +157,7 @@ def evaluate_split(model, adapter, loader, cfg, device, amp_cfg, *, with_loss=Tr
                                 boundary_tolerance=cfg["metrics"]["boundary_tolerance"] if "metrics" in cfg else 2.0)
     enabled, dtype, _ = amp_cfg
     model.eval()
-    tot, n, warned = 0.0, 0, False
+    tot, n, warned, edge_acc = 0.0, 0, False, None
     for bi, batch in enumerate(loader):
         if max_batches and bi >= max_batches:
             break
@@ -150,17 +168,29 @@ def evaluate_split(model, adapter, loader, cfg, device, amp_cfg, *, with_loss=Tr
         if logits.shape[-2:] != y.shape[-2:]:
             raise RuntimeError(f"adapter produced logits {tuple(logits.shape)} for mask {tuple(y.shape)}")
         acc.update(torch.sigmoid(logits.float()).cpu().numpy(), y.cpu().numpy())
+        if "edge" in batch:   # auxiliary edge-head diagnostics (validation edge targets are allowed); NOT the official output
+            el = adapter.get_edge_logits(out)
+            if el is not None:
+                if edge_acc is None:
+                    from cdbench.metrics import ConfusionAccumulator
+                    edge_acc = ConfusionAccumulator()
+                if el.shape[-2:] != y.shape[-2:]:
+                    el = torch.nn.functional.interpolate(el.float(), size=y.shape[-2:], mode="bilinear", align_corners=False)
+                edge_acc.update((torch.sigmoid(el.float()) > 0.5).cpu().numpy(), batch["edge"].numpy())
         if with_loss:
             try:
                 with torch.autocast(device.type, dtype=dtype, enabled=enabled):
-                    l = adapter.compute_loss(out, y, cfg)["total"]
+                    l = adapter.compute_loss(out, y, cfg, **_loss_kwargs(adapter, batch, device))["total"]
                 tot += float(l) * y.shape[0]
                 n += y.shape[0]
             except Exception as e:  # some upstream losses need train-mode outputs
                 if not warned and log:
                     log.warning("validation loss unavailable in eval mode (%s: %s); recorded as NaN", type(e).__name__, e)
                 warned = True
-    return acc.compute(), (tot / n if n else float("nan"))
+    metrics = acc.compute()
+    if edge_acc is not None:
+        metrics["edge_head_f1"] = edge_acc.compute()["f1"]
+    return metrics, (tot / n if n else float("nan"))
 
 
 def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: ManifestSet, *,
@@ -245,7 +275,7 @@ def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manife
             a, b, y = (batch[k].to(device, non_blocking=True) for k in ("image_t1", "image_t2", "mask"))
             with torch.autocast(device.type, dtype=amp_cfg[1], enabled=amp_cfg[0]):
                 out = adapter.forward(model, a, b)
-                losses = adapter.compute_loss(out, y, cfg)
+                losses = adapter.compute_loss(out, y, cfg, **_loss_kwargs(adapter, batch, device))
             loss = losses["total"]
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"non-finite training loss at epoch {epoch} batch {bi}: {float(loss)}")
@@ -275,6 +305,10 @@ def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manife
                    "val_f1": vm["f1"], "val_iou": vm["iou"], "val_oa": vm["oa"], "val_bf1": vm["bf1"],
                    "val_threshold": vm["threshold"], "epoch_seconds": time.time() - t_ep,
                    "peak_gpu_mem_mb": (torch.cuda.max_memory_allocated(device) / 2**20) if device.type == "cuda" else 0.0}
+            if "edge_head_f1" in vm:
+                row["val_edge_head_f1"] = vm["edge_head_f1"]
+                if "val_edge_head_f1" not in extra_cols:
+                    extra_cols.append("val_edge_head_f1")
             for k, v in comp_sum.items():
                 row[f"train_{k}"] = v / max(n_seen, 1)
                 if f"train_{k}" not in extra_cols:

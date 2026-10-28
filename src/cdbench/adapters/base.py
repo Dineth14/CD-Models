@@ -59,6 +59,13 @@ class BCDModelAdapter(ABC):
     output_kind: str = "logits"
     #: set when the original protocol uses a fixed decision threshold
     native_threshold: float | None = None
+    #: True -> the engine passes ``edge=`` (train/val edge target built from the sample's own mask) to compute_loss
+    needs_edge_target: bool = False
+
+    def get_edge_logits(self, outputs: Any) -> "torch.Tensor | None":
+        """Auxiliary edge-head logits [B,1,H,W] if the model has one (logged separately; never used as the
+        official change prediction), else None."""
+        return None
 
     @abstractmethod
     def build_model(self, config: dict) -> nn.Module: ...

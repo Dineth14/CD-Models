@@ -1,0 +1,31 @@
+{
+  "protocol_id": "levir_plus_source_split_v1",
+  "root": "/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val",
+  "split_source": "derived: official train partitioned by source id (seed 42, val_fraction 0.1); official test held out",
+  "split_seed": 42,
+  "counts": {
+    "train": 9168,
+    "val": 1024,
+    "test": 5568
+  },
+  "notes": "DERIVED protocol (cdbench, not an official split): official train source pairs are partitioned by source id (seeded) into train/val so no source image contributes patches to both; the official test pairs stay held out.  Results are NOT comparable with legacy test-as-val numbers.",
+  "known_issues": [
+    "mask encoding could not be detected for split(s) ['train', 'val', 'test'] (files unreadable at prepare time); defaulted to 0_255"
+  ],
+  "dataset": "levir_plus_v2",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": null,
+    "val": null,
+    "test": null
+  },
+  "sha256": {
+    "train": "471efcd558e1ffb8590be2897d226d9ec56783e6211d3e9eaa174a280ca3e1e9",
+    "val": "58cd352a748a50f209996fac4d1aee64ffa60463a3ad24bfdd57358631acb383",
+    "test": "1312de7bda1138852346876f022ca6394d0f7bfd94a96b0d022d189e2e8a1ac9"
+  },
+  "manifest_hash": "4b11055cf0dc2510a2fddcae9a4552c89df9165777c4e5aad02e5fea064194a3"
+}

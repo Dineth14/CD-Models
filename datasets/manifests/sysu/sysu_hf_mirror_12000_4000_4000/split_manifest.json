@@ -1,0 +1,37 @@
+{
+  "protocol_id": "sysu_hf_mirror_12000_4000_4000",
+  "root": "/marc-projects/hsi/Datasets/SYSU-CD-hf",
+  "split_source": "existing list files /marc-projects/hsi/Datasets/SYSU-CD-hf/list/{train,val,test}.txt",
+  "split_seed": null,
+  "counts": {
+    "train": 12000,
+    "val": 4000,
+    "test": 4000
+  },
+  "notes": "Standard partition 12000 / 4000 / 4000 (counts match the official split) from the THIRD-PARTY Hugging Face mirror ericyu/SYSU_CD (parquet, unpacked byte-for-byte by scripts/extract_sysu_hf.py; not the authors' release).  The local /marc-projects/hsi/Datasets/SYSU-CD copy is partly unreadable (val/ and some label folders owned by another group), so it cannot be used.  Provenance check: 237 of 237 readable train A/B images from the mirror were pixel-identical to the local copy; labels, val and test could NOT be compared (unreadable / differently named).  Separate protocol id: results are not claimed to be identical to runs on the original files.  No source-image provenance is available in the file names, so source-level leakage cannot be checked (only exact-duplicate content).",
+  "known_issues": [
+    "third-party mirror (ericyu/SYSU_CD): labels/val/test provenance not verifiable against the authors' release on this server"
+  ],
+  "dataset": "sysu",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": {
+      "0_255": 12000
+    },
+    "val": {
+      "0_255": 4000
+    },
+    "test": {
+      "0_255": 4000
+    }
+  },
+  "sha256": {
+    "train": "e9d57994b7c37206d51610229389533708d581aaed1b14e4ccdb13cdfda40fc4",
+    "val": "bd56bbf6f01468e08cf4abd6ef54b93479a8df8be685c9abf4e2e01405ad5eab",
+    "test": "b83827eb24be52648deff4abc1f77e4dd59cda3add083aec042ec50e025e16b6"
+  },
+  "manifest_hash": "d0a192f5efdef0ad23aa3c8e33d804c0820b380e0f38d2f0a5560edd4ad88b08"
+}

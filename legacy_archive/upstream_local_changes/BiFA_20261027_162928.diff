@@ -1,0 +1,422 @@
+diff --git a/core/__pycache__/logger.cpython-37.pyc b/core/__pycache__/logger.cpython-37.pyc
+deleted file mode 100644
+index 45bfc1b..0000000
+Binary files a/core/__pycache__/logger.cpython-37.pyc and /dev/null differ
+diff --git a/core/__pycache__/metrics.cpython-37.pyc b/core/__pycache__/metrics.cpython-37.pyc
+deleted file mode 100644
+index a9c01f7..0000000
+Binary files a/core/__pycache__/metrics.cpython-37.pyc and /dev/null differ
+diff --git a/data/CDDataset.py b/data/CDDataset.py
+index e6c88ee..6718fb7 100644
+--- a/data/CDDataset.py
++++ b/data/CDDataset.py
+@@ -25,7 +25,7 @@ label_suffix = ".png"
+ 
+ #list内存放image_name 构建读取图片名字函数
+ def load_img_name_list(dataset_path):
+-    img_name_list = np.loadtxt(dataset_path, dtype=np.str)
++    img_name_list = np.loadtxt(dataset_path, dtype=str)
+     if img_name_list.ndim == 2:
+         return img_name_list[:, 0]
+     return img_name_list
+@@ -69,11 +69,11 @@ class CDDataset(Dataset):
+         A_path = get_img_path(self.root_dir, self.img_name_list[index % self.data_len])
+         B_path = get_img_post_path(self.root_dir, self.img_name_list[index % self.data_len])
+ 
+-        img_A = Image.open(A_path).convert('RGB')
+-        img_B = Image.open(B_path).convert('RGB')
++        img_A = Image.open(A_path).convert('RGB').resize((self.resolution, self.resolution), Image.BILINEAR)
++        img_B = Image.open(B_path).convert('RGB').resize((self.resolution, self.resolution), Image.BILINEAR)
+ 
+         L_path = get_label_path(self.root_dir, self.img_name_list[index % self.data_len])
+-        img_label = Image.open(L_path).convert("RGB")
++        img_label = Image.open(L_path).convert("RGB").resize((self.resolution, self.resolution), Image.NEAREST)
+ 
+         img_A = Util.transform_augment_cd(img_A, min_max=(-1, 1))
+         img_B = Util.transform_augment_cd(img_B, min_max=(-1, 1))
+diff --git a/data/__pycache__/CDDataset.cpython-37.pyc b/data/__pycache__/CDDataset.cpython-37.pyc
+deleted file mode 100644
+index 2aa6bdd..0000000
+Binary files a/data/__pycache__/CDDataset.cpython-37.pyc and /dev/null differ
+diff --git a/data/__pycache__/__init__.cpython-37.pyc b/data/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 9f0162f..0000000
+Binary files a/data/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/data/__pycache__/util.cpython-37.pyc b/data/__pycache__/util.cpython-37.pyc
+deleted file mode 100644
+index 378c6df..0000000
+Binary files a/data/__pycache__/util.cpython-37.pyc and /dev/null differ
+diff --git a/misc/__pycache__/metric_tools.cpython-37.pyc b/misc/__pycache__/metric_tools.cpython-37.pyc
+deleted file mode 100644
+index 3e87c11..0000000
+Binary files a/misc/__pycache__/metric_tools.cpython-37.pyc and /dev/null differ
+diff --git a/misc/__pycache__/torchutils.cpython-37.pyc b/misc/__pycache__/torchutils.cpython-37.pyc
+deleted file mode 100644
+index 83c3e22..0000000
+Binary files a/misc/__pycache__/torchutils.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/__init__.cpython-37.pyc b/models/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index b8bbb37..0000000
+Binary files a/models/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/acabfnet.cpython-37.pyc b/models/__pycache__/acabfnet.cpython-37.pyc
+deleted file mode 100644
+index a33ce8a..0000000
+Binary files a/models/__pycache__/acabfnet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/baseline.cpython-37.pyc b/models/__pycache__/baseline.cpython-37.pyc
+deleted file mode 100644
+index d638347..0000000
+Binary files a/models/__pycache__/baseline.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/bifa.cpython-37.pyc b/models/__pycache__/bifa.cpython-37.pyc
+deleted file mode 100644
+index 296b2c4..0000000
+Binary files a/models/__pycache__/bifa.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/bifa_vis.cpython-37.pyc b/models/__pycache__/bifa_vis.cpython-37.pyc
+deleted file mode 100644
+index 409239f..0000000
+Binary files a/models/__pycache__/bifa_vis.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/bit.cpython-37.pyc b/models/__pycache__/bit.cpython-37.pyc
+deleted file mode 100644
+index 9906805..0000000
+Binary files a/models/__pycache__/bit.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/darnet.cpython-37.pyc b/models/__pycache__/darnet.cpython-37.pyc
+deleted file mode 100644
+index c82c5ff..0000000
+Binary files a/models/__pycache__/darnet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/deformconv.cpython-37.pyc b/models/__pycache__/deformconv.cpython-37.pyc
+deleted file mode 100644
+index 99905e9..0000000
+Binary files a/models/__pycache__/deformconv.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/dminet.cpython-37.pyc b/models/__pycache__/dminet.cpython-37.pyc
+deleted file mode 100644
+index 4e31a7b..0000000
+Binary files a/models/__pycache__/dminet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/fc_ef.cpython-37.pyc b/models/__pycache__/fc_ef.cpython-37.pyc
+deleted file mode 100644
+index 585ab57..0000000
+Binary files a/models/__pycache__/fc_ef.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/fc_siam_conc.cpython-37.pyc b/models/__pycache__/fc_siam_conc.cpython-37.pyc
+deleted file mode 100644
+index 9156de3..0000000
+Binary files a/models/__pycache__/fc_siam_conc.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/fc_sima_diff.cpython-37.pyc b/models/__pycache__/fc_sima_diff.cpython-37.pyc
+deleted file mode 100644
+index 93775b2..0000000
+Binary files a/models/__pycache__/fc_sima_diff.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/help_funcs.cpython-37.pyc b/models/__pycache__/help_funcs.cpython-37.pyc
+deleted file mode 100644
+index f2ebaea..0000000
+Binary files a/models/__pycache__/help_funcs.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/help_funs.cpython-37.pyc b/models/__pycache__/help_funs.cpython-37.pyc
+deleted file mode 100644
+index 1722db1..0000000
+Binary files a/models/__pycache__/help_funs.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/ifnet.cpython-37.pyc b/models/__pycache__/ifnet.cpython-37.pyc
+deleted file mode 100644
+index 2eae6ec..0000000
+Binary files a/models/__pycache__/ifnet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/loss.cpython-37.pyc b/models/__pycache__/loss.cpython-37.pyc
+deleted file mode 100644
+index 05a5fe0..0000000
+Binary files a/models/__pycache__/loss.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/ms_cam.cpython-37.pyc b/models/__pycache__/ms_cam.cpython-37.pyc
+deleted file mode 100644
+index 6136b23..0000000
+Binary files a/models/__pycache__/ms_cam.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/mscanet.cpython-37.pyc b/models/__pycache__/mscanet.cpython-37.pyc
+deleted file mode 100644
+index 523908c..0000000
+Binary files a/models/__pycache__/mscanet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/paformer.cpython-37.pyc b/models/__pycache__/paformer.cpython-37.pyc
+deleted file mode 100644
+index 97e2a15..0000000
+Binary files a/models/__pycache__/paformer.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/resnet.cpython-37.pyc b/models/__pycache__/resnet.cpython-37.pyc
+deleted file mode 100644
+index 3f7d801..0000000
+Binary files a/models/__pycache__/resnet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/snunet.cpython-37.pyc b/models/__pycache__/snunet.cpython-37.pyc
+deleted file mode 100644
+index e2574b9..0000000
+Binary files a/models/__pycache__/snunet.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/SeparableCov.cpython-37.pyc b/models/backbone/__pycache__/SeparableCov.cpython-37.pyc
+deleted file mode 100644
+index f2b1794..0000000
+Binary files a/models/backbone/__pycache__/SeparableCov.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/__init__.cpython-37.pyc b/models/backbone/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 9bd7806..0000000
+Binary files a/models/backbone/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/my_transformer.cpython-37.pyc b/models/backbone/__pycache__/my_transformer.cpython-37.pyc
+deleted file mode 100644
+index 1370331..0000000
+Binary files a/models/backbone/__pycache__/my_transformer.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/segformer.cpython-37.pyc b/models/backbone/__pycache__/segformer.cpython-37.pyc
+deleted file mode 100644
+index 4a25b4f..0000000
+Binary files a/models/backbone/__pycache__/segformer.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/swin.cpython-37.pyc b/models/backbone/__pycache__/swin.cpython-37.pyc
+deleted file mode 100644
+index 6130d4c..0000000
+Binary files a/models/backbone/__pycache__/swin.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/vit.cpython-37.pyc b/models/backbone/__pycache__/vit.cpython-37.pyc
+deleted file mode 100644
+index 47f700a..0000000
+Binary files a/models/backbone/__pycache__/vit.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/segformer.py b/models/backbone/segformer.py
+index 958aca3..93bba04 100644
+--- a/models/backbone/segformer.py
++++ b/models/backbone/segformer.py
+@@ -9,8 +9,13 @@ import torch.nn.functional as F
+ from functools import partial
+ import collections
+ from timm.models.layers import DropPath, to_2tuple, trunc_normal_
+-from mmseg.utils import get_root_logger
+-from mmcv.runner import load_checkpoint
++import logging
++def get_root_logger(): return logging.getLogger('BiFA')
++def load_checkpoint(model, filename, map_location='cpu', strict=False, logger=None):
++    import torch
++    state_dict = torch.load(filename, map_location=map_location, weights_only=False)
++    if 'state_dict' in state_dict: state_dict = state_dict['state_dict']
++    model.load_state_dict(state_dict, strict=strict)
+ from models.seghead.segformer_head import SegFormerHead, SegFormerHeadz, SegFormerHead2
+ import math
+ from models.backbone.SeparableCov import SeparableConv1d
+diff --git a/models/baseline.py b/models/baseline.py
+index 8a735b5..933ad63 100644
+--- a/models/baseline.py
++++ b/models/baseline.py
+@@ -1,8 +1,13 @@
+ 
+ from functools import partial
+ from timm.models.layers import DropPath, to_2tuple, trunc_normal_
+-from mmseg.utils import get_root_logger
+-from mmcv.runner import load_checkpoint
++import logging
++def get_root_logger(): return logging.getLogger('BiFA')
++def load_checkpoint(model, filename, map_location='cpu', strict=False, logger=None):
++    import torch
++    state_dict = torch.load(filename, map_location=map_location, weights_only=False)
++    if 'state_dict' in state_dict: state_dict = state_dict['state_dict']
++    model.load_state_dict(state_dict, strict=strict)
+ from models.seghead.segformer_head import SegFormerHead
+ import math
+ from models.backbone.my_transformer import *
+diff --git a/models/bifa.py b/models/bifa.py
+index 737d733..e246cc2 100644
+--- a/models/bifa.py
++++ b/models/bifa.py
+@@ -7,8 +7,13 @@
+ from functools import partial
+ from models.seghead.segformer_head import SegFormerHead
+ from timm.models.layers import DropPath, to_2tuple, trunc_normal_
+-from mmseg.utils import get_root_logger
+-from mmcv.runner import load_checkpoint
++import logging
++def get_root_logger(): return logging.getLogger('BiFA')
++def load_checkpoint(model, filename, map_location='cpu', strict=False, logger=None):
++    import torch
++    state_dict = torch.load(filename, map_location=map_location, weights_only=False)
++    if 'state_dict' in state_dict: state_dict = state_dict['state_dict']
++    model.load_state_dict(state_dict, strict=strict)
+ import math
+ from models.bifa_help.ImplicitFunction import fpn_ifa
+ from models.backbone.my_transformer import *
+@@ -491,8 +496,13 @@ class BiFA(nn.Module):
+         super().__init__()
+         if backbone == "mit_b0":
+             self.segformer = mit_b0()
+-            self.ckpt = torch.load(r"E:\pertrain_weight\segformer\mit_b0.pth")
+-            self.segformer.load_state_dict(self.ckpt, False)
++            import os
++            _ckpt_path = r"E:\pertrain_weight\segformer\mit_b0.pth"
++            if os.path.isfile(_ckpt_path):
++                self.ckpt = torch.load(_ckpt_path, weights_only=False)
++                self.ckpt.pop("head.weight", None)
++                self.ckpt.pop("head.bias", None)
++                self.segformer.load_state_dict(self.ckpt, strict=False)
+             self.head = SegFormerHead(in_channels=[32, 64, 160, 256],
+                                       in_index=[0, 1, 2, 3],
+                                       feature_strides=[4, 8, 16, 32],
+@@ -501,8 +511,6 @@ class BiFA(nn.Module):
+                                       num_classes=2,  # 64, 2
+                                       align_corners=False,
+                                       decoder_params=dict({"embed_dim": 768}))
+-        self.ckpt.pop("head.weight")
+-        self.ckpt.pop("head.bias")
+         self.diffflow1 = DiffFlowN(inplane=32, h=64, w=64)
+         self.diffflow2 = DiffFlowN(inplane=64, h=32, w=32)
+         self.diffflow3 = DiffFlowN(inplane=160, h=16, w=16)
+diff --git a/models/bifa_help/__pycache__/ImplicitFunction.cpython-37.pyc b/models/bifa_help/__pycache__/ImplicitFunction.cpython-37.pyc
+deleted file mode 100644
+index 7f5b70e..0000000
+Binary files a/models/bifa_help/__pycache__/ImplicitFunction.cpython-37.pyc and /dev/null differ
+diff --git a/models/bifa_help/__pycache__/__init__.cpython-37.pyc b/models/bifa_help/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index ced005e..0000000
+Binary files a/models/bifa_help/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/bifa_help/__pycache__/implicit_help.cpython-37.pyc b/models/bifa_help/__pycache__/implicit_help.cpython-37.pyc
+deleted file mode 100644
+index 78bf3b8..0000000
+Binary files a/models/bifa_help/__pycache__/implicit_help.cpython-37.pyc and /dev/null differ
+diff --git a/models/bifa_help/implicit_help.py b/models/bifa_help/implicit_help.py
+index 2af13f3..8542a31 100644
+--- a/models/bifa_help/implicit_help.py
++++ b/models/bifa_help/implicit_help.py
+@@ -98,12 +98,12 @@ def make_coord(shape, ranges=None, flatten=True):
+ def ifa_feat(res, size, stride=1, local=False):
+     bs, hh, ww = res.shape[0], res.shape[-2], res.shape[-1]
+     h, w = size
+-    coords = (make_coord((h, w)).cuda().flip(-1) + 1) / 2
++    coords = (make_coord((h, w)).to(res.device).flip(-1) + 1) / 2
+     # coords = (make_coord((h,w)).flip(-1) + 1) / 2
+     coords = coords.unsqueeze(0).expand(bs, *coords.shape)
+     coords = (coords * 2 - 1).flip(-1)
+ 
+-    feat_coords = make_coord((hh, ww), flatten=False).cuda().permute(2, 0, 1).unsqueeze(0).expand(res.shape[0], 2,                                                                                              *(hh, ww))
++    feat_coords = make_coord((hh, ww), flatten=False).to(res.device).permute(2, 0, 1).unsqueeze(0).expand(res.shape[0], 2,                                                                                              *(hh, ww))
+     # feat_coords = make_coord((hh,ww), flatten=False).permute(2, 0, 1) .unsqueeze(0).expand(res.shape[0], 2, *(hh,ww))
+ 
+     if local:
+diff --git a/models/bifa_vis.py b/models/bifa_vis.py
+index 72c72bd..f6177e2 100644
+--- a/models/bifa_vis.py
++++ b/models/bifa_vis.py
+@@ -5,8 +5,13 @@
+ # ---------------------------------------------------------------
+ from functools import partial
+ from timm.models.layers import DropPath, to_2tuple, trunc_normal_
+-from mmseg.utils import get_root_logger
+-from mmcv.runner import load_checkpoint
++import logging
++def get_root_logger(): return logging.getLogger('BiFA')
++def load_checkpoint(model, filename, map_location='cpu', strict=False, logger=None):
++    import torch
++    state_dict = torch.load(filename, map_location=map_location, weights_only=False)
++    if 'state_dict' in state_dict: state_dict = state_dict['state_dict']
++    model.load_state_dict(state_dict, strict=strict)
+ from models.seghead.segformer_head import SegFormerHead, SegFormerHeadz, SegFormerHead2
+ import math
+ from models.bifa_help.ImplicitFunction import fpn_ifa
+diff --git a/models/darnet_help/__pycache__/__init__.cpython-37.pyc b/models/darnet_help/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 786edf6..0000000
+Binary files a/models/darnet_help/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/darnet_help/__pycache__/init_weights.cpython-37.pyc b/models/darnet_help/__pycache__/init_weights.cpython-37.pyc
+deleted file mode 100644
+index e5e120c..0000000
+Binary files a/models/darnet_help/__pycache__/init_weights.cpython-37.pyc and /dev/null differ
+diff --git a/models/darnet_help/__pycache__/layers.cpython-37.pyc b/models/darnet_help/__pycache__/layers.cpython-37.pyc
+deleted file mode 100644
+index a20f374..0000000
+Binary files a/models/darnet_help/__pycache__/layers.cpython-37.pyc and /dev/null differ
+diff --git a/models/darnet_help/__pycache__/loss_help.cpython-37.pyc b/models/darnet_help/__pycache__/loss_help.cpython-37.pyc
+deleted file mode 100644
+index 546644b..0000000
+Binary files a/models/darnet_help/__pycache__/loss_help.cpython-37.pyc and /dev/null differ
+diff --git a/models/fc_ef_help/__pycache__/__init__.cpython-37.pyc b/models/fc_ef_help/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 8da1480..0000000
+Binary files a/models/fc_ef_help/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/fc_ef_help/__pycache__/_block.cpython-37.pyc b/models/fc_ef_help/__pycache__/_block.cpython-37.pyc
+deleted file mode 100644
+index 5d079f7..0000000
+Binary files a/models/fc_ef_help/__pycache__/_block.cpython-37.pyc and /dev/null differ
+diff --git a/models/fc_ef_help/__pycache__/_utils.cpython-37.pyc b/models/fc_ef_help/__pycache__/_utils.cpython-37.pyc
+deleted file mode 100644
+index ecf33ec..0000000
+Binary files a/models/fc_ef_help/__pycache__/_utils.cpython-37.pyc and /dev/null differ
+diff --git a/models/ifnet_help/__pycache__/_block.cpython-37.pyc b/models/ifnet_help/__pycache__/_block.cpython-37.pyc
+deleted file mode 100644
+index 35dccfe..0000000
+Binary files a/models/ifnet_help/__pycache__/_block.cpython-37.pyc and /dev/null differ
+diff --git a/models/ifnet_help/__pycache__/_common.cpython-37.pyc b/models/ifnet_help/__pycache__/_common.cpython-37.pyc
+deleted file mode 100644
+index 2fc5fd5..0000000
+Binary files a/models/ifnet_help/__pycache__/_common.cpython-37.pyc and /dev/null differ
+diff --git a/models/mscanet_help/__pycache__/__init__.cpython-37.pyc b/models/mscanet_help/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 546ac9b..0000000
+Binary files a/models/mscanet_help/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/mscanet_help/__pycache__/backbone_help.cpython-37.pyc b/models/mscanet_help/__pycache__/backbone_help.cpython-37.pyc
+deleted file mode 100644
+index 8c4d9bd..0000000
+Binary files a/models/mscanet_help/__pycache__/backbone_help.cpython-37.pyc and /dev/null differ
+diff --git a/models/mscanet_help/__pycache__/transmodel.cpython-37.pyc b/models/mscanet_help/__pycache__/transmodel.cpython-37.pyc
+deleted file mode 100644
+index 11e7b2c..0000000
+Binary files a/models/mscanet_help/__pycache__/transmodel.cpython-37.pyc and /dev/null differ
+diff --git a/models/paformer_help/__pycache__/__init__.cpython-37.pyc b/models/paformer_help/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 7760f4c..0000000
+Binary files a/models/paformer_help/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/paformer_help/__pycache__/backbone_help.cpython-37.pyc b/models/paformer_help/__pycache__/backbone_help.cpython-37.pyc
+deleted file mode 100644
+index 11c7e7f..0000000
+Binary files a/models/paformer_help/__pycache__/backbone_help.cpython-37.pyc and /dev/null differ
+diff --git a/models/paformer_help/__pycache__/transmodel.cpython-37.pyc b/models/paformer_help/__pycache__/transmodel.cpython-37.pyc
+deleted file mode 100644
+index 0c2ecda..0000000
+Binary files a/models/paformer_help/__pycache__/transmodel.cpython-37.pyc and /dev/null differ
+diff --git a/models/seghead/__pycache__/segformer_head.cpython-37.pyc b/models/seghead/__pycache__/segformer_head.cpython-37.pyc
+deleted file mode 100644
+index 8dfabef..0000000
+Binary files a/models/seghead/__pycache__/segformer_head.cpython-37.pyc and /dev/null differ
+diff --git a/models/seghead/segformer_head.py b/models/seghead/segformer_head.py
+index bc70988..de5dbd9 100644
+--- a/models/seghead/segformer_head.py
++++ b/models/seghead/segformer_head.py
+@@ -6,11 +6,48 @@
+ from abc import ABCMeta, abstractmethod
+ import torch.nn as nn
+ import torch
+-from mmcv.cnn import normal_init
+-from mmcv.runner import auto_fp16, force_fp32
+-from mmseg.core import build_pixel_sampler
+-from mmcv.cnn import ConvModule
+-from mmseg.ops import resize
++import torch.nn.functional as F
++
++def normal_init(module, mean=0, std=1, bias=0):
++    if hasattr(module, 'weight') and module.weight is not None:
++        nn.init.normal_(module.weight, mean, std)
++    if hasattr(module, 'bias') and module.bias is not None:
++        nn.init.constant_(module.bias, bias)
++
++def auto_fp16(apply_to=None):
++    def decorator(func):
++        return func
++    return decorator
++
++def force_fp32(apply_to=None, out_fp16=False):
++    def decorator(func):
++        return func
++    return decorator
++
++def build_pixel_sampler(sampler_cfg, context=None):
++    return None
++
++def resize(input, size=None, scale_factor=None, mode='nearest', align_corners=None, **kwargs):
++    return F.interpolate(input, size=size, scale_factor=scale_factor,
++                         mode=mode, align_corners=align_corners)
++
++class ConvModule(nn.Sequential):
++    def __init__(self, in_channels, out_channels, kernel_size,
++                 stride=1, padding=0, dilation=1, groups=1, bias=True,
++                 conv_cfg=None, norm_cfg=None, act_cfg=dict(type='ReLU'), **kwargs):
++        layers = []
++        layers.append(nn.Conv2d(in_channels, out_channels, kernel_size,
++                                stride=stride, padding=padding,
++                                dilation=dilation, groups=groups, bias=(norm_cfg is None and bias)))
++        if norm_cfg is not None:
++            layers.append(nn.BatchNorm2d(out_channels))
++        if act_cfg is not None:
++            act_type = act_cfg.get('type', 'ReLU')
++            if act_type == 'ReLU':
++                layers.append(nn.ReLU(inplace=True))
++            elif act_type == 'GELU':
++                layers.append(nn.GELU())
++        super().__init__(*layers)
+ 
+ class BaseDecodeHead(nn.Module, metaclass=ABCMeta):
+     """Base class for BaseDecodeHead.

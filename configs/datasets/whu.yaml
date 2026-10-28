@@ -1,18 +1,25 @@
 name: whu
-display_name: WHU-CD
-protocol_id: whu_6096_762_762
-root: ${CDBENCH_DATA_WHU:-/marc-projects/hsi/Datasets/WHU-CD}
+display_name: WHU-CD (official tiles, derived val)
+protocol_id: whu_official_1260_val20_690_512to256
+root: ${CDBENCH_DATA_WHU:-/marc-projects/hsi/Datasets/WHU-CD-official}
 input_size: [256, 256]
 known_leakage: false
 builder:
   kind: list_files
-  split_dirs: {train: train, val: val, test: test}
+  split_dirs: {train: train, val: train, test: test}   # derived val tiles physically live in train/
   t1_dir: A
   t2_dir: B
   mask_dir: label
-  mask_exts: [png, tif, tiff]
+  mask_exts: [png]
   protocol_notes: >
-    Historical ORBIT protocol: 6096 / 762 / 762 non-randomised spatial split.  UNVERIFIED on this
-    server: the dataset directory was unreadable to the account that built this framework, so
-    counts and file layout are taken from the task specification and must be confirmed by
-    'cdbench datasets audit --dataset whu'.
+    DERIVED from the official WHU-CD archive (https://gpcv.whu.edu.cn/data/building_dataset.html, file
+    "Building change detection dataset_add.zip"; byte-identical to the Kaggle upload
+    mdrifaturrahman33/whu-cd-datasetunmodified-from-website, checked by member name+size+CRC32).
+    Official 512x512 tiles (resized to the 256x256 training size, bilinear images / nearest masks): 1260 train / 690 test (2012 = T1, 2016 = T2).  The archive has no change-label
+    tiles: change labels were cropped from the official whole-area change_label rasters using a tile grid that was
+    pixel-verified against the whole images (scripts/prepare_whu_official.py, PREPARE_REPORT.json).
+    The official data has NO validation split: val = seeded 20% of the train tiles (seed 42), the user's chosen fraction.
+    Tiles come from one contiguous area, so adjacent train/val tiles are spatially correlated (not a source-disjoint split).
+    NOT comparable with the legacy 6096/762/762 protocol (config whu_legacy).
+  known_issues:
+    - "val tiles are a random subset of official train tiles from the same area: spatial autocorrelation between train and val is not controlled"

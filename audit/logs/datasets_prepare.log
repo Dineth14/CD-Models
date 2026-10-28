@@ -1,0 +1,5 @@
+dsifn: wrote /marc-projects/hsi/cd-models/datasets/manifests/dsifn/dsifn_3600_340_48_resize256 counts={'train': 3600, 'val': 340, 'test': 48} hash=ea1889d8c364
+levir_plus: wrote /marc-projects/hsi/cd-models/datasets/manifests/levir_plus/levir_plus_legacy_test_as_val counts={'train': 10192, 'val': 5568, 'test': 5568} hash=1c091a628867
+levir_plus_v2: wrote /marc-projects/hsi/cd-models/datasets/manifests/levir_plus_v2/levir_plus_source_split_v1 counts={'train': 9168, 'val': 1024, 'test': 5568} hash=4b11055cf0dc
+sysu: wrote /marc-projects/hsi/cd-models/datasets/manifests/sysu/sysu_12000_4000_4000 counts={'train': 12000, 'val': 4000, 'test': 4000} hash=11b5487fcb37
+whu: NOT prepared - PermissionError: [Errno 13] Permission denied: '/marc-projects/hsi/Datasets/WHU-CD/list/train.txt'

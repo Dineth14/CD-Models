@@ -1,9 +1,12 @@
 name: changemamba
-display_name: ChangeMamba (MambaBCD-Small / VMamba-S)
+display_name: ChangeMamba MambaBCD-Small (alias of changemamba_small)
 family: mamba
-status: ENV_BLOCKED
+category: [mamba]
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: changemamba
+legacy_overrides: {vmamba_variant: small}
+encoder_pretrained: model_repos/ChangeMamba/pretrained_weight/vssmsmall_dp03_ckpt_epoch_238.pth   # ImageNet VMamba weights (Zenodo 14037770), read in place from the legacy checkout
 output_kind: logits2
 environment: cdbench-mamba
 source:
@@ -17,5 +20,5 @@ paper:
 datasets: []
 native_protocol:
   available: false
-  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
-notes: needs mamba_ssm/selective-scan CUDA ext + VMamba weights; legacy training used an mmseg-style loss and 50k iterations
+  note: "not transcribed; upstream trains 50k iterations with an mmseg-style decode-head loss (legacy config); the standardized protocol uses 200 epochs"
+notes: "Alias kept for the legacy name; identical to changemamba_small."

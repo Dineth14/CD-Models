@@ -1,7 +1,7 @@
 name: changet3_full_seed2
 display_name: changet3_full_seed2
 family: transformer
-status: UNVERIFIED
+status: ENV_BLOCKED
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: changet3_full_seed2
 output_kind: logits2
@@ -18,5 +18,4 @@ datasets: []
 native_protocol:
   available: false
   note: recipe lives in the external VIT3-CD source tree
-notes: Source tree is outside the legacy repo ('../VIT3-CD Oshadha' in the legacy registry) and is not pinned in sources.lock.yaml;
-  in-house experiment variant, not a published model.
+notes: "BLOCKED (2026-10-28 smoke): upstream ChangeT3 repository '/new-home/buddhiw/VIT3-CD Oshadha' is not readable by this account (PermissionError). Needs read access (or a pinned clone) before it can be instantiated."

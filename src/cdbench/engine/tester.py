@@ -33,7 +33,7 @@ def run_test(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manifes
     model = adapter.build_model(cfg).to(device)
     model.load_state_dict(ck["model"])
     model.eval()
-    ds = ChangeDetectionDataset(manifest, "test", input_size=t["input_size"], mask_encoding=cfg["dataset"]["mask_encoding"],
+    ds = ChangeDetectionDataset(manifest, "test", input_size=t["input_size"], mask_encoding=cfg["dataset"].get("mask_encoding", "0_255"),
                                 train=False)
     loader = DataLoader(ds, batch_size=t.get("eval_batch_size", t["batch_size"]), shuffle=False,
                         num_workers=t.get("workers", 4), pin_memory=True)
@@ -54,7 +54,9 @@ def run_test(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manifes
         if save_predictions:
             from PIL import Image
             for i, sid in enumerate(batch["sample_id"]):
-                Image.fromarray(((prob[i, 0] >= threshold) * 255).astype(np.uint8)).save(pred_dir / f"{sid}.png")
+                out_png = pred_dir / f"{sid}.png"          # sample ids may contain '/' (e.g. test/0123)
+                out_png.parent.mkdir(parents=True, exist_ok=True)
+                Image.fromarray(((prob[i, 0] >= threshold) * 255).astype(np.uint8)).save(out_png)
     res = acc.compute()
     res.update({"split": "test", "n_samples": len(acc.per_image), "checkpoint": str(ck_path),
                 "checkpoint_epoch": meta["epoch"], "threshold_source": meta.get("threshold_source", "validation"),

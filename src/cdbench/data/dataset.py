@@ -60,7 +60,7 @@ def augment(t1: np.ndarray, t2: np.ndarray, m: np.ndarray, rng: np.random.Genera
 class ChangeDetectionDataset(Dataset):
     def __init__(self, manifest: ManifestSet, split: str, *, input_size=(256, 256),
                  mask_encoding: str = "0_255", train: bool | None = None,
-                 mean=IMAGENET_MEAN, std=IMAGENET_STD, seed: int = 0):
+                 mean=IMAGENET_MEAN, std=IMAGENET_STD, seed: int = 0, edge_spec=None):
         self.manifest = manifest
         self.split = split
         self.rows = manifest.rows(split)
@@ -72,6 +72,9 @@ class ChangeDetectionDataset(Dataset):
         self.std = np.asarray(std, np.float32).reshape(3, 1, 1)
         self.seed = seed
         self.epoch = 0
+        self.edge_spec = edge_spec
+        if edge_spec is not None and split == "test":
+            raise ValueError("edge targets are never generated for the test split (test boundaries must not guide training or prediction)")
 
     def set_epoch(self, epoch: int) -> None:
         self.epoch = epoch
@@ -96,7 +99,11 @@ class ChangeDetectionDataset(Dataset):
             # per-(seed, epoch, index) generator: reproducible regardless of worker count
             rng = np.random.default_rng([self.seed, self.epoch, i])
             t1, t2, m = augment(t1, t2, m, rng)
-        return {
+        item_edge = None
+        if self.edge_spec is not None:   # derived from this sample's own (already augmented) mask -> pixel-aligned
+            from .edge import make_edge_target
+            item_edge = torch.from_numpy(make_edge_target(m, self.edge_spec).astype(np.float32))[None]
+        out = {
             "image_t1": self._norm(t1),
             "image_t2": self._norm(t2),
             "mask": torch.from_numpy(m.astype(np.float32))[None],
@@ -104,3 +111,6 @@ class ChangeDetectionDataset(Dataset):
             "metadata": {"split": self.split, "source_id": r.get("source_id", ""),
                          "native_size": list(native), "index": i},
         }
+        if item_edge is not None:
+            out["edge"] = item_edge
+        return out

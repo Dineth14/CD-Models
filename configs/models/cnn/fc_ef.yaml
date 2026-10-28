@@ -1,7 +1,7 @@
 name: fc_ef
 display_name: FC-EF
 family: cnn
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: fc_ef
 output_kind: logits2

@@ -1,0 +1,10 @@
+# Pretrained weights are never overwritten by setup. Fill `sha256` when a file is first verified.
+weights:
+  vmamba_small:    {used_by: [changemamba, changemamba_small], source: "ChangeMamba README (Zenodo 14037770)", path: pretrained/cache/vssmsmall_dp03_ckpt_epoch_238.pth, sha256: null, status: not_downloaded}
+  x3d_l:           {used_by: [change3d], source: "Change3D README", path: pretrained/cache/X3D_L.pyth, sha256: null, status: not_downloaded}
+  vgg16:           {used_by: [ifnet, dsifn], source: "torchvision", path: null, sha256: null, status: torchvision_cache}
+  resnet18:        {used_by: [bit_cd, stanet, dsamnet, changer], source: "torchvision", path: null, sha256: null, status: torchvision_cache}
+  efficientnet_b4: {used_by: [tinycd], source: "timm/torchvision", path: null, sha256: null, status: library_cache}
+  seaformer_l_cls:  {used_by: [cd_lamba], source: "official SeaFormer README (fudan-zvg/SeaFormer) Google Drive id 1FYyCHV1deCs02ims2Y-NybAMlo_a5o2p", path: pretrained/cache/cd_lamba/SeaFormer_L_cls_79.9.pth.tar, sha256: dd37cdfab51a52b92f58f14c4dc34c8f39a349691a820a542cf5befb0d6c3c3c, status: downloaded_verified}
+  sam2_hiera_base_plus: {used_by: [sam_mamba_hiera_base], source: "Meta official https://dl.fbaipublicfiles.com/segment_anything_2/072824/sam2_hiera_base_plus.pt", path: pretrained/cache/sam2_hiera_base_plus.pt, sha256: d0bb7f236400a49669ffdd1be617959a8b1d1065081789d7bbff88eded3a8071, status: downloaded_verified}
+note: "Legacy copies exist under the legacy checkout (model_repos/*/pretrained*); they are reused in place, never moved."

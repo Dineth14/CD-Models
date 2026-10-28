@@ -1,0 +1,30 @@
+name: egctnet
+display_name: EGCTNet
+family: transformer
+category: [edge_aware, transformer]
+status: NOT_IMPLEMENTED
+adapter: null
+environment: cdbench
+source:
+  url: https://github.com/chen11221/EGCTNet_pytorch
+  commit: c35da37f05ca494aca4444050e80bde26e541ec2
+  license: Non-commercial research only (per README; verify LICENSE)
+paper:
+  title: "EGCTNet: edge-guided CNN-Transformer building change detection"
+  venue: "Remote Sensing 14(18):4524"
+  year: 2022
+  verified: false
+  evidence: "2026-10-28 web survey: public repo, built on ChangeFormer code, Canny label_edge supervision per README."
+edge_strategy: [auxiliary_edge_supervision]
+edge_target_type: UNVERIFIED
+auxiliary_boundary_head: UNVERIFIED
+boundary_loss: UNVERIFIED
+semantic_edge_fusion: UNVERIFIED
+edge_features_used_at_inference: UNVERIFIED
+publication_year: 2022
+publication_venue: "Remote Sensing 14(18):4524"
+implementation_commit: c35da37f05ca494aca4444050e80bde26e541ec2
+supported_datasets: LEVIR-CD, WHU-CD, DSIFN-CD (links in README)
+training_dependencies: UNVERIFIED
+datasets: []
+notes: "Outside the 2024-2026 window; useful reference baseline. Non-commercial licence: check before redistributing anything. No adapter yet."

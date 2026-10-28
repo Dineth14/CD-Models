@@ -1,0 +1,67 @@
+diff --git a/data_utils.py b/data_utils.py
+index 5da3c22..de90f3c 100644
+--- a/data_utils.py
++++ b/data_utils.py
+@@ -9,6 +9,14 @@ import numpy as np
+ import torchvision.transforms as transforms
+ import os
+ 
++
++def _image_files_by_stem(folder):
++    return {
++        os.path.splitext(name)[0]: name
++        for name in os.listdir(folder)
++        if is_image_file(name)
++    }
++
+ def is_image_file(filename):
+     return any(filename.endswith(extension) for extension in ['.png','.tif', '.jpg', '.jpeg', '.PNG', '.JPG', '.JPEG'])
+ 
+@@ -79,12 +87,14 @@ class LoadDatasetFromFolder(Dataset):
+     def __init__(self, args, hr1_path, hr2_path, lab_path):
+         super(LoadDatasetFromFolder, self).__init__()
+         # 获取图片列表
+-        datalist = [name for name in os.listdir(hr1_path) for item in args.suffix if
+-                      os.path.splitext(name)[1] == item]
++        a_files = _image_files_by_stem(hr1_path)
++        b_files = _image_files_by_stem(hr2_path)
++        label_files = _image_files_by_stem(lab_path)
++        stems = sorted(set(a_files) & set(b_files) & set(label_files))
+ 
+-        self.hr1_filenames = [join(hr1_path, x) for x in datalist if is_image_file(x)]
+-        self.hr2_filenames = [join(hr2_path, x) for x in datalist if is_image_file(x)]
+-        self.lab_filenames = [join(lab_path, x) for x in datalist if is_image_file(x)]
++        self.hr1_filenames = [join(hr1_path, a_files[x]) for x in stems]
++        self.hr2_filenames = [join(hr2_path, b_files[x]) for x in stems]
++        self.lab_filenames = [join(lab_path, label_files[x]) for x in stems]
+ 
+         self.transform = get_transform(convert=True, normalize=True)  # convert to tensor and normalize to [-1,1]
+         self.label_transform = get_transform()  # only convert to tensor
+@@ -93,15 +103,16 @@ class LoadDatasetFromFolder(Dataset):
+         hr1_img = self.transform(Image.open(self.hr1_filenames[index]).convert('RGB'))
+         hr2_img = self.transform(Image.open(self.hr2_filenames[index]).convert('RGB'))
+         label = self.label_transform(Image.open(self.lab_filenames[index]))
++        label = (label > 0).long()
+         label = make_one_hot(label.unsqueeze(0).long(), 2).squeeze(0)
+ 
+         return hr1_img, hr2_img, label
+ 
+     def __len__(self):
+         return len(self.hr1_filenames)
+-    
+-    
+- class TestDatasetFromFolder(Dataset):
++
++
++class TestDatasetFromFolder(Dataset):
+     def __init__(self, Time1_dir, Time2_dir, Label_dir, image_sets):
+         super(TestDatasetFromFolder, self).__init__()
+ 
+@@ -116,6 +127,7 @@ class LoadDatasetFromFolder(Dataset):
+         image1 = self.transform(Image.open(self.image1_filenames[index]).convert('RGB'))
+         image2 = self.transform(Image.open(self.image2_filenames[index]).convert('RGB'))
+         label = self.label_transform(Image.open(self.image3_filenames[index]))
++        label = (label > 0).long()
+         label = make_one_hot(label.unsqueeze(0).long(), 2).squeeze(0)
+ 
+         image_name =  self.image1_filenames[index].split('/', -1)

@@ -1,0 +1,497 @@
+diff --git a/core/__pycache__/logger.cpython-37.pyc b/core/__pycache__/logger.cpython-37.pyc
+deleted file mode 100644
+index 45bfc1b..0000000
+Binary files a/core/__pycache__/logger.cpython-37.pyc and /dev/null differ
+diff --git a/core/__pycache__/logger.cpython-38.pyc b/core/__pycache__/logger.cpython-38.pyc
+deleted file mode 100644
+index 427127e..0000000
+Binary files a/core/__pycache__/logger.cpython-38.pyc and /dev/null differ
+diff --git a/core/__pycache__/metrics.cpython-37.pyc b/core/__pycache__/metrics.cpython-37.pyc
+deleted file mode 100644
+index 111f76a..0000000
+Binary files a/core/__pycache__/metrics.cpython-37.pyc and /dev/null differ
+diff --git a/core/logger.py b/core/logger.py
+index b00ff42..c000610 100644
+--- a/core/logger.py
++++ b/core/logger.py
+@@ -43,19 +43,22 @@ def parse(args):
+     #chaneg dataset len
+     opt['phase'] = phase
+ 
+-    # export CUDA_VISIBLE_DEVICES
+-    if gpu_ids is not None:
+-        opt['gpu_ids'] = [int(id) for id in gpu_ids.split(',')]
+-        gpu_list = gpu_ids
+-    else:
+-        gpu_list = ','.join(str(x) for x in opt['gpu_ids'])
+-    #print(gpu_list)
+-    os.environ['CUDA_VISIBLE_DEVICES'] = gpu_list
+-    print('expert CUDA_VISIBLE_DEVICES=' + gpu_list)
+-    if len(gpu_list) > 1:
+-        opt['distributed'] = True
+-    else:
+-        opt['distributed'] = False
++    # Respect parent launchers that already mapped the requested physical GPU.
++    if gpu_ids is not None:
++        opt['gpu_ids'] = [int(id) for id in gpu_ids.split(',')]
++        gpu_list = gpu_ids
++    else:
++        gpu_list = ','.join(str(x) for x in opt['gpu_ids'])
++    existing_visible = os.environ.get('CUDA_VISIBLE_DEVICES')
++    if existing_visible:
++        print('expert CUDA_VISIBLE_DEVICES=' + existing_visible + ' (preserved; local gpu_ids=' + gpu_list + ')')
++    else:
++        os.environ['CUDA_VISIBLE_DEVICES'] = gpu_list
++        print('expert CUDA_VISIBLE_DEVICES=' + gpu_list)
++    if len(opt['gpu_ids']) > 1:
++        opt['distributed'] = True
++    else:
++        opt['distributed'] = False
+ 
+     return opt
+ 
+@@ -115,4 +118,4 @@ if __name__ == "__main__":
+     opt = parse(args)
+     print(opt)
+     opt = dict_to_nonedict(opt)
+-    print(opt)
+\ No newline at end of file
++    print(opt)
+diff --git a/data/CDDataset.py b/data/CDDataset.py
+index 355d68a..090f216 100644
+--- a/data/CDDataset.py
++++ b/data/CDDataset.py
+@@ -79,11 +79,11 @@ class CDDataset(Dataset):
+         A_path = get_img_path(self.root_dir, self.img_name_list[index % self.data_len])
+         B_path = get_img_post_path(self.root_dir, self.img_name_list[index % self.data_len])
+ 
+-        img_A = Image.open(A_path).convert('RGB')
+-        img_B = Image.open(B_path).convert('RGB')
++        img_A = Image.open(A_path).convert('RGB').resize((self.resolution, self.resolution), Image.BILINEAR)
++        img_B = Image.open(B_path).convert('RGB').resize((self.resolution, self.resolution), Image.BILINEAR)
+ 
+         L_path = get_label_path(self.root_dir, self.img_name_list[index % self.data_len])
+-        img_label = Image.open(L_path).convert("RGB")
++        img_label = Image.open(L_path).convert("RGB").resize((self.resolution, self.resolution), Image.NEAREST)
+ 
+         img_A = Util.transform_augment_cd(img_A, min_max=(-1, 1))
+         img_B = Util.transform_augment_cd(img_B, min_max=(-1, 1))
+diff --git a/data/__pycache__/CDDataset.cpython-37.pyc b/data/__pycache__/CDDataset.cpython-37.pyc
+deleted file mode 100644
+index d3b4d8b..0000000
+Binary files a/data/__pycache__/CDDataset.cpython-37.pyc and /dev/null differ
+diff --git a/data/__pycache__/__init__.cpython-37.pyc b/data/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 4443f2b..0000000
+Binary files a/data/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/data/__pycache__/__init__.cpython-38.pyc b/data/__pycache__/__init__.cpython-38.pyc
+deleted file mode 100644
+index 1a6c8ef..0000000
+Binary files a/data/__pycache__/__init__.cpython-38.pyc and /dev/null differ
+diff --git a/data/__pycache__/colormap.cpython-37.pyc b/data/__pycache__/colormap.cpython-37.pyc
+deleted file mode 100644
+index cfae336..0000000
+Binary files a/data/__pycache__/colormap.cpython-37.pyc and /dev/null differ
+diff --git a/data/__pycache__/util.cpython-37.pyc b/data/__pycache__/util.cpython-37.pyc
+deleted file mode 100644
+index 378c6df..0000000
+Binary files a/data/__pycache__/util.cpython-37.pyc and /dev/null differ
+diff --git a/data/__pycache__/util.cpython-38.pyc b/data/__pycache__/util.cpython-38.pyc
+deleted file mode 100644
+index 4394105..0000000
+Binary files a/data/__pycache__/util.cpython-38.pyc and /dev/null differ
+diff --git a/misc/__pycache__/metric_tools.cpython-37.pyc b/misc/__pycache__/metric_tools.cpython-37.pyc
+deleted file mode 100644
+index 44a6574..0000000
+Binary files a/misc/__pycache__/metric_tools.cpython-37.pyc and /dev/null differ
+diff --git a/misc/__pycache__/torchutils.cpython-37.pyc b/misc/__pycache__/torchutils.cpython-37.pyc
+deleted file mode 100644
+index 83c3e22..0000000
+Binary files a/misc/__pycache__/torchutils.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/__init__.cpython-37.pyc b/models/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index d3164a7..0000000
+Binary files a/models/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/acabfnet.cpython-37.pyc b/models/__pycache__/acabfnet.cpython-37.pyc
+deleted file mode 100644
+index a33ce8a..0000000
+Binary files a/models/__pycache__/acabfnet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/bifa.cpython-37.pyc b/models/__pycache__/bifa.cpython-37.pyc
+deleted file mode 100644
+index 296b2c4..0000000
+Binary files a/models/__pycache__/bifa.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/darnet.cpython-37.pyc b/models/__pycache__/darnet.cpython-37.pyc
+deleted file mode 100644
+index c82c5ff..0000000
+Binary files a/models/__pycache__/darnet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/deformconv.cpython-37.pyc b/models/__pycache__/deformconv.cpython-37.pyc
+deleted file mode 100644
+index 99905e9..0000000
+Binary files a/models/__pycache__/deformconv.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/dminet.cpython-37.pyc b/models/__pycache__/dminet.cpython-37.pyc
+deleted file mode 100644
+index 4e31a7b..0000000
+Binary files a/models/__pycache__/dminet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/fc_ef.cpython-37.pyc b/models/__pycache__/fc_ef.cpython-37.pyc
+deleted file mode 100644
+index 585ab57..0000000
+Binary files a/models/__pycache__/fc_ef.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/fc_siam_conc.cpython-37.pyc b/models/__pycache__/fc_siam_conc.cpython-37.pyc
+deleted file mode 100644
+index 9156de3..0000000
+Binary files a/models/__pycache__/fc_siam_conc.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/fc_sima_diff.cpython-37.pyc b/models/__pycache__/fc_sima_diff.cpython-37.pyc
+deleted file mode 100644
+index 93775b2..0000000
+Binary files a/models/__pycache__/fc_sima_diff.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/help_funcs.cpython-37.pyc b/models/__pycache__/help_funcs.cpython-37.pyc
+deleted file mode 100644
+index f2ebaea..0000000
+Binary files a/models/__pycache__/help_funcs.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/help_funs.cpython-37.pyc b/models/__pycache__/help_funs.cpython-37.pyc
+deleted file mode 100644
+index 1722db1..0000000
+Binary files a/models/__pycache__/help_funs.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/ifnet.cpython-37.pyc b/models/__pycache__/ifnet.cpython-37.pyc
+deleted file mode 100644
+index 2eae6ec..0000000
+Binary files a/models/__pycache__/ifnet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/loss.cpython-37.pyc b/models/__pycache__/loss.cpython-37.pyc
+deleted file mode 100644
+index d48fd41..0000000
+Binary files a/models/__pycache__/loss.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/mscanet.cpython-37.pyc b/models/__pycache__/mscanet.cpython-37.pyc
+deleted file mode 100644
+index 523908c..0000000
+Binary files a/models/__pycache__/mscanet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/paformer.cpython-37.pyc b/models/__pycache__/paformer.cpython-37.pyc
+deleted file mode 100644
+index 97e2a15..0000000
+Binary files a/models/__pycache__/paformer.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/resnet.cpython-37.pyc b/models/__pycache__/resnet.cpython-37.pyc
+deleted file mode 100644
+index 3f7d801..0000000
+Binary files a/models/__pycache__/resnet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/snunet.cpython-37.pyc b/models/__pycache__/snunet.cpython-37.pyc
+deleted file mode 100644
+index e2574b9..0000000
+Binary files a/models/__pycache__/snunet.cpython-37.pyc and /dev/null differ
+diff --git a/models/__pycache__/utils.cpython-37.pyc b/models/__pycache__/utils.cpython-37.pyc
+deleted file mode 100644
+index 0df6e2d..0000000
+Binary files a/models/__pycache__/utils.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/SeparableCov.cpython-37.pyc b/models/backbone/__pycache__/SeparableCov.cpython-37.pyc
+deleted file mode 100644
+index f2b1794..0000000
+Binary files a/models/backbone/__pycache__/SeparableCov.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/__init__.cpython-37.pyc b/models/backbone/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 9bd7806..0000000
+Binary files a/models/backbone/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/my_transformer.cpython-37.pyc b/models/backbone/__pycache__/my_transformer.cpython-37.pyc
+deleted file mode 100644
+index 1370331..0000000
+Binary files a/models/backbone/__pycache__/my_transformer.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/segformer.cpython-37.pyc b/models/backbone/__pycache__/segformer.cpython-37.pyc
+deleted file mode 100644
+index a8b6e26..0000000
+Binary files a/models/backbone/__pycache__/segformer.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/swin.cpython-37.pyc b/models/backbone/__pycache__/swin.cpython-37.pyc
+deleted file mode 100644
+index 6130d4c..0000000
+Binary files a/models/backbone/__pycache__/swin.cpython-37.pyc and /dev/null differ
+diff --git a/models/backbone/__pycache__/vit.cpython-37.pyc b/models/backbone/__pycache__/vit.cpython-37.pyc
+deleted file mode 100644
+index 47f700a..0000000
+Binary files a/models/backbone/__pycache__/vit.cpython-37.pyc and /dev/null differ
+diff --git a/models/bifa_help/__pycache__/ImplicitFunction.cpython-37.pyc b/models/bifa_help/__pycache__/ImplicitFunction.cpython-37.pyc
+deleted file mode 100644
+index fb81b5c..0000000
+Binary files a/models/bifa_help/__pycache__/ImplicitFunction.cpython-37.pyc and /dev/null differ
+diff --git a/models/bifa_help/__pycache__/__init__.cpython-37.pyc b/models/bifa_help/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index ced005e..0000000
+Binary files a/models/bifa_help/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/bifa_help/__pycache__/implicit_help.cpython-37.pyc b/models/bifa_help/__pycache__/implicit_help.cpython-37.pyc
+deleted file mode 100644
+index 78bf3b8..0000000
+Binary files a/models/bifa_help/__pycache__/implicit_help.cpython-37.pyc and /dev/null differ
+diff --git a/models/darnet_help/__pycache__/__init__.cpython-37.pyc b/models/darnet_help/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 786edf6..0000000
+Binary files a/models/darnet_help/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/darnet_help/__pycache__/init_weights.cpython-37.pyc b/models/darnet_help/__pycache__/init_weights.cpython-37.pyc
+deleted file mode 100644
+index e5e120c..0000000
+Binary files a/models/darnet_help/__pycache__/init_weights.cpython-37.pyc and /dev/null differ
+diff --git a/models/darnet_help/__pycache__/layers.cpython-37.pyc b/models/darnet_help/__pycache__/layers.cpython-37.pyc
+deleted file mode 100644
+index a20f374..0000000
+Binary files a/models/darnet_help/__pycache__/layers.cpython-37.pyc and /dev/null differ
+diff --git a/models/darnet_help/__pycache__/loss_help.cpython-37.pyc b/models/darnet_help/__pycache__/loss_help.cpython-37.pyc
+deleted file mode 100644
+index 546644b..0000000
+Binary files a/models/darnet_help/__pycache__/loss_help.cpython-37.pyc and /dev/null differ
+diff --git a/models/fc_ef_help/__pycache__/__init__.cpython-37.pyc b/models/fc_ef_help/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 8da1480..0000000
+Binary files a/models/fc_ef_help/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/fc_ef_help/__pycache__/_block.cpython-37.pyc b/models/fc_ef_help/__pycache__/_block.cpython-37.pyc
+deleted file mode 100644
+index 5d079f7..0000000
+Binary files a/models/fc_ef_help/__pycache__/_block.cpython-37.pyc and /dev/null differ
+diff --git a/models/fc_ef_help/__pycache__/_utils.cpython-37.pyc b/models/fc_ef_help/__pycache__/_utils.cpython-37.pyc
+deleted file mode 100644
+index ecf33ec..0000000
+Binary files a/models/fc_ef_help/__pycache__/_utils.cpython-37.pyc and /dev/null differ
+diff --git a/models/ifnet_help/__pycache__/_block.cpython-37.pyc b/models/ifnet_help/__pycache__/_block.cpython-37.pyc
+deleted file mode 100644
+index 35dccfe..0000000
+Binary files a/models/ifnet_help/__pycache__/_block.cpython-37.pyc and /dev/null differ
+diff --git a/models/ifnet_help/__pycache__/_common.cpython-37.pyc b/models/ifnet_help/__pycache__/_common.cpython-37.pyc
+deleted file mode 100644
+index 2fc5fd5..0000000
+Binary files a/models/ifnet_help/__pycache__/_common.cpython-37.pyc and /dev/null differ
+diff --git a/models/mamba_customer.py b/models/mamba_customer.py
+index 63cb07c..261a083 100644
+--- a/models/mamba_customer.py
++++ b/models/mamba_customer.py
+@@ -16,9 +16,17 @@ except ImportError:
+     causal_conv1d_fn, causal_conv1d_update = None
+ 
+ try:
+-    from mamba_ssm.ops.selective_scan_interface import selective_scan_fn, mamba_inner_fn, bimamba_inner_fn, mamba_inner_fn_no_out_proj
++    from mamba_ssm.ops.selective_scan_interface import selective_scan_fn, mamba_inner_fn
+ except ImportError:
+-    selective_scan_fn, mamba_inner_fn, bimamba_inner_fn, mamba_inner_fn_no_out_proj = None, None, None, None, None
++    selective_scan_fn, mamba_inner_fn = None, None
++try:
++    from mamba_ssm.ops.selective_scan_interface import bimamba_inner_fn
++except ImportError:
++    bimamba_inner_fn = None
++try:
++    from mamba_ssm.ops.selective_scan_interface import mamba_inner_fn_no_out_proj
++except ImportError:
++    mamba_inner_fn_no_out_proj = None
+ 
+ try:
+     from mamba_ssm.ops.triton.selective_state_update import selective_state_update
+@@ -73,7 +81,7 @@ class ConvMamba(nn.Module):
+         self.expand = expand
+         self.d_inner = int(self.expand * self.d_model)
+         self.dt_rank = math.ceil(self.d_model / 16) if dt_rank == "auto" else dt_rank
+-        self.use_fast_path = use_fast_path
++        self.use_fast_path = use_fast_path and mamba_inner_fn_no_out_proj is not None
+         self.layer_idx = layer_idx
+         self.bimamba_type = bimamba_type
+ 
+@@ -285,7 +293,7 @@ class ConvMamba(nn.Module):
+                     x,
+                     rearrange(self.conv1d.weight, "d 1 w -> d w"),
+                     self.conv1d.bias,
+-                    self.activation,
++                    activation=self.activation,
+                 )
+ 
+             # We're careful here about the layout, to avoid extra transposes.
+@@ -438,7 +446,7 @@ class L_GF_Mamba(nn.Module):
+         self.expand = expand
+         self.d_inner = int(self.expand * self.d_model)
+         self.dt_rank = math.ceil(self.d_model / 16) if dt_rank == "auto" else dt_rank
+-        self.use_fast_path = use_fast_path
++        self.use_fast_path = use_fast_path and mamba_inner_fn_no_out_proj is not None
+         self.layer_idx = layer_idx
+         self.bimamba_type = bimamba_type
+ 
+@@ -660,7 +668,7 @@ class L_GF_Mamba(nn.Module):
+                     x,
+                     rearrange(self.conv1d.weight, "d 1 w -> d w"),
+                     self.conv1d.bias,
+-                    self.activation,
++                    activation=self.activation,
+                 )
+ 
+             # We're careful here about the layout, to avoid extra transposes.
+@@ -813,7 +821,7 @@ class G_GL_Mamba(nn.Module):
+         self.expand = expand
+         self.d_inner = int(self.expand * self.d_model)
+         self.dt_rank = math.ceil(self.d_model / 16) if dt_rank == "auto" else dt_rank
+-        self.use_fast_path = use_fast_path
++        self.use_fast_path = use_fast_path and mamba_inner_fn_no_out_proj is not None
+         self.layer_idx = layer_idx
+         self.bimamba_type = bimamba_type
+ 
+@@ -1052,7 +1060,7 @@ class G_GL_Mamba(nn.Module):
+                     x,
+                     rearrange(self.conv1d.weight, "d 1 w -> d w"),
+                     self.conv1d.bias,
+-                    self.activation,
++                    activation=self.activation,
+                 )
+ 
+             # We're careful here about the layout, to avoid extra transposes.
+diff --git a/models/mscanet_help/__pycache__/__init__.cpython-37.pyc b/models/mscanet_help/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 546ac9b..0000000
+Binary files a/models/mscanet_help/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/mscanet_help/__pycache__/backbone_help.cpython-37.pyc b/models/mscanet_help/__pycache__/backbone_help.cpython-37.pyc
+deleted file mode 100644
+index 8c4d9bd..0000000
+Binary files a/models/mscanet_help/__pycache__/backbone_help.cpython-37.pyc and /dev/null differ
+diff --git a/models/mscanet_help/__pycache__/transmodel.cpython-37.pyc b/models/mscanet_help/__pycache__/transmodel.cpython-37.pyc
+deleted file mode 100644
+index 11e7b2c..0000000
+Binary files a/models/mscanet_help/__pycache__/transmodel.cpython-37.pyc and /dev/null differ
+diff --git a/models/paformer_help/__pycache__/__init__.cpython-37.pyc b/models/paformer_help/__pycache__/__init__.cpython-37.pyc
+deleted file mode 100644
+index 7760f4c..0000000
+Binary files a/models/paformer_help/__pycache__/__init__.cpython-37.pyc and /dev/null differ
+diff --git a/models/paformer_help/__pycache__/backbone_help.cpython-37.pyc b/models/paformer_help/__pycache__/backbone_help.cpython-37.pyc
+deleted file mode 100644
+index 11c7e7f..0000000
+Binary files a/models/paformer_help/__pycache__/backbone_help.cpython-37.pyc and /dev/null differ
+diff --git a/models/paformer_help/__pycache__/transmodel.cpython-37.pyc b/models/paformer_help/__pycache__/transmodel.cpython-37.pyc
+deleted file mode 100644
+index 0c2ecda..0000000
+Binary files a/models/paformer_help/__pycache__/transmodel.cpython-37.pyc and /dev/null differ
+diff --git a/models/seghead/__pycache__/segformer_head.cpython-37.pyc b/models/seghead/__pycache__/segformer_head.cpython-37.pyc
+deleted file mode 100644
+index 9f0659e..0000000
+Binary files a/models/seghead/__pycache__/segformer_head.cpython-37.pyc and /dev/null differ
+diff --git a/models/seghead/segformer_head.py b/models/seghead/segformer_head.py
+index ecc2530..353df00 100644
+--- a/models/seghead/segformer_head.py
++++ b/models/seghead/segformer_head.py
+@@ -6,11 +6,7 @@
+ from abc import ABCMeta, abstractmethod
+ import torch.nn as nn
+ import torch
+-# from mmcv.cnn import normal_init
+-# from mmcv.runner import auto_fp16
+-from mmseg.structures import build_pixel_sampler
+-from mmcv.cnn import ConvModule
+-from mmseg.models.utils import resize
++import torch.nn.functional as F
+ 
+ def normal_init(module, mean=0, std=1, bias=0):
+     if hasattr(module, 'weight') and module.weight is not None:
+@@ -18,6 +14,36 @@ def normal_init(module, mean=0, std=1, bias=0):
+     if hasattr(module, 'bias') and module.bias is not None:
+         nn.init.constant_(module.bias, bias)
+ 
++
++def build_pixel_sampler(sampler_cfg, context=None):
++    return None  # sampler not used in CD training
++
++
++def resize(input, size=None, scale_factor=None, mode='nearest', align_corners=None, **kwargs):
++    return F.interpolate(input, size=size, scale_factor=scale_factor,
++                         mode=mode, align_corners=align_corners)
++
++
++class ConvModule(nn.Sequential):
++    """Minimal ConvModule replacement: Conv + optional BN + optional activation."""
++    def __init__(self, in_channels, out_channels, kernel_size,
++                 stride=1, padding=0, dilation=1, groups=1, bias=True,
++                 conv_cfg=None, norm_cfg=None, act_cfg=dict(type='ReLU'), **kwargs):
++        layers = []
++        layers.append(nn.Conv2d(in_channels, out_channels, kernel_size,
++                                stride=stride, padding=padding,
++                                dilation=dilation, groups=groups, bias=(norm_cfg is None and bias)))
++        if norm_cfg is not None:
++            layers.append(nn.BatchNorm2d(out_channels))
++        if act_cfg is not None:
++            act_type = act_cfg.get('type', 'ReLU')
++            if act_type == 'ReLU':
++                layers.append(nn.ReLU(inplace=True))
++            elif act_type == 'GELU':
++                layers.append(nn.GELU())
++        super().__init__(*layers)
++
++
+ class BaseDecodeHead(nn.Module, metaclass=ABCMeta):
+     """Base class for BaseDecodeHead.
+ 
+diff --git a/train_cd.py b/train_cd.py
+index 32a2074..f8d3186 100644
+--- a/train_cd.py
++++ b/train_cd.py
+@@ -92,10 +92,18 @@ if __name__ == '__main__':
+         optimer = optim.SGD(cd_model.parameters(), lr=opt['train']["optimizer"]["lr"],
+                             momentum=0.9, weight_decay=5e-4)
+ 
+-    device = torch.device('cuda' if opt['gpu_ids'] is not None else 'cpu')
+-    cd_model.to(device)
+-    if len(opt['gpu_ids']) > 0:
+-        cd_model = nn.DataParallel(cd_model)
++    requested_cuda = opt['gpu_ids'] is not None and len(opt['gpu_ids']) > 0
++    cuda_available = torch.cuda.is_available()
++    print('[CDMamba-GPU] CUDA_VISIBLE_DEVICES={}'.format(os.environ.get('CUDA_VISIBLE_DEVICES')))
++    print('[CDMamba-GPU] torch.cuda.is_available()={}'.format(cuda_available))
++    print('[CDMamba-GPU] torch.cuda.current_device()={}'.format(torch.cuda.current_device() if cuda_available else None))
++    if requested_cuda and not cuda_available:
++        raise RuntimeError('CDMamba was launched with gpu_ids={} but torch cannot see CUDA.'.format(opt['gpu_ids']))
++    device = torch.device('cuda:0' if requested_cuda else 'cpu')
++    cd_model.to(device)
++    print('[CDMamba-GPU] first_parameter_device={}'.format(next(cd_model.parameters()).device))
++    if requested_cuda and len(opt['gpu_ids']) > 1:
++        cd_model = nn.DataParallel(cd_model)
+     metric = ConfuseMatrixMeter(n_class=2)
+     log_dict = OrderedDict()
+     #################
+@@ -116,10 +124,10 @@ if __name__ == '__main__':
+             message = 'lr: %0.7f\n \n' % optimer.param_groups[0]['lr']
+             logger.info(message)
+             for current_step, train_data in enumerate(train_loader):
+-                train_im1 = train_data['A'].to(device)
+-                train_im2 = train_data['B'].to(device)
+-                pred_img = cd_model(train_im1, train_im2)
+-                gt = train_data['L'].to(device).long()
++                train_im1 = train_data['A'].to(device, non_blocking=True)
++                train_im2 = train_data['B'].to(device, non_blocking=True)
++                pred_img = cd_model(train_im1, train_im2)
++                gt = train_data['L'].to(device, non_blocking=True).long()
+                 train_loss = loss_fun(pred_img, gt)
+                 optimer.zero_grad()
+                 train_loss.backward()
+@@ -167,10 +175,10 @@ if __name__ == '__main__':
+                     os.makedirs(val_result_path, exist_ok=True)
+ 
+                     for current_step, val_data in enumerate(val_loader):
+-                        val_img1 = val_data['A'].to(device)
+-                        val_img2 = val_data['B'].to(device)
+-                        pred_img = cd_model(val_img1, val_img2)
+-                        gt = val_data['L'].to(device).long()
++                        val_img1 = val_data['A'].to(device, non_blocking=True)
++                        val_img2 = val_data['B'].to(device, non_blocking=True)
++                        pred_img = cd_model(val_img1, val_img2)
++                        gt = val_data['L'].to(device, non_blocking=True).long()
+                         val_loss = loss_fun(pred_img, gt)
+                         log_dict['loss'] = val_loss.item()
+                         #pred score
+@@ -216,8 +224,8 @@ if __name__ == '__main__':
+                                 # grid img
+                                 visuals['pred_cm'] = visuals['pred_cm'] * 2.0 - 1.0
+                                 visuals['gt_cm'] = visuals['gt_cm'] * 2.0 - 1.0
+-                                grid_img = torch.cat((val_data['A'].to(device),
+-                                                      val_data['B'].to(device),
++                                grid_img = torch.cat((val_data['A'].to(device, non_blocking=True),
++                                                      val_data['B'].to(device, non_blocking=True),
+                                                       visuals['pred_cm'].unsqueeze(1).repeat(1, 3, 1, 1),
+                                                       visuals['gt_cm'].unsqueeze(1).repeat(1, 3, 1, 1)),
+                                                      dim=0)
+@@ -279,10 +287,10 @@ if __name__ == '__main__':
+             cd_model.eval()
+             with torch.no_grad():
+                 for current_step, test_data in enumerate(test_loader):
+-                    test_img1 = test_data['A'].to(device)
+-                    test_img2 = test_data['B'].to(device)
+-                    pred_img = cd_model(test_img1, test_img2)
+-                    gt = test_data['L'].to(device).long()
++                    test_img1 = test_data['A'].to(device, non_blocking=True)
++                    test_img2 = test_data['B'].to(device, non_blocking=True)
++                    pred_img = cd_model(test_img1, test_img2)
++                    gt = test_data['L'].to(device, non_blocking=True).long()
+ 
+                     # pred score
+                     G_pred = pred_img.detach()

@@ -44,7 +44,7 @@ def main():
             if head.startswith(pin):
                 print(f"[ok   ] {name} @ {head[:10]}")
                 continue
-        legacy = LEGACY / s["legacy_clone"]
+        legacy = LEGACY / s.get("legacy_clone", "__none__")
         src = str(legacy) if (a.offline and (legacy / ".git").exists()) else s["url"]
         if a.offline and src == s["url"]:
             print(f"[skip ] {name}: offline and no local clone")

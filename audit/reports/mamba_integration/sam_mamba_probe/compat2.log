@@ -1,0 +1,17 @@
+CDMain tensors 963  ckpt tensors 402
+direct exact-key overlap (strict=False as-is): 0
+ckpt keys that are a dotted-suffix of some CDMain key with same shape: 0
+ckpt layers.0.blocks.0 has 18 tensors; decoder VSSBlocks found: 12
+  decoder.dec1.st_block_1.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec1.st_block_2.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec1.st_block_3.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec2.st_block_1.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec2.st_block_2.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec2.st_block_3.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec3.st_block_1.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec3.st_block_2.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec3.st_block_3.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec4.st_block_1.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec4.st_block_2.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+  decoder.dec4.st_block_3.2        tensors 18, shape-identical to ckpt layers.0.blocks.0: 18 
+decoder tensors inside VSSBlocks 216 of 567 decoder tensors; non-VSS decoder params (convs, BN, FDFEM, prompt encoder, ...) have no counterpart in VSSM

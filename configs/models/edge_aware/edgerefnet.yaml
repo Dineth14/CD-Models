@@ -1,0 +1,34 @@
+name: edgerefnet
+display_name: EdgeRefNet
+family: cnn
+category: [edge_aware, transformer]
+edge_strategy: [auxiliary_edge_supervision, explicit_edge_feature_fusion, contour_refinement]
+edge_target_type: "Canny(100,200) of the resized 0/255 mask, built inside the legacy adapter from the sample's own training mask (cv2.Canny; thickness 1px)"
+edge_target_native: {method: canny, canny_low: 100, canny_high: 200}
+auxiliary_boundary_head: true
+boundary_loss: "official myloss: weighted MSE on edge logits (EAS edge supervision)"
+semantic_edge_fusion: "dual semantic/edge pathways, edge detection block, edge enhancement module, context-guided cross-attention (per task description; verify against source)"
+edge_features_used_at_inference: true   # edge branch feeds the change prediction in the forward pass (final output = last tensor); verified from legacy adapter output format 'edge logits + two-channel change logits'
+publication_year: "2026 (as stated in the project brief; not independently verified)"
+publication_venue: UNVERIFIED
+implementation_commit: ba6f872fd077dccb6e53418d9e88c65839b4ded4
+supported_datasets: UNVERIFIED (read upstream README)
+training_dependencies: [torch, torchvision, opencv, einops, timm]
+status: READY
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: edgerefnet
+output_kind: logits2
+environment: cdbench
+source:
+  lock_entry: EdgeRefNet
+  url: https://github.com/Wafaa-Hima/EdgeRefNet
+  commit: ba6f872fd077dccb6e53418d9e88c65839b4ded4
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: EdgeRefNet
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: change CE + weighted edge MSE loss; see legacy reports/edge_models_protocol.md

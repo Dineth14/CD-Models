@@ -1,0 +1,527 @@
+diff --git a/data_config.py b/data_config.py
+index 012de7c..d473978 100644
+--- a/data_config.py
++++ b/data_config.py
+@@ -1,3 +1,5 @@
++import os
++
+ 
+ class DataConfig:
+     data_name = ""
+@@ -10,7 +12,7 @@ class DataConfig:
+             self.root_dir = '/media/lidan/ssd2/CDData/LEVIR-CD256/'
+         elif data_name == 'DSIFN':
+             self.label_transform = "norm"
+-            self.root_dir = '/media/lidan/ssd2/CDData/DSIFN_256/'
++            self.root_dir = os.environ.get('CD_MODELS_DSIFN_ROOT', os.environ.get('CD_MODELS_DATASET_ROOT', '/media/lidan/ssd2/CDData/DSIFN_256/'))
+         elif data_name == 'WHU':
+             self.label_transform = "norm"
+             self.root_dir = '/media/lidan/ssd2/CDData/WHU-CD-256/'
+@@ -24,6 +26,9 @@ class DataConfig:
+             self.root_dir = './samples_LEVIR/'
+         elif data_name == 'quick_start_DSIFN':
+             self.root_dir = './samples_DSIFN/'
++        elif data_name == 'WildFireS2':
++            self.label_transform = "norm"
++            self.root_dir = '/home/buddhiw/SemanticSegmentation/WildFire-S2/Wildfire'
+         else:
+             raise TypeError('%s has not defined' % data_name)
+         return self
+@@ -34,4 +39,3 @@ if __name__ == '__main__':
+     print(data.data_name)
+     print(data.root_dir)
+     print(data.label_transform)
+-
+diff --git a/datasets/CD_dataset.py b/datasets/CD_dataset.py
+index d357afb..7d6d0c6 100644
+--- a/datasets/CD_dataset.py
++++ b/datasets/CD_dataset.py
+@@ -28,7 +28,7 @@ IGNORE = 255
+ label_suffix='.png' # jpg for gan dataset, others : png
+ 
+ def load_img_name_list(dataset_path):
+-    img_name_list = np.loadtxt(dataset_path, dtype=np.str)
++    img_name_list = np.loadtxt(dataset_path, dtype=str)
+     if img_name_list.ndim == 2:
+         return img_name_list[:, 0]
+     return img_name_list
+diff --git a/misc/torchutils.py b/misc/torchutils.py
+index 8902ef1..c115ee4 100644
+--- a/misc/torchutils.py
++++ b/misc/torchutils.py
+@@ -490,7 +490,7 @@ def decode_seg(label_mask, toTensor=False):
+             return label_mask
+         label_mask = image_tensor[0][0].cpu().numpy()
+ 
+-    rgb = np.zeros((label_mask.shape[0], label_mask.shape[1], 3),dtype=np.float)
++    rgb = np.zeros((label_mask.shape[0], label_mask.shape[1], 3),dtype=float)
+     r = label_mask % 6
+     g = (label_mask % 36) // 6
+     b = label_mask // 36
+diff --git a/models/basic_model.py b/models/basic_model.py
+index b429219..2b96be5 100644
+--- a/models/basic_model.py
++++ b/models/basic_model.py
+@@ -30,7 +30,7 @@ class CDEvaluator():
+         if os.path.exists(os.path.join(self.checkpoint_dir, checkpoint_name)):
+             # load the entire checkpoint
+             checkpoint = torch.load(os.path.join(self.checkpoint_dir, checkpoint_name),
+-                                    map_location=self.device)
++                                    map_location=self.device, weights_only=False)
+ 
+             self.net_G.load_state_dict(checkpoint['model_G_state_dict'])
+             self.net_G.to(self.device)
+diff --git a/models/evaluator.py b/models/evaluator.py
+index edc84c8..517947d 100644
+--- a/models/evaluator.py
++++ b/models/evaluator.py
+@@ -65,7 +65,7 @@ class CDEvaluator():
+         if os.path.exists(os.path.join(self.checkpoint_dir, checkpoint_name)):
+             self.logger.write('loading last checkpoint...\n')
+             # load the entire checkpoint
+-            checkpoint = torch.load(os.path.join(self.checkpoint_dir, checkpoint_name), map_location=self.device)
++            checkpoint = torch.load(os.path.join(self.checkpoint_dir, checkpoint_name), map_location=self.device, weights_only=False)
+ 
+             self.net_G.load_state_dict(checkpoint['model_G_state_dict'])
+ 
+diff --git a/models/trainer.py b/models/trainer.py
+index 7c3d0ba..922676f 100644
+--- a/models/trainer.py
++++ b/models/trainer.py
+@@ -133,7 +133,7 @@ class CDTrainer():
+             self.logger.write('loading last checkpoint...\n')
+             # load the entire checkpoint
+             checkpoint = torch.load(os.path.join(self.checkpoint_dir, ckpt_name),
+-                                    map_location=self.device)
++                                    map_location=self.device, weights_only=False)
+             # update net_G states
+             self.net_G.load_state_dict(checkpoint['model_G_state_dict'])
+ 
+@@ -155,7 +155,7 @@ class CDTrainer():
+             self.logger.write('\n')
+         elif self.args.pretrain is not None:
+             print("Initializing backbone weights from: " + self.args.pretrain)
+-            self.net_G.load_state_dict(torch.load(self.args.pretrain), strict=False)
++            self.net_G.load_state_dict(torch.load(self.args.pretrain, weights_only=False), strict=False)
+             self.net_G.to(self.device)
+             self.net_G.eval()
+         else:
+diff --git a/scripts/eval_ChangeFormer_LEVIR.sh b/scripts/eval_ChangeFormer_LEVIR.sh
+deleted file mode 100644
+index f8aa489..0000000
+--- a/scripts/eval_ChangeFormer_LEVIR.sh
++++ /dev/null
+@@ -1,17 +0,0 @@
+-#!/usr/bin/env bash
+-
+-gpus=0
+-
+-data_name=LEVIR
+-net_G=ChangeFormerV6 #This is the best version
+-split=test
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-project_name=CD_ChangeFormerV6_LEVIR_b16_lr0.0001_adamw_train_test_200_linear_ce_multi_train_True_multi_infer_False_shuffle_AB_False_embed_dim_256
+-checkpoints_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-checkpoint_name=best_ckpt.pt
+-img_size=256
+-embed_dim=256 #Make sure to change the embedding dim (best and default = 256)
+-
+-CUDA_VISIBLE_DEVICES=0 python eval_cd.py --split ${split} --net_G ${net_G} --embed_dim ${embed_dim} --img_size ${img_size} --vis_root ${vis_root} --checkpoints_root ${checkpoints_root} --checkpoint_name ${checkpoint_name} --gpu_ids ${gpus} --project_name ${project_name} --data_name ${data_name}
+-
+-
+diff --git a/scripts/run_ChangeFormer_DSIFN.sh b/scripts/run_ChangeFormer_DSIFN.sh
+deleted file mode 100644
+index 67ffc69..0000000
+--- a/scripts/run_ChangeFormer_DSIFN.sh
++++ /dev/null
+@@ -1,35 +0,0 @@
+-#!/usr/bin/env bash
+-
+-#GPUs
+-gpus=0
+-
+-#Set paths
+-checkpoint_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-data_name=DSIFN
+-
+-
+-img_size=256    
+-batch_size=16   
+-lr=0.00006        
+-max_epochs=200
+-embed_dim=256
+-
+-net_G=ChangeFormerV6        #ChangeFormerV6 is the finalized verion
+-
+-lr_policy=linear
+-optimizer=adamw                 #Choices: sgd (set lr to 0.01), adam, adamw
+-loss=ce                         #Choices: ce, fl (Focal Loss), miou
+-multi_scale_train=True
+-multi_scale_infer=False
+-shuffle_AB=False
+-
+-#Initializing from pretrained weights
+-pretrain=/media/lidan/ssd2/ChangeFormer/checkpoints/CD_ChangeFormerV6_LEVIR_b16_lr0.0001_adamw_train_test_200_linear_ce_multi_train_True_multi_infer_False_shuffle_AB_False_embed_dim_256/best_ckpt.pt
+-
+-#Train and Validation splits
+-split=train         #trainval
+-split_val=test      #test
+-project_name=CD_${net_G}_${data_name}_b${batch_size}_lr${lr}_${optimizer}_${split}_${split_val}_${max_epochs}_${lr_policy}_${loss}_multi_train_${multi_scale_train}_multi_infer_${multi_scale_infer}_shuffle_AB_${shuffle_AB}_embed_dim_${embed_dim}
+-
+-CUDA_VISIBLE_DEVICES=1 python main_cd.py --img_size ${img_size} --loss ${loss} --checkpoint_root ${checkpoint_root} --vis_root ${vis_root} --lr_policy ${lr_policy} --optimizer ${optimizer} --pretrain ${pretrain} --split ${split} --split_val ${split_val} --net_G ${net_G} --multi_scale_train ${multi_scale_train} --multi_scale_infer ${multi_scale_infer} --gpu_ids ${gpus} --max_epochs ${max_epochs} --project_name ${project_name} --batch_size ${batch_size} --shuffle_AB ${shuffle_AB} --data_name ${data_name}  --lr ${lr} --embed_dim ${embed_dim}
+\ No newline at end of file
+diff --git a/scripts/run_ChangeFormer_LEVIR.sh b/scripts/run_ChangeFormer_LEVIR.sh
+deleted file mode 100644
+index 5c3a9be..0000000
+--- a/scripts/run_ChangeFormer_LEVIR.sh
++++ /dev/null
+@@ -1,35 +0,0 @@
+-#!/usr/bin/env bash
+-
+-#GPUs
+-gpus=0
+-
+-#Set paths
+-checkpoint_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-data_name=LEVIR
+-
+-
+-img_size=256    
+-batch_size=16   
+-lr=0.0001         
+-max_epochs=200
+-embed_dim=256
+-
+-net_G=ChangeFormerV6        #ChangeFormerV6 is the finalized verion
+-
+-lr_policy=linear
+-optimizer=adamw                 #Choices: sgd (set lr to 0.01), adam, adamw
+-loss=ce                         #Choices: ce, fl (Focal Loss), miou
+-multi_scale_train=True
+-multi_scale_infer=False
+-shuffle_AB=False
+-
+-#Initializing from pretrained weights
+-pretrain=pretrained_changeformer/pretrained_changeformer.pt
+-
+-#Train and Validation splits
+-split=train         #trainval
+-split_val=test      #test
+-project_name=CD_${net_G}_${data_name}_b${batch_size}_lr${lr}_${optimizer}_${split}_${split_val}_${max_epochs}_${lr_policy}_${loss}_multi_train_${multi_scale_train}_multi_infer_${multi_scale_infer}_shuffle_AB_${shuffle_AB}_embed_dim_${embed_dim}
+-
+-CUDA_VISIBLE_DEVICES=1 python main_cd.py --img_size ${img_size} --loss ${loss} --checkpoint_root ${checkpoint_root} --vis_root ${vis_root} --lr_policy ${lr_policy} --optimizer ${optimizer} --pretrain ${pretrain} --split ${split} --split_val ${split_val} --net_G ${net_G} --multi_scale_train ${multi_scale_train} --multi_scale_infer ${multi_scale_infer} --gpu_ids ${gpus} --max_epochs ${max_epochs} --project_name ${project_name} --batch_size ${batch_size} --shuffle_AB ${shuffle_AB} --data_name ${data_name}  --lr ${lr} --embed_dim ${embed_dim}
+diff --git a/scripts/run_ChangeFormer_TextCD.sh b/scripts/run_ChangeFormer_TextCD.sh
+deleted file mode 100644
+index 066c1fb..0000000
+--- a/scripts/run_ChangeFormer_TextCD.sh
++++ /dev/null
+@@ -1,35 +0,0 @@
+-#!/usr/bin/env bash
+-
+-#GPUs
+-gpus=0
+-
+-#Set paths
+-checkpoint_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-data_name=TYPO
+-
+-
+-img_size=256    
+-batch_size=8   
+-lr=0.0001         
+-max_epochs=200
+-embed_dim=256
+-
+-net_G=ChangeFormerV6        #ChangeFormerV6 is the finalized verion
+-
+-lr_policy=linear
+-optimizer=adamw                 #Choices: sgd (set lr to 0.01), adam, adamw
+-loss=ce                         #Choices: ce, fl (Focal Loss), miou
+-multi_scale_train=True
+-multi_scale_infer=False
+-shuffle_AB=False
+-
+-#Initializing from pretrained weights
+-pretrain=/media/lidan/ssd2/ChangeFormer/checkpoints/CD_ChangeFormerV6_DSIFN_b16_lr0.00006_adamw_train_test_200_linear_ce_multi_train_True_multi_infer_False_shuffle_AB_False_embed_dim_256/best_ckpt.pt
+-
+-#Train and Validation splits
+-split=train         #trainval
+-split_val=test      #test
+-project_name=CD_${net_G}_${data_name}_b${batch_size}_lr${lr}_${optimizer}_${split}_${split_val}_${max_epochs}_${lr_policy}_${loss}_multi_train_${multi_scale_train}_multi_infer_${multi_scale_infer}_shuffle_AB_${shuffle_AB}_embed_dim_${embed_dim}
+-
+-CUDA_VISIBLE_DEVICES=1 python main_cd.py --img_size ${img_size} --loss ${loss} --checkpoint_root ${checkpoint_root} --vis_root ${vis_root} --lr_policy ${lr_policy} --optimizer ${optimizer} --pretrain ${pretrain} --split ${split} --split_val ${split_val} --net_G ${net_G} --multi_scale_train ${multi_scale_train} --multi_scale_infer ${multi_scale_infer} --gpu_ids ${gpus} --max_epochs ${max_epochs} --project_name ${project_name} --batch_size ${batch_size} --shuffle_AB ${shuffle_AB} --data_name ${data_name}  --lr ${lr} --embed_dim ${embed_dim}
+\ No newline at end of file
+diff --git a/scripts/run_ChangeFormer_WHU.sh b/scripts/run_ChangeFormer_WHU.sh
+deleted file mode 100644
+index 0b890a3..0000000
+--- a/scripts/run_ChangeFormer_WHU.sh
++++ /dev/null
+@@ -1,37 +0,0 @@
+-#!/usr/bin/env bash
+-
+-#GPUs
+-gpus=0
+-
+-#Set paths
+-checkpoint_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-
+-# To add custom dataset, please adit data.config.py 
+-data_name=WHU #Options: LEVIR, DSIFN, WHU, CDD, 
+-
+-
+-img_size=256    
+-batch_size=16   
+-lr=0.0001         
+-max_epochs=200
+-embed_dim=256
+-
+-net_G=ChangeFormerV6        #ChangeFormerV6 is the finalized verion
+-
+-lr_policy=linear
+-optimizer=adamw                 #Choices: sgd (set lr to 0.01), adam, adamw
+-loss=ce                         #Choices: ce, fl (Focal Loss), miou
+-multi_scale_train=True
+-multi_scale_infer=False
+-shuffle_AB=False
+-
+-#Initializing from pretrained weights
+-pretrain=/media/lidan/ssd2/ChangeFormer/pretrained_segformer/segformer.b2.512x512.ade.160k.pth
+-
+-#Train and Validation splits
+-split=train         #trainval
+-split_val=val      #test
+-project_name=CD_${net_G}_${data_name}_b${batch_size}_lr${lr}_${optimizer}_${split}_${split_val}_${max_epochs}_${lr_policy}_${loss}_multi_train_${multi_scale_train}_multi_infer_${multi_scale_infer}_shuffle_AB_${shuffle_AB}_embed_dim_${embed_dim}
+-
+-CUDA_VISIBLE_DEVICES=0 python main_cd.py --img_size ${img_size} --loss ${loss} --checkpoint_root ${checkpoint_root} --vis_root ${vis_root} --lr_policy ${lr_policy} --optimizer ${optimizer} --pretrain ${pretrain} --split ${split} --split_val ${split_val} --net_G ${net_G} --multi_scale_train ${multi_scale_train} --multi_scale_infer ${multi_scale_infer} --gpu_ids ${gpus} --max_epochs ${max_epochs} --project_name ${project_name} --batch_size ${batch_size} --shuffle_AB ${shuffle_AB} --data_name ${data_name}  --lr ${lr} --embed_dim ${embed_dim}
+\ No newline at end of file
+diff --git a/scripts/run_SOTA/eval_BIT.sh b/scripts/run_SOTA/eval_BIT.sh
+deleted file mode 100644
+index ff217fd..0000000
+--- a/scripts/run_SOTA/eval_BIT.sh
++++ /dev/null
+@@ -1,17 +0,0 @@
+-#!/usr/bin/env bash
+-
+-gpus=0
+-
+-data_name=LEVIR
+-net_G=base_transformer_pos_s4_dd8
+-split=test
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-project_name=CD_base_transformer_pos_s4_dd8_LEVIR_b8_lr0.01_train_test_200_linear
+-checkpoints_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-checkpoint_name=best_ckpt.pt
+-img_size=256
+-
+-
+-python eval_cd.py --split ${split} --net_G ${net_G} --img_size ${img_size} --vis_root ${vis_root} --checkpoints_root ${checkpoints_root} --checkpoint_name ${checkpoint_name} --gpu_ids ${gpus} --project_name ${project_name} --data_name ${data_name}
+-
+-
+diff --git a/scripts/run_SOTA/run_BIT.sh b/scripts/run_SOTA/run_BIT.sh
+deleted file mode 100644
+index 9527b32..0000000
+--- a/scripts/run_SOTA/run_BIT.sh
++++ /dev/null
+@@ -1,22 +0,0 @@
+-#!/usr/bin/env bash
+-
+-gpus=0
+-checkpoint_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-data_name=DSIFN #LEVIR, DSIFN
+-
+-img_size=256
+-batch_size=8
+-lr=0.01
+-max_epochs=200
+-net_G=base_transformer_pos_s4_dd8
+-#base_resnet18
+-#base_transformer_pos_s4_dd8
+-#base_transformer_pos_s4_dd8_dedim8
+-lr_policy=linear
+-
+-split=train
+-split_val=test
+-project_name=CD_${net_G}_${data_name}_b${batch_size}_lr${lr}_${split}_${split_val}_${max_epochs}_${lr_policy}
+-
+-CUDA_VISIBLE_DEVICES=0 python main_cd.py --img_size ${img_size} --checkpoint_root ${checkpoint_root} --vis_root ${vis_root} --lr_policy ${lr_policy} --split ${split} --split_val ${split_val} --net_G ${net_G} --gpu_ids ${gpus} --max_epochs ${max_epochs} --project_name ${project_name} --batch_size ${batch_size} --data_name ${data_name}  --lr ${lr}
+\ No newline at end of file
+diff --git a/scripts/run_SOTA/run_DTCDSCN.sh b/scripts/run_SOTA/run_DTCDSCN.sh
+deleted file mode 100644
+index 3ab1b20..0000000
+--- a/scripts/run_SOTA/run_DTCDSCN.sh
++++ /dev/null
+@@ -1,36 +0,0 @@
+-#!/usr/bin/env bash
+-
+-#Config file to run: "Building Change Detection for Remote Sensing Images Using a Dual Task Constrained Deep Siamese Convolutional Network Model" (Concatenation Version)
+-#Credit:
+-#The implementation of the paper"Building Change Detection for Remote Sensing Images Using a Dual Task Constrained Deep Siamese Convolutional Network Model "
+-        #Code copied from: https://github.com/fitzpchao/DTCDSCN
+-
+-#GPUs
+-gpus=0
+-
+-#Set paths
+-checkpoint_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-data_name=DSIFN #LEVIR, DSIFN
+-
+-
+-img_size=256                #Choices=128, 256, 512
+-batch_size=8               #Choices=8, 16, 32, 64
+-lr=0.01         
+-max_epochs=200
+-
+-net_G=DTCDSCN
+-
+-lr_policy=linear
+-optimizer=sgd               #Choices: sgd, adam, adamw
+-loss=ce                     #Choices: ce, fl (Focal Loss), miou
+-multi_scale_train=False
+-multi_scale_infer=False
+-shuffle_AB=False
+-
+-#Train and Validation splits
+-split=train         #trainval
+-split_val=test      #test
+-project_name=CD_${net_G}_${data_name}_b${batch_size}_lr${lr}_${optimizer}_${split}_${split_val}_${max_epochs}_${lr_policy}_${loss}
+-
+-CUDA_VISIBLE_DEVICES=0 python main_cd.py --img_size ${img_size} --loss ${loss} --checkpoint_root ${checkpoint_root} --vis_root ${vis_root} --lr_policy ${lr_policy} --optimizer ${optimizer} --split ${split} --split_val ${split_val} --net_G ${net_G}  --gpu_ids ${gpus} --max_epochs ${max_epochs} --project_name ${project_name} --batch_size ${batch_size} --data_name ${data_name}  --lr ${lr}
+\ No newline at end of file
+diff --git a/scripts/run_SOTA/run_SiamUnet_conc.sh b/scripts/run_SOTA/run_SiamUnet_conc.sh
+deleted file mode 100644
+index 4bd6590..0000000
+--- a/scripts/run_SOTA/run_SiamUnet_conc.sh
++++ /dev/null
+@@ -1,37 +0,0 @@
+-#!/usr/bin/env bash
+-
+-#Config file to run: Fully convolutional siamese networks for change detection" (Concatenation Version)
+-#Credit:
+-# Rodrigo Caye Daudt
+-# https://rcdaudt.github.io/
+-# Daudt, R. C., Le Saux, B., & Boulch, A. "Fully convolutional siamese networks for change detection". In 2018 25th IEEE International Conference on Image Processing (ICIP) (pp. 4063-4067). IEEE.
+-
+-#GPUs
+-gpus=0
+-
+-#Set paths
+-checkpoint_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-data_name=DSIFN #LEVIR, DSIFN
+-
+-
+-img_size=256                #Choices=128, 256, 512
+-batch_size=8               #Choices=8, 16, 32, 64
+-lr=0.01         
+-max_epochs=200
+-
+-net_G=SiamUnet_conc
+-
+-lr_policy=linear
+-optimizer=sgd               #Choices: sgd, adam, adamw
+-loss=ce                     #Choices: ce, fl (Focal Loss), miou
+-multi_scale_train=False
+-multi_scale_infer=False
+-shuffle_AB=False
+-
+-#Train and Validation splits
+-split=train         #trainval
+-split_val=test      #test
+-project_name=CD_${net_G}_${data_name}_b${batch_size}_lr${lr}_${optimizer}_${split}_${split_val}_${max_epochs}_${lr_policy}_${loss}
+-
+-CUDA_VISIBLE_DEVICES=0 python main_cd.py --img_size ${img_size} --loss ${loss} --checkpoint_root ${checkpoint_root} --vis_root ${vis_root} --lr_policy ${lr_policy} --optimizer ${optimizer} --split ${split} --split_val ${split_val} --net_G ${net_G}  --gpu_ids ${gpus} --max_epochs ${max_epochs} --project_name ${project_name} --batch_size ${batch_size} --data_name ${data_name}  --lr ${lr}
+\ No newline at end of file
+diff --git a/scripts/run_SOTA/run_SiamUnet_diff.sh b/scripts/run_SOTA/run_SiamUnet_diff.sh
+deleted file mode 100644
+index 3faf7f3..0000000
+--- a/scripts/run_SOTA/run_SiamUnet_diff.sh
++++ /dev/null
+@@ -1,37 +0,0 @@
+-#!/usr/bin/env bash
+-
+-#Config file to run: Fully convolutional siamese networks for change detection" (Difference Version)
+-#Credit:
+-# Rodrigo Caye Daudt
+-# https://rcdaudt.github.io/
+-# Daudt, R. C., Le Saux, B., & Boulch, A. "Fully convolutional siamese networks for change detection". In 2018 25th IEEE International Conference on Image Processing (ICIP) (pp. 4063-4067). IEEE.
+-
+-#GPUs
+-gpus=0
+-
+-#Set paths
+-checkpoint_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-data_name=DSIFN #LEVIR, DSIFN
+-
+-
+-img_size=256                #Choices=128, 256, 512
+-batch_size=8               #Choices=8, 16, 32, 64
+-lr=0.01         
+-max_epochs=200
+-
+-net_G=SiamUnet_diff
+-
+-lr_policy=linear
+-optimizer=sgd               #Choices: sgd, adam, adamw
+-loss=ce                     #Choices: ce, fl (Focal Loss), miou
+-multi_scale_train=False
+-multi_scale_infer=False
+-shuffle_AB=False
+-
+-#Train and Validation splits
+-split=train         #trainval
+-split_val=test      #test
+-project_name=CD_${net_G}_${data_name}_b${batch_size}_lr${lr}_${optimizer}_${split}_${split_val}_${max_epochs}_${lr_policy}_${loss}
+-
+-CUDA_VISIBLE_DEVICES=0 python main_cd.py --img_size ${img_size} --loss ${loss} --checkpoint_root ${checkpoint_root} --vis_root ${vis_root} --lr_policy ${lr_policy} --optimizer ${optimizer} --split ${split} --split_val ${split_val} --net_G ${net_G}  --gpu_ids ${gpus} --max_epochs ${max_epochs} --project_name ${project_name} --batch_size ${batch_size} --data_name ${data_name}  --lr ${lr}
+\ No newline at end of file
+diff --git a/scripts/run_SOTA/run_Unet.sh b/scripts/run_SOTA/run_Unet.sh
+deleted file mode 100644
+index 9f0a4d8..0000000
+--- a/scripts/run_SOTA/run_Unet.sh
++++ /dev/null
+@@ -1,37 +0,0 @@
+-#!/usr/bin/env bash
+-
+-#Config file to run: Fully convolutional siamese networks for change detection" (U-Net Version)
+-#Credit:
+-# Rodrigo Caye Daudt
+-# https://rcdaudt.github.io/
+-# Daudt, R. C., Le Saux, B., & Boulch, A. "Fully convolutional siamese networks for change detection". In 2018 25th IEEE International Conference on Image Processing (ICIP) (pp. 4063-4067). IEEE.
+-
+-#GPUs
+-gpus=0
+-
+-#Set paths
+-checkpoint_root=/media/lidan/ssd2/ChangeFormer/checkpoints
+-vis_root=/media/lidan/ssd2/ChangeFormer/vis
+-data_name=DSIFN #LEVIR, DSIFN
+-
+-
+-img_size=256                #Choices=128, 256, 512
+-batch_size=8               #Choices=8, 16, 32, 64
+-lr=0.01         
+-max_epochs=200
+-
+-net_G=Unet
+-
+-lr_policy=linear
+-optimizer=sgd               #Choices: sgd, adam, adamw
+-loss=ce                     #Choices: ce, fl (Focal Loss), miou
+-multi_scale_train=False
+-multi_scale_infer=False
+-shuffle_AB=False
+-
+-#Train and Validation splits
+-split=train         #trainval
+-split_val=test      #test
+-project_name=CD_${net_G}_${data_name}_b${batch_size}_lr${lr}_${optimizer}_${split}_${split_val}_${max_epochs}_${lr_policy}_${loss}
+-
+-CUDA_VISIBLE_DEVICES=1 python main_cd.py --img_size ${img_size} --loss ${loss} --checkpoint_root ${checkpoint_root} --vis_root ${vis_root} --lr_policy ${lr_policy} --optimizer ${optimizer} --split ${split} --split_val ${split_val} --net_G ${net_G}  --gpu_ids ${gpus} --max_epochs ${max_epochs} --project_name ${project_name} --batch_size ${batch_size} --data_name ${data_name}  --lr ${lr}
+\ No newline at end of file

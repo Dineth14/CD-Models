@@ -1,7 +1,7 @@
 name: fc_siam_conc
 display_name: FC-Siam-conc
 family: cnn
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: fc_siam_conc
 output_kind: logits2

@@ -1,0 +1,143 @@
+diff --git a/dataset/dataset.py b/dataset/dataset.py
+index d3ffbd4..ff592b9 100644
+--- a/dataset/dataset.py
++++ b/dataset/dataset.py
+@@ -1,5 +1,5 @@
+ from typing import List, Tuple
+-from collections import Sized
++from collections.abc import Sized
+ from os.path import join
+ import albumentations as alb
+ from torchvision.transforms import Normalize
+@@ -83,33 +83,49 @@ class MyDataset(Dataset, Sized):
+ 
+         return x_ref, x_test, x_mask
+     
+-    def _to_tensors(
+-        self, x_ref: np.ndarray, x_test: np.ndarray, x_mask: np.ndarray
+-    ) -> Tuple[Tensor, Tensor, Tensor]:
+-        return (
+-            self._normalize(torch.tensor(x_ref).permute(2, 0, 1)),
+-            self._normalize(torch.tensor(x_test).permute(2, 0, 1)),
+-            torch.tensor(x_mask),
+-        )
+-
+-
+-def _create_shared_augmentation():
+-    return alb.Compose(
+-        [
+-            alb.Flip(p=0.5),
+-            alb.Rotate(limit=5, p=0.5),
+-        ],
+-        additional_targets={"image0": "image", "x_mask0": "mask"},
++    def _to_tensors(
++        self, x_ref: np.ndarray, x_test: np.ndarray, x_mask: np.ndarray
++    ) -> Tuple[Tensor, Tensor, Tensor]:
++        return (
++            self._normalize(_image_to_tensor(x_ref)),
++            self._normalize(_image_to_tensor(x_test)),
++            torch.tensor(x_mask),
++        )
++
++
++def _create_shared_augmentation():
++    if hasattr(alb, "Flip"):
++        flip = alb.Flip(p=0.5)
++    else:
++        flip = alb.OneOf(
++            [
++                alb.HorizontalFlip(p=1.0),
++                alb.VerticalFlip(p=1.0),
++            ],
++            p=0.5,
++        )
++    return alb.Compose(
++        [
++            flip,
++            alb.Rotate(limit=5, p=0.5),
++        ],
++        additional_targets={"image0": "image", "x_mask0": "mask"},
+     )
+ 
+ 
+-def _create_aberration_augmentation():
+-    return alb.Compose([
+-        alb.RandomBrightnessContrast(
+-            brightness_limit=0.2, contrast_limit=0.2, p=0.5
+-        ),
+-        alb.GaussianBlur(blur_limit=[3, 5], p=0.5),
+-    ])
+-
+-def _binarize(mask: np.ndarray) -> np.ndarray:
+-    return np.clip(mask * 255, 0, 1).astype(int)
++def _create_aberration_augmentation():
++    return alb.Compose([
++        alb.RandomBrightnessContrast(
++            brightness_limit=0.2, contrast_limit=0.2, p=0.5
++        ),
++        alb.GaussianBlur(blur_limit=[3, 5], p=0.5),
++    ])
++
++def _image_to_tensor(image: np.ndarray) -> Tensor:
++    tensor = torch.as_tensor(image).permute(2, 0, 1).float()
++    if tensor.numel() and float(tensor.max()) > 1.0:
++        tensor = tensor / 255.0
++    return tensor
++
++def _binarize(mask: np.ndarray) -> np.ndarray:
++    return np.clip(mask * 255, 0, 1).astype(int)
+diff --git a/training.py b/training.py
+index f55ec11..c973260 100644
+--- a/training.py
++++ b/training.py
+@@ -30,12 +30,24 @@ def parse_arguments():
+     )
+ 
+     group_gpus = parser.add_mutually_exclusive_group()
+-    group_gpus.add_argument(
+-        '--gpu-id',
+-        type=int,
+-        default=0,
+-        help='id of gpu to use '
+-        '(only applicable to non-distributed training)')
++    group_gpus.add_argument(
++        '--gpu-id',
++        type=int,
++        default=0,
++        help='id of gpu to use '
++        '(only applicable to non-distributed training)')
++    parser.add_argument(
++        "--batch-size",
++        type=int,
++        default=8,
++        help="mini-batch size for train and validation loaders",
++    )
++    parser.add_argument(
++        "--epochs",
++        type=int,
++        default=100,
++        help="number of training epochs",
++    )
+ 
+     parsed_arguments = parser.parse_args()
+ 
+@@ -199,8 +211,8 @@ def run():
+     # Inizialitazion of dataset and dataloader:
+     trainingdata = dtset.MyDataset(args.datapath, "train")
+     validationdata = dtset.MyDataset(args.datapath, "val")
+-    data_loader_training = DataLoader(trainingdata, batch_size=8, shuffle=True)
+-    data_loader_val = DataLoader(validationdata, batch_size=8, shuffle=True)
++    data_loader_training = DataLoader(trainingdata, batch_size=args.batch_size, shuffle=True)
++    data_loader_val = DataLoader(validationdata, batch_size=args.batch_size, shuffle=True)
+ 
+     # device setting for training
+     if torch.cuda.is_available():
+@@ -256,7 +268,7 @@ def run():
+         scheduler,
+         args.log_path,
+         writer,
+-        epochs=100,
++        epochs=args.epochs,
+         save_after=1,
+         device=device
+     )

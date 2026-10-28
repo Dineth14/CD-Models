@@ -1,7 +1,7 @@
 name: ifnet
 display_name: IFNet / DSIFN
 family: cnn
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: ifnet
 output_kind: probs

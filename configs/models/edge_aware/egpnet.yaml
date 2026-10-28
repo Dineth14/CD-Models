@@ -1,0 +1,34 @@
+name: egpnet
+display_name: EGPNet
+family: cnn
+category: [edge_aware]
+edge_strategy: [auxiliary_edge_supervision, explicit_edge_feature_fusion]
+edge_target_type: "Canny(20,200) of the resized 0/255 mask, built inside the legacy adapter from the sample's own training mask"
+edge_target_native: {method: canny, canny_low: 20, canny_high: 200}
+auxiliary_boundary_head: true
+boundary_loss: "edge Dice (weight 0.1) on the edge probability head"
+semantic_edge_fusion: "parallel pathways with edge guidance (Fuse_Unet_Edge); five change heads"
+edge_features_used_at_inference: true   # to be confirmed by reading the source forward; five change heads are produced in the same forward pass
+publication_year: UNVERIFIED
+publication_venue: UNVERIFIED
+implementation_commit: 5f5392e9d5fa60d4df2487c794da8f8484f5f43c
+supported_datasets: UNVERIFIED (read upstream README)
+training_dependencies: [torch, torchvision, opencv]
+status: READY
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: egpnet
+output_kind: logits2
+environment: cdbench
+source:
+  lock_entry: EGPNet
+  url: https://github.com/Lvkyky/EGPNet
+  commit: 5f5392e9d5fa60d4df2487c794da8f8484f5f43c
+  license: UNVERIFIED (no LICENSE file in the legacy clone; check upstream before redistribution)
+paper:
+  title_as_stated_in_legacy_readme: EGPNet
+  verified: false
+datasets: []
+native_protocol:
+  available: false
+  note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
+notes: five focal change heads + 0.1 x edge Dice

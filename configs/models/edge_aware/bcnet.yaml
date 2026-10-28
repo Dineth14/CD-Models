@@ -1,0 +1,30 @@
+name: bcnet
+display_name: BCNet
+family: foundation
+category: [edge_aware, foundation]
+status: SOURCE_UNVERIFIED
+adapter: null
+environment: cdbench
+source:
+  url: none found
+  commit: none
+  license: n/a
+paper:
+  title: "Boundary-Constrained Remote Sensing Change Detection Network Based on Vision Foundation Models"
+  venue: "Remote Sensing 18(16):2760 (as reported by search snippets)"
+  year: 2026
+  verified: false
+  evidence: "2026-10-28 web survey: no repository found; MDPI page returned 403 so the Data Availability statement was not read. A similarly titled paper in Pattern Recognition Letters 202:120-127 (2026) was NOT confirmed to be the same work."
+edge_strategy: [boundary_constrained_loss, explicit_edge_feature_fusion]
+edge_target_type: UNVERIFIED
+auxiliary_boundary_head: UNVERIFIED
+boundary_loss: UNVERIFIED
+semantic_edge_fusion: UNVERIFIED
+edge_features_used_at_inference: UNVERIFIED
+publication_year: 2026
+publication_venue: "Remote Sensing 18(16):2760 (as reported by search snippets)"
+implementation_commit: none
+supported_datasets: UNVERIFIED
+training_dependencies: UNVERIFIED
+datasets: []
+notes: "No faithful public implementation found. Needs a vision foundation model backbone. Nothing integrated."

@@ -1,0 +1,48 @@
+{
+  "protocol_id": "whu_official_1260_val20_690_512to256",
+  "manifest_hash": "fc825f8e560067f6ca51b46285275355793c8f8327947920b8c777535d158b40",
+  "root": "/marc-projects/hsi/Datasets/WHU-CD-official",
+  "splits": {
+    "train": {
+      "count": 1008,
+      "scanned": 1008,
+      "image_sizes_WxH": {
+        "512x512": 1008
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 490,
+      "error_examples": []
+    },
+    "val": {
+      "count": 252,
+      "scanned": 252,
+      "image_sizes_WxH": {
+        "512x512": 252
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 114,
+      "error_examples": []
+    },
+    "test": {
+      "count": 690,
+      "scanned": 690,
+      "image_sizes_WxH": {
+        "512x512": 690
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 296,
+      "error_examples": []
+    }
+  },
+  "problems": [],
+  "warnings": [
+    "documented: val tiles are a random subset of official train tiles from the same area: spatial autocorrelation between train and val is not controlled"
+  ],
+  "full_scan": true,
+  "leakage": [],
+  "status": "WARN",
+  "seconds": 223.9
+}

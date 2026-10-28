@@ -1,0 +1,30 @@
+name: easm
+display_name: EASM
+family: cnn
+category: [edge_aware]
+status: SOURCE_UNVERIFIED
+adapter: null
+environment: cdbench
+source:
+  url: https://github.com/Multimodal-Intelligence-Lab-MIL/EASM
+  commit: none
+  license: n/a
+paper:
+  title: "Enhancing Remote Sensing Change Detection via Masked Edge Reconstruction"
+  venue: "WACV 2026 Workshops (CV4EO) pp. 1484-1492"
+  year: 2026
+  verified: false
+  evidence: "2026-10-28 web survey: advertised repo returns 404 / git ls-remote asks for credentials; org page lists no EASM repo; no code found elsewhere. Venue/pages from search snippets only (CVF PDF returned 403)."
+edge_strategy: [self_supervised_edge_learning]
+edge_target_type: UNVERIFIED
+auxiliary_boundary_head: UNVERIFIED
+boundary_loss: UNVERIFIED
+semantic_edge_fusion: UNVERIFIED
+edge_features_used_at_inference: UNVERIFIED
+publication_year: 2026
+publication_venue: "WACV 2026 Workshops (CV4EO) pp. 1484-1492"
+implementation_commit: none
+supported_datasets: UNVERIFIED
+training_dependencies: UNVERIFIED
+datasets: []
+notes: "Advertised repository is not publicly reachable. Nothing integrated; no implementation will be invented. Re-check periodically."

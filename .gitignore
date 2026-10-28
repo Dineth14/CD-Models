@@ -22,3 +22,6 @@ results/historical/*/
 audit/logs/*.json
 # keep small, reviewable records
 !audit/reports/
+third_party/src_edge/
+third_party/src_mamba/
+third_party/build/**/build/

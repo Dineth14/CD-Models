@@ -1,0 +1,107 @@
+diff --git a/changedetection/datasets/builder.py b/changedetection/datasets/builder.py
+index 76ad502..17da6a3 100644
+--- a/changedetection/datasets/builder.py
++++ b/changedetection/datasets/builder.py
+@@ -8,7 +8,11 @@ from .semantic_change_detection import SemanticChangeDetectionDataset
+ 
+ 
+ def _is_cd_dataset(dataset_name):
+-    return any(name in dataset_name for name in ("SYSU", "LEVIR-CD+", "WHU"))
++    normalized = str(dataset_name).upper()
++    return any(
++        name in normalized
++        for name in ("SYSU", "LEVIR", "LEVIR-CD+", "WHU", "DSIFN", "KATE", "WILDFIRE", "CUSTOM-CD", "CDMODELS")
++    )
+ 
+ 
+ def build_dataset(
+@@ -72,8 +76,10 @@ def resolve_train_batch_size(args):
+ 
+ 
+ def resolve_train_num_workers(args):
++    if getattr(args, "num_workers", None) is not None:
++        return args.num_workers
+     if "BRIGHT" in args.dataset:
+-        return 4 if args.num_workers is None else args.num_workers
++        return 4
+     if "xBD" in args.dataset:
+         return 6
+     if "SECOND" in args.dataset or _is_cd_dataset(args.dataset):
+diff --git a/changedetection/engine/base.py b/changedetection/engine/base.py
+index 81cd331..52f049f 100644
+--- a/changedetection/engine/base.py
++++ b/changedetection/engine/base.py
+@@ -29,7 +29,18 @@ class BaseTrainer:
+     def __init__(self, args):
+         self.args = args
+         self.config = get_config(args)
+-        self.device = torch.device("cuda" if getattr(args, "cuda", True) and torch.cuda.is_available() else "cpu")
++        cuda_requested = getattr(args, "cuda", True)
++        cuda_available = torch.cuda.is_available()
++        print(f"[ChangeMamba-GPU] CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')}", flush=True)
++        print(f"[ChangeMamba-GPU] torch.cuda.is_available()={cuda_available}", flush=True)
++        print(
++            f"[ChangeMamba-GPU] torch.cuda.current_device()="
++            f"{torch.cuda.current_device() if cuda_available else None}",
++            flush=True,
++        )
++        if cuda_requested and not cuda_available:
++            raise RuntimeError("ChangeMamba was launched with CUDA enabled, but torch cannot see CUDA.")
++        self.device = torch.device("cuda:0" if cuda_requested else "cpu")
+         self.use_progress_bar = is_interactive_stream(sys.stderr)
+         self.runtime_spec = get_task_runtime_spec(self.task_name)
+         if self.runtime_spec is not None:
+@@ -49,6 +60,7 @@ class BaseTrainer:
+         self.train_loader = self.build_train_loader()
+         self.eval_loaders = self.build_eval_loaders()
+         self.model = self.build_model(self.config).to(self.device)
++        print(f"[ChangeMamba-GPU] first_parameter_device={next(self.model.parameters()).device}", flush=True)
+         if self.model_checkpoint_path is not None:
+             load_info = load_model_weights(self.model, self.model_checkpoint_path)
+             self.emit_log(format_checkpoint_load_report(load_info, title="INIT Model"))
+@@ -217,6 +229,7 @@ class BaseTrainer:
+     def training(self):
+         best_record = self.best_record
+         best_score = self.best_score
++        last_iteration = self.start_iteration
+ 
+         if self.device.type == "cuda":
+             torch.cuda.empty_cache()
+@@ -230,6 +243,7 @@ class BaseTrainer:
+         for iteration, batch in enumerate(iterator, start=1):
+             if iteration <= self.start_iteration:
+                 continue
++            last_iteration = iteration
+ 
+             step_output = self.train_step(batch)
+             if step_output is None:
+@@ -300,6 +314,17 @@ class BaseTrainer:
+         if best_record is not None:
+             self.emit_log(self.format_best_result(best_record))
+         else:
++            if last_iteration > self.start_iteration:
++                latest_path = os.path.join(self.model_save_path, self.latest_checkpoint_name)
++                if not os.path.isfile(latest_path):
++                    saved_path = self.save_checkpoint(
++                        self.latest_checkpoint_name,
++                        last_iteration,
++                        best_score,
++                        best_record,
++                        extra_state={"last_eval_results": None, "final_checkpoint_without_eval": True},
++                    )
++                    self.emit_log(f"Saved final checkpoint without eval: {saved_path}")
+             self.emit_log("Training finished without producing an evaluated best checkpoint.")
+ 
+ 
+diff --git a/changedetection/script/train_MambaBCD.py b/changedetection/script/train_MambaBCD.py
+index 1232c64..204220c 100644
+--- a/changedetection/script/train_MambaBCD.py
++++ b/changedetection/script/train_MambaBCD.py
+@@ -22,6 +22,7 @@ def main():
+     parser.add_argument("--test_data_list_path", type=str)
+     parser.add_argument("--shuffle", type=bool, default=True)
+     parser.add_argument("--batch_size", type=int, default=16)
++    parser.add_argument("--num_workers", type=int, default=None)
+     parser.add_argument("--crop_size", type=int, default=256)
+     parser.add_argument("--train_data_name_list", type=list)
+     parser.add_argument("--test_data_name_list", type=list)

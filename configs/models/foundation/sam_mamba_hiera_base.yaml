@@ -1,15 +1,71 @@
-adapter: null
-environment: cdbench-foundation
-datasets: []
 name: sam_mamba_hiera_base
-display_name: SAM-Mamba (Hiera-B)
+display_name: SAM-Mamba (Hiera-B+)
 family: foundation
-status: SOURCE_UNVERIFIED
+category: [foundation, mamba]
+status: READY          # promoted to READY only by scripts/apply_smoke_status.py from a passing smoke JSON (never by hand)
+adapter: cdbench.adapters.sam_mamba:SAMMambaAdapter
+environment: cdbench-mamba
 source:
   url: https://github.com/lytwxyyyds/Sam-Mamba
-  candidate_head: 3b23b6b0ba2ea1fec61106f8db68d37c14303a0f
-  license: UNVERIFIED
+  commit: 3b23b6b0ba2ea1fec61106f8db68d37c14303a0f
+  clone_dir: third_party/src_mamba/Sam-Mamba      # untouched clone, detached HEAD; never edited (patches applied in memory)
+  license: MIT (LICENSE file, "Copyright (c) 2025 lytwxyyyds"; sha256 33160f02c5f9311e46c3e0a123c603605cc2103b285a5abcd3ecd1a2ea3347b4)
+  upstream_files: [models/CDNet.py, models/CDDecoder.py, models/vmamba.py, models/csm_triton.py, configs/config.py, configs/vssm.yaml, sam2_configs/sam2_hiera_b+.yaml, utils_func/lovasz_loss.py]
+  patches: [third_party/patches/sam_mamba_cdnet_paths.diff, third_party/patches/sam_mamba_cddecoder_device.diff]
+sam2_upstream:
+  url: https://github.com/facebookresearch/sam2
+  commit: 0c5f8c54321b08c451d7680e12892f8017f819ca     # "Initial commit"; the vendored sam2/ of Sam-Mamba is byte-identical to it except 2 unexecuted files
+  clone_dir: third_party/src_mamba/sam2_upstream
+  license: Apache-2.0 (LICENSE; LICENSE_cctorch for the connected-components op, not used)
 paper:
+  title: 'SAM-Mamba: A Two-Stage Change Detection Network Combining the Adapting Segment Anything and Mamba models'
+  title_note: as stated in the upstream README; venue/year not stated there and not looked up
   verified: false
-notes: User-supplied repo exists; not cloned/verified; variant (backbone size) to be confirmed from its configs. Optional, GPU-heavy;
-  estimate memory before training. No adapter yet.
+datasets: []
+arch:
+  variant: hiera_b_plus      # Base+ only: the decoder hard-codes encoder_dims [112,224,448,896] (Large would break it)
+# Only the SAM2 trunk is pretrained.  The decoder VSSBlocks are randomly initialised in the original code (the `pretrained=` kwarg of
+# CDMain is silently dropped; no VSSM / ChangeMamba weight is ever loaded).  This flag exists to say so explicitly: it is UNSUPPORTED,
+# the adapter raises NotImplementedError for any non-null value.
+decoder_pretrained: null
+weights:
+  sam2:
+    path: pretrained/cache/sam2_hiera_base_plus.pt     # never downloaded automatically; sha256 + size verified before loading
+    url: https://dl.fbaipublicfiles.com/segment_anything_2/072824/sam2_hiera_base_plus.pt
+    sha256: d0bb7f236400a49669ffdd1be617959a8b1d1065081789d7bbff88eded3a8071
+    size_bytes: 323493298
+    trunk_tensors_expected: 298
+loss:                         # train.py:106-109
+  ce_ignore_index: 255
+  lovasz_weight: 0.75
+training:
+  mixed_precision: "off"      # upstream trains fp32; the adapter additionally forces fp32 inside forward
+  # Standardized protocol keeps its shared AdamW (lr 1e-4, wd 0.01, cosine, bs 8); the native recipe is in
+  # configs/training/original_protocols/sam_mamba_hiera_base.yaml.  Either way ONLY adapters+decoder+head are optimised.
+native_protocol:
+  available: true
+  config: configs/training/original_protocols/sam_mamba_hiera_base.yaml
+  source: train.py + train.sh + data_cd/data_loader.py + data_cd/imutils.py (Sam-Mamba @ 3b23b6b)
+  optimizer: {name: adamw, lr: 1.0e-4, weight_decay: 5.0e-4, betas: [0.9, 0.999], param_scope: "requires_grad parameters only in the cdbench adapter (upstream passes all; frozen ones have no grad, so identical)"}
+  scheduler: none (constant lr)
+  loss: "CrossEntropy(ignore_index=255) + 0.75 * Lovasz-softmax(softmax(logits), ignore=255)"
+  batch_size: {train_py_default: 4, train_sh: 8}
+  crop_size: 256
+  length: "no epochs: --max_iters is a number of SAMPLES (240000 default, 320000 in train.sh); the dataset list is repeated to that many samples and one pass is made => about max_iters/batch_size optimizer steps (train.sh: 40000 steps)"
+  augmentation: "random_crop_new (pad to 256 with label 255, class-balance retry, cat_max_ratio .75), LR flip p.5, UD flip p.5, rot90 by 1-3 (always); no photometric aug, no scaling"
+  normalization: "ImageNet mean/std on 0..255 RGB (== the engine's 0..1 mean/std)"
+  precision: fp32 (no AMP, no gradient clipping)
+  data_layout: "<root>/A, <root>/B, <root>/label + a name list; make_data_loader accepts dataset names containing 'SYSU2', 'LEVIR-CD+' or 'LEVIR+' only ('SYSU' as passed by train.sh raises NotImplementedError) -- irrelevant here: cdbench never calls it"
+  validation: "every 500 iterations on the TEST split, batch 1, best checkpoint by Kappa (native model selection uses test data; NOT used by cdbench)"
+  test_time: "argmax of the 2 logits, full image, no TTA"
+  note: "cdbench standardised runs use configs/training/default_200epochs.yaml; the native recipe is recorded, applied only with --protocol native"
+notes: >-
+  READY (plumbing only: strict smoke + 2-batch real-data CLI checks on all four datasets; no accuracy reproduction, author checkpoints are Baidu-only).  Original architecture: frozen SAM2 Hiera-B+ trunk + 24 trainable adapters + 12 randomly
+  initialised VSSBlocks (Mamba) decoder with prompt-encoder mask prior and FD_FEM; 89.0 M parameters, ~20.3 M trainable.  Needs env cdbench-mamba
+  (selective_scan_cuda_oflex, mamba_ssm, hydra-core, omegaconf, yacs, fvcore, einops, timm, opencv); GPU only.  The SAM2 checkpoint is verified
+  by sha256 and never downloaded silently.  Upstream sam2 is imported privately from third_party/src_mamba/sam2_upstream (pinned);
+  two reviewed in-memory patches fix hard-coded paths and .cuda() calls (third_party/patches/README.md).  The author's trained checkpoints
+  (Baidu Pan only) are not available, so no published number is reproduced.  The decoder's per-forward CPU/OpenCV box extraction is
+  reproduced as-is (its result never reaches the output: only the whole-batch dense mask embedding is used) at a per-forward cost of one
+  GPU->CPU sync.  Multi-GPU DDP is not supported (3 decoder VSSBlocks are never called, so DDP would see unused parameters).  Input size must be
+  a multiple of 32; 256 is the native size.

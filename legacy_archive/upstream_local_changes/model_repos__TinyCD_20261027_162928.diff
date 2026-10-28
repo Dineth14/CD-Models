@@ -1,0 +1,11 @@
+diff --git a/dataset/dataset.py b/dataset/dataset.py
+index d3ffbd4..6ac77af 100644
+--- a/dataset/dataset.py
++++ b/dataset/dataset.py
+@@ -1,5 +1,5 @@
+ from typing import List, Tuple
+-from collections import Sized
++from collections.abc import Sized
+ from os.path import join
+ import albumentations as alb
+ from torchvision.transforms import Normalize

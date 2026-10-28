@@ -1,7 +1,7 @@
 name: change3d
 display_name: Change3D
 family: cnn
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: change3d
 output_kind: probs

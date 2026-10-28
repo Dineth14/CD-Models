@@ -1,0 +1,54 @@
+name: egenet
+display_name: EGENet
+family: transformer
+category: [edge_aware]
+status: READY
+adapter: cdbench.adapters.edge.egenet:EGENetAdapter
+environment: cdbench
+source:
+  url: https://github.com/Jnmz/EGENet-IG24
+  commit: 8164ea4f927260eb6b45bdd0e6fe9f896e7dc2a6
+  license: UNVERIFIED (no LICENSE file in the clone; README states none)
+  local_clone: third_party/src_edge/EGENet-IG24
+paper:
+  title: Edge-Guided Enhancement Network for Building Change Detection of Remote Sensing Images with a Hybrid CNN-Transformer Architecture
+  venue: UNVERIFIED (README says "IGARSS" and links https://ieeexplore.ieee.org/document/10640690; edition/year not stated in the README)
+  year: UNVERIFIED
+  verified: false
+edge_strategy: [auxiliary_edge_supervision, explicit_edge_feature_fusion]
+edge_target_type: "Canny(100,200) of the 0/255 binary change mask (upstream: pre-generated label_edge/ PNGs from data_preparation/edge.py), 1-px contour, {0,1}"
+edge_targets: {method: canny, canny_low: 100, canny_high: 200, kernel_size: 3, iterations: 1, dilate_edge: 0}
+auxiliary_boundary_head: true      # edge_classifier: Conv(4->2) on the two temporal edge maps; both output channels are trained against the same edge target
+boundary_loss: "weight_mse_loss: mean of squared error between sigmoid(edge_map) and the {0,1} edge target, weight 0.8 where target > prediction else 0.3; added to the semantic CE with weight 1"
+semantic_edge_fusion: "separate edge encoder (MLP on ResNet18 stage-1..4 features) + HFAB high-frequency blocks + edge transformer decoder; edge features concatenated with the semantic features of each date before |x1-x2| differencing and the classifier"
+edge_features_used_at_inference: true   # edge branch features feed the change prediction; the edge_map head output itself is used only for the loss
+publication_year: UNVERIFIED
+publication_venue: "IGARSS (per README; edition UNVERIFIED)"
+implementation_commit: 8164ea4f927260eb6b45bdd0e6fe9f896e7dc2a6
+supported_datasets: "LEVIR-CD (256x256 crops, folder LEVIR-CD-256) and WHU-CD (256x256, folder WHU256) per data_config.py / README; other WHU variants in data_config.py point to the author's private Windows paths"
+training_dependencies: [torch, torchvision, einops, timm, opencv]   # upstream requirements.txt pins torch 1.13.1, torchvision 0.14.1, einops 0.7.0, timm 0.9.16
+datasets: []
+# adapter flags
+pretrained_backbone: true     # ImageNet ResNet18 (pretrained/cache/resnet18-5c106cde.pth, sha256 5c106cde386e87d4033832f2996f5493238eda96ccf559d1d62760c4de0613f8); false = random init
+upstream_init: true           # apply upstream init_net -> init_weights('normal', 0.02), which also overwrites the ResNet18 weights (see report)
+renormalize_inputs: true      # engine feeds ImageNet-normalised images; the adapter converts them to upstream (x-0.5)/0.5 inside forward()
+native_protocol:
+  available: true
+  transcribed_from: "main_cd.py defaults, models/trainer.py, models/networks.py:get_scheduler, datasets/CD_dataset.py, datasets/data_utils.py"
+  epochs: 200
+  batch_size: 8
+  input_size: [256, 256]       # fixed: the HFAB blocks hard-code 256-px feature sizes (AvgPool2d(input_size))
+  optimizer: {name: adamw, lr: 1.0e-4, betas: [0.9, 0.999], weight_decay: 0.01}
+  scheduler: "LambdaLR linear decay, lr_epoch = lr0 * (1 - epoch / (max_epochs + 1)), stepped once per epoch (--lr_policy linear)"
+  loss: "cross_entropy(change_logits, gt) + weight_mse_loss(edge_gt, edge_map)   (--loss eas, multi_scale_train False)"
+  normalization: "mean=std=0.5 per channel"
+  augmentation_train: "hflip p.5, vflip p.5, random scale 1.0-1.2 + random crop to 256 (label pad 255 = ignore), Gaussian blur radius U(0,1), ColorJitter(0.3,0.3,0.3,0.3)"
+  model_selection: "best val mean-F1 over the 2 classes ('mf1'), threshold = argmax"
+  mixed_precision: none
+  note: "framework protocols are NOT created here (configs/training/original_protocols/ is outside this task); this block is documentation"
+notes: >
+  Upstream model and loss pieces imported untouched. Final prediction = change head out[-1] (2-ch logits -> output_kind logits2).
+  get_edge_logits = mean of the 2 edge_map channels (diagnostics only). Edge target built by the dataset from the augmented
+  mask (Canny 100/200) instead of upstream's pre-augmentation label_edge PNGs. Upstream init_net re-initialises the ResNet18
+  backbone after loading ImageNet weights, so pretrained_backbone has no effect with upstream_init=true. Input must be 256x256.
+  No LICENSE file; paper venue/year unverified.

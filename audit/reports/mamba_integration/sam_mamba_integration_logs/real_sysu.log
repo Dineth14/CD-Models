@@ -1,0 +1,28 @@
+[dispatch] model 'sam_mamba_hiera_base' requires env 'cdbench-mamba' (current: 'cdbench')
+=> merge config from /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/configs/vssm.yaml
+2026-10-28 12:18:09,524 INFO epoch 001/1 loss 1.8638 val_f1 0.2162 val_iou 0.1212 val_bf1 0.0339 thr 0.164 lr 1.00e-04 *best*
+=> merge config from /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/configs/vssm.yaml
+2026-10-28 12:18:16,651 INFO run finalised; removed ['/tmp/claude-3886/-marc-projects-hsi/cc242112-1016-4643-bd8c-35537c0a9939/scratchpad/exp_real/foundation/sam_mamba_hiera_base/sysu/run_20261028_121500/checkpoints/latest.pth']
+{
+  "run_id": "sam_mamba_hiera_base__sysu__run_20261028_121500",
+  "status": "completed",
+  "model": "sam_mamba_hiera_base",
+  "dataset": "sysu",
+  "dataset_protocol": "sysu_hf_mirror_12000_4000_4000",
+  "training_protocol": "standardized",
+  "seed": 42,
+  "epochs": 1,
+  "best_epoch": 1,
+  "params": 89020046,
+  "smoke": true,
+  "known_leakage": false,
+  "test": {
+    "precision": 0.2748677745858727,
+    "recall": 0.13086716433173126,
+    "f1": 0.17731362412213475,
+    "iou": 0.0972814777510666,
+    "oa": 0.7281942367553711,
+    "bf1": 0.03673491427522336,
+    "threshold": 0.164
+  }
+}

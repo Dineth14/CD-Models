@@ -1,0 +1,40 @@
+{
+  "protocol_id": "whu_official_1260_val20_690_512to256",
+  "root": "/marc-projects/hsi/Datasets/WHU-CD-official",
+  "split_source": "existing list files /marc-projects/hsi/Datasets/WHU-CD-official/list/{train,val,test}.txt",
+  "split_seed": null,
+  "counts": {
+    "train": 1008,
+    "val": 252,
+    "test": 690
+  },
+  "notes": "DERIVED from the official WHU-CD archive (https://gpcv.whu.edu.cn/data/building_dataset.html, file \"Building change detection dataset_add.zip\"; byte-identical to the Kaggle upload mdrifaturrahman33/whu-cd-datasetunmodified-from-website, checked by member name+size+CRC32). Official 512x512 tiles (resized to the 256x256 training size, bilinear images / nearest masks): 1260 train / 690 test (2012 = T1, 2016 = T2).  The archive has no change-label tiles: change labels were cropped from the official whole-area change_label rasters using a tile grid that was pixel-verified against the whole images (scripts/prepare_whu_official.py, PREPARE_REPORT.json). The official data has NO validation split: val = seeded 20% of the train tiles (seed 42), the user's chosen fraction. Tiles come from one contiguous area, so adjacent train/val tiles are spatially correlated (not a source-disjoint split). NOT comparable with the legacy 6096/762/762 protocol (config whu_legacy).",
+  "known_issues": [
+    "val tiles are a random subset of official train tiles from the same area: spatial autocorrelation between train and val is not controlled"
+  ],
+  "dataset": "whu",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": {
+      "0_255": 490,
+      "EMPTY": 518
+    },
+    "val": {
+      "EMPTY": 138,
+      "0_255": 114
+    },
+    "test": {
+      "0_255": 296,
+      "EMPTY": 394
+    }
+  },
+  "sha256": {
+    "train": "98657be3702762840e683cc21726b491f3a87c78ffe90c5e9406965c7d58796c",
+    "val": "d08a273d8a4538ff029674d965a03237646c93e7c953cbd4946f3f37d577797c",
+    "test": "149364fcf57896a5aec25ad393850cc14d9325762a6b2a643765e4d551847c05"
+  },
+  "manifest_hash": "fc825f8e560067f6ca51b46285275355793c8f8327947920b8c777535d158b40"
+}

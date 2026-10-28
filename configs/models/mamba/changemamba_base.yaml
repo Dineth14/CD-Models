@@ -1,15 +1,24 @@
-adapter: null
-environment: cdbench-mamba
-datasets: []
 name: changemamba_base
 display_name: ChangeMamba MambaBCD-Base
 family: mamba
-status: ENV_BLOCKED
+category: [mamba]
+status: READY
+adapter: cdbench.adapters.legacy:LegacyBridge
+legacy_name: changemamba
+legacy_overrides: {vmamba_variant: base}
+encoder_pretrained: model_repos/ChangeMamba/pretrained_weight/vssmbase_dp06_ckpt_epoch_241.pth   # ImageNet VMamba weights (Zenodo 14037770), read in place from the legacy checkout
+output_kind: logits2
+environment: cdbench-mamba
 source:
+  lock_entry: ChangeMamba
   url: https://github.com/ChenHongruixuan/ChangeMamba
   commit: 9ce9cec
   license: Apache-2.0
 paper:
+  title_as_stated_in_legacy_readme: ChangeMamba (IEEE TGRS 2024)
   verified: false
-notes: Variant of the pinned ChangeMamba source (VMamba-base backbone); needs mamba_ssm/selective-scan build in env cdbench-mamba; not
-  yet integrated. Legacy 'changemamba' entry is the Small variant.
+datasets: []
+native_protocol:
+  available: false
+  note: "not transcribed; upstream trains 50k iterations with an mmseg-style decode-head loss (legacy config); the standardized protocol uses 200 epochs"
+notes: "VMamba-Base encoder; needs selective_scan_cuda_oflex (env cdbench-mamba). Largest memory use."

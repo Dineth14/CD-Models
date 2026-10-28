@@ -9,7 +9,7 @@ builder:
   split_dirs: {train: train, val: val, test: test}
   t1_dir: A
   t2_dir: B
-  mask_dir: label
+  mask_dir: Mask    # `label` is a symlink into an unreadable home; Mask/ is the readable real dir
   mask_exts: [png]
   source_regex: '^(?P<source>.+)_y(?P<y>\d+)_x(?P<x>\d+)\.'
   known_issues:

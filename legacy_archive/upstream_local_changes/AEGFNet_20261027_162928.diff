@@ -1,0 +1,68 @@
+diff --git a/README.md b/README.md
+index b18517e..48b8e02 100644
+--- a/README.md
++++ b/README.md
+@@ -1,58 +1,8 @@
+-# AEGFNet
+-
+-This repository provides the code for the methods and experiments presented in our paper '**Adaptive Edge-Guided Fusion Network for Remote Sensing Image Change Detection**'.
+-
+-
+-![本地路径](network.png )
+-
+-
+-
+-
+-## Datasets
+-
+-Download the building change detection dataset. 
+-
+-- [SYSU]
+-- [WHU-CD](https://study.rsgis.whu.edu.cn/pages/download/)
+-- [LEVIR-CD](https://justchenhao.github.io/LEVIR/)
+-
+-Prepare datasets into following structure,
+-
+-```
+-├─train
+-    ├─A
+-    ├─B
+-    ├─label
+-├─val
+-    ├─A
+-    ├─B
+-    ├─label
+-├─test
+-    ├─A
+-    ├─B
+-    ├─label
+-```
+-
+-In the following experiments, each image in the dataset is pre-cropped into multiple image patches of size 256 × 256.
+-
+-
+-## Preparation
+-
+-* Install dependencies using
+-```
+-pip install -r requirements.txt
+-```
+-
+-
+-## Train
+-
+-* Change the root address in the train section to your dataset address, for example: root = 'D:\dataset\LEVIR-CD'.
+-
+-* Run main_train.py to start training. 
+-
+-* Run eval_cd.py to start testing. 
+-
+-
++# SEIFNet
+ 
++Y. Huang, X. Li, Z. Du, and H. Shen, “Spatiotemporal Enhancement and Interlevel Fusion Network for Remote Sensing Images Change Detection,” IEEE Transactions on Geoscience and Remote Sensing, vol. 61, 2024.
+ 
++Abstract:
++Remote sensing (RS) images change detection (CD) plays a crucial role in monitoring surface dynamic. However, current deep learning (DL)-based CD methods still suffer from pseudo changes and scale variations due to inadequate exploration of temporal differences and under-utilization of multiscale features. Based on the aforementioned considerations, a spatiotemporal enhancement and interlevel fusion network (SEIFNet) is proposed to improve the ability of feature representation for changing objects. Firstly, the multilevel feature maps are acquired from Siamese hierarchical backbone. To highlight the disparity in the same location at different times, the spatiotemporal difference enhancement modules (ST-DEM) are introduced to capture global and local information from bitemporal feature maps at each level. Coordinate attention and cascaded convolutions are adopted in subtraction and connection branches, respectively. Then, an adaptive context fusion module (ACFM) is designed to integrate interlevel features under the guidance of different semantic information, constituting a progressive decoder. Additionally, a plain refinement module and a concise summation-based prediction head are employed to enhance the boundary details and internal integrity of CD results. The experimental results validate the superiority of our lightweight network over 8 state-of-the-art (SOTA) methods on LEVIR-CD, SYSU-CD and WHU-CD datasets, both in accuracy and efficiency. Also, the effects of different types of backbones and differential enhancement modules are discussed in the ablation experiments in details.
+ 
++![Fig1](https://github.com/lixinghua5540/SEIFNet/assets/75232301/3149f35a-4cca-4111-b03f-17492bf82cef)

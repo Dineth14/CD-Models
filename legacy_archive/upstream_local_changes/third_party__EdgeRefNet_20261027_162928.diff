@@ -1,0 +1,186 @@
+diff --git a/custom_models/BIT.py b/custom_models/BIT.py
+index 2fae5ec..9097af5 100644
+--- a/custom_models/BIT.py
++++ b/custom_models/BIT.py
+@@ -4,8 +4,8 @@ from torch.nn import init
+ import torch.nn.functional as F
+ from torch.optim import lr_scheduler
+ from einops import rearrange
+-import models
+-from models.help_funcs import Transformer, TransformerDecoder, TwoLayerConv2d
++import custom_models
++from custom_models.help_funcs import Transformer, TransformerDecoder, TwoLayerConv2d
+ 
+ class ResNet(torch.nn.Module):
+     def __init__(self, input_nc, output_nc,
+@@ -225,4 +225,4 @@ class BIT(ResNet):
+             x = self.sigmoid(x)
+         output = []
+         output.append(x)
+-        return output
+\ No newline at end of file
++        return output
+diff --git a/custom_models/ChangeFormer.py b/custom_models/ChangeFormer.py
+index 99ed1df..a8dfc0f 100644
+--- a/custom_models/ChangeFormer.py
++++ b/custom_models/ChangeFormer.py
+@@ -3,8 +3,8 @@ import torch.nn as nn
+ import torch.nn.functional
+ import torch.nn.functional as F
+ from functools import partial
+-from models.ChangeFormerBaseNetworks import *
+-from models.help_funcs import TwoLayerConv2d
++from custom_models.ChangeFormerBaseNetworks import *
++from custom_models.help_funcs import TwoLayerConv2d
+ import torch.nn.functional as F
+ 
+ import timm
+@@ -1684,4 +1684,4 @@ class ChangeFormerV6(nn.Module):
+         # save_to_mat(x1, x2, fx1, fx2, cp, "ChangeFormerV4")
+ 
+         # exit()
+-        return cp
+\ No newline at end of file
++        return cp
+diff --git a/custom_models/EGCTNet.py b/custom_models/EGCTNet.py
+index cebb14d..04057df 100644
+--- a/custom_models/EGCTNet.py
++++ b/custom_models/EGCTNet.py
+@@ -1,8 +1,8 @@
+ import torch.nn.functional
+ from functools import partial
+ from torchvision import models
+-from models.TransformerBaseNetworks import *
+-from models.base_model import ASPP_v1, OverlapPatchEmbed, EdgeAddSementic, SementicAddEdge, BilinearUp, Block, EdgeFusion
++from custom_models.TransformerBaseNetworks import *
++from custom_models.base_model import ASPP_v1, OverlapPatchEmbed, EdgeAddSementic, SementicAddEdge, BilinearUp, Block, EdgeFusion
+ import torch.nn.functional as F
+ from timm.models.layers import trunc_normal_
+ import math
+@@ -409,4 +409,4 @@ class EGCTNet(nn.Module):
+         [fx1, fx2] = [self.FE_IMD(x1), self.FE_IMD(x2)]
+ 
+         cp = self.CD_ED(fx1, fx2)
+-        return cp
+\ No newline at end of file
++        return cp
+diff --git a/custom_models/attention_block.py b/custom_models/attention_block.py
+index 4158150..b85498b 100644
+--- a/custom_models/attention_block.py
++++ b/custom_models/attention_block.py
+@@ -1,4 +1,4 @@
+- import math
++import math
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as function
+diff --git a/custom_models/base_model.py b/custom_models/base_model.py
+index b9aa6d1..b6cbafa 100644
+--- a/custom_models/base_model.py
++++ b/custom_models/base_model.py
+@@ -1,5 +1,5 @@
+- import torch.nn.functional
+-from models.TransformerBaseNetworks import *
++import torch.nn.functional
++from custom_models.TransformerBaseNetworks import *
+ from timm.models.layers import DropPath, to_2tuple, trunc_normal_
+ import math
+ 
+@@ -301,4 +301,4 @@ class EdgeFusion(nn.Module):
+         x1 = self.conv1(x)
+         y1 = self.conv1(y)
+ 
+-        return self.conv_out(x + x1 + y + y1)
+\ No newline at end of file
++        return self.conv_out(x + x1 + y + y1)
+diff --git a/custom_models/networks.py b/custom_models/networks.py
+index 7422621..56346cb 100644
+--- a/custom_models/networks.py
++++ b/custom_models/networks.py
+@@ -133,9 +133,19 @@ def init_net(net, init_type='normal', init_gain=0.02, gpu_ids=[]):
+     return net
+ 
+ 
+-def define_G(args, init_type='normal', init_gain=0.02, gpu_ids=[]):
+-
+-    elif args.net_G == 'BIT':
++def define_G(args, init_type='normal', init_gain=0.02, gpu_ids=[]):
++    # The published repository omitted this first branch, leaving the file
++    # syntactically invalid.  The constructor values are taken verbatim from
++    # the repository's own feature-visualization example.
++    if args.net_G == 'EdgeRefNet':
++        net = BASE_Transformer(
++            d_model=None, nhead=None, num_encoder_layers=None,
++            dim_feedforward=None, dropout=None,
++            input_nc=3, output_nc=2, token_len=4, resnet_stages_num=4,
++            with_pos='learned', enc_depth=1, dec_depth=8,
++            decoder_dim_head=8,
++        )
++    elif args.net_G == 'BIT':
+         net = BIT(input_nc=3, output_nc=2, token_len=4, resnet_stages_num=4,
+                   with_pos='learned', enc_depth=1, dec_depth=8, decoder_dim_head=8)
+ 
+@@ -166,9 +176,14 @@ class ResNet(torch.nn.Module):
+         """
+         super(ResNet, self).__init__()
+         expand = 1
+-        if backbone == 'resnet18':
+-            self.resnet = models.resnet18(pretrained=True,
+-                                          replace_stride_with_dilation=[False, False, False])
++        if backbone == 'resnet18':
++            self.resnet = models.resnet18(pretrained=True,
++                                          replace_stride_with_dilation=[False, False, False])
++            # EdgeRefNet's published edge encoder and HFAB sizes require the
++            # layer-3 feature to remain 32x32 for a 256x256 input.  The upload
++            # omitted the corresponding stride adjustment.
++            self.resnet.layer3[0].conv1.stride = (1, 1)
++            self.resnet.layer3[0].downsample[0].stride = (1, 1)
+         elif backbone == 'resnet34':
+             self.resnet = models.resnet34(pretrained=True,
+                                           replace_stride_with_dilation=[False, True, True])
+@@ -284,13 +299,14 @@ class BASE_Transformer(ResNet):
+             reduction=32
+         )
+         
+-        self.transformer = Transformer(
+-            dim=dim,  
+-            depth=enc_depth,  
+-            heads=8,  
+-            dim_head=64,  
+-            mlp_dim=mlp_dim,  
+-        )
++        self.transformer = Transformer(
++            dim=dim,  
++            depth=enc_depth,  
++            heads=8,  
++            dim_head=64,  
++            mlp_dim=mlp_dim,
++            dropout=0,
++        )
+         self.token_len = token_len
+         self.conv_a = nn.Conv2d(32, self.token_len, kernel_size=1,
+                                 padding=0, bias=False)
+@@ -450,8 +466,6 @@ class BASE_Transformer(ResNet):
+         # Final concatenation
+         x1 = torch.cat([x1, x_edge1], dim=1)  # [8,64,128,128]
+         x2 = torch.cat([x2, x_edge2], dim=1)
+-        print(f"x1 shape: {x1.shape}")
+-        print(f"x2 shape: {x2.shape}")
+         
+         # Feature differencing
+         x = torch.abs(x1 - x2)
+@@ -459,7 +473,6 @@ class BASE_Transformer(ResNet):
+         x = self.downsample(x)
+         x = self.final_upsample(x)
+         
+-        print(f"x shape: {x.shape}")
+         # Classification
+         change_map = self.classifier(x)
+         if self.output_sigmoid:
+@@ -473,4 +486,4 @@ if __name__ == '__main__':
+     b = torch.ones(8, 3, 256, 256)
+     c = BASE_Transformer(input_nc=3, output_nc=2, token_len=4, resnet_stages_num=4,
+                          with_pos='learned')
+-    c(a, b)
+\ No newline at end of file
++    c(a, b)

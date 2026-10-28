@@ -1,15 +1,51 @@
-adapter: null
-environment: cdbench-mamba
-datasets: []
 name: cd_lamba
 display_name: CD-Lamba
 family: mamba
-status: SOURCE_UNVERIFIED
+category: [mamba]
+status: READY          # promoted to READY only by scripts/apply_smoke_status.py from a passing smoke JSON
+adapter: cdbench.adapters.cdlamba:CDLambaAdapter
+environment: cdbench-mamba
 source:
   url: https://github.com/xwmaxwma/rschange
-  candidate_head: a3bc6ffc99d74c7a6a92a69f9471af2293dbff2a
-  license: UNVERIFIED
+  commit: a3bc6ffc99d74c7a6a92a69f9471af2293dbff2a
+  clone_dir: third_party/src_mamba/rschange      # untouched clone, detached HEAD
+  license: UNVERIFIED (no LICENSE file in the repository at the pinned commit)
+  upstream_files: [configs/cdlamba.py, rscd/models/backbones/cdlamba.py, rscd/models/backbones/cdloma.py, rscd/models/backbones/seaformer_vmanba.py, rscd/models/decoderheads/detector.py, rscd/losses/loss_func.py, rscd/losses/build_loss.py]
 paper:
+  title: "CD-Lamba: Boosting Remote Sensing Change Detection via a Cross-Temporal Locally Adaptive State Space Model"
+  title_note: title confirmed against the arXiv API record for 2501.15455 (2026-10-28); venue/year (JSTARS 2025) rest on the upstream README only, journal record not checked
+  venue: JSTARS
+  year: 2025
   verified: false
-notes: User-supplied repo exists (HEAD resolved 2026-10-27) but has not been cloned, read, pinned or architecture-verified; repo name
-  'rschange' may host several methods - the BCD CD-Lamba variant must be identified. No adapter yet.
+# SeaFormer-L ImageNet-1K classification weights (79.9% top-1).  Upstream loads them from a relative path that is not in the repo
+# (rscd/models/backbones/review_pretrain/SeaFormer_L_cls_79.9.pth.tar).  Source: official SeaFormer repo README
+# (fudan-zvg/SeaFormer, seaformer-cls/README.md) Google-Drive link id 1FYyCHV1deCs02ims2Y-NybAMlo_a5o2p.  Set null for random init.
+encoder_pretrained: pretrained/cache/cd_lamba/SeaFormer_L_cls_79.9.pth.tar
+eval_noise_seed: 0                   # eval-mode forwards use a fixed RNG seed (upstream SS2D draws Gumbel noise at inference too); null = unseeded upstream behaviour
+arch:
+  channels: [64, 128, 192, 256]      # configs/cdlamba.py model_config.backbone.channels; decoder in_channel = sum = 640
+loss_config:                         # configs/cdlamba.py loss_config (myLoss)
+  loss_name: [FocalLoss, dice_loss]
+  loss_weight: [0.5, 0.5]
+  FocalLoss: {gamma: 0, alpha: null}
+  dice_loss: {eps: 1.0e-07}
+datasets: []
+native_protocol:
+  available: true
+  config: configs/training/original_protocols/cd_lamba.yaml
+  transcribed_from: configs/cdlamba.py + configs/_base_/{LEVIRCD,DSIFN,WHUCD,SYSUCD,CLCD}_config.py (+ train.py) at the pinned commit
+  epochs: 200
+  optimizer: {name: SGD, lr: 0.01, momentum: 0.9, weight_decay: 0.0005, nesterov: false, param_groups: single}
+  scheduler: {name: Poly, power: 0.9, max_epoch: 200, stepped: per_epoch}
+  batch_size: {levir: 8, whu: 8, sysu: 8, dsifn: 4, clcd: 4}
+  augmentation: "random horizontal flip p=0.5, random vertical flip p=0.5 (LEVIR additionally RandomSizeAndCrop 256); no photometric aug"
+  normalization: albumentations Normalize() defaults == ImageNet mean/std on 0..255
+  loss: "0.5 * FocalLoss(gamma=0, alpha=None) + 0.5 * dice_loss(eps=1e-7)   (CE-equivalent + soft dice on 2-class softmax)"
+  prediction: argmax over 2 classes (== p(change) > 0.5)
+  precision: fp32 (Lightning precision='16-mixed' is commented out upstream)
+  checkpoint_selection: "upstream saves top-3 by val_change_f1 AND top-3 by test_change_f1 (test-set monitoring on every val epoch); the benchmark uses validation F1 only"
+notes: >-
+  CD-Lamba = SeaFormer-L Siamese encoder + 20 cross-temporal locally-adaptive SS2D (Mamba) blocks + light MLP head.  The VMamba/VSSM
+  name that appears in the task brief does not apply: the encoder is SeaFormer-L (ImageNet cls weights), the Mamba part is
+  rscd/models/backbones/cdloma.py:SS2D.  Needs env cdbench-mamba (selective_scan_cuda_oflex, triton, mmcv-lite, mmengine, fvcore,
+  timm, einops, scipy).  GPU-only.  Input size must be divisible by 32.

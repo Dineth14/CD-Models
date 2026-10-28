@@ -1,0 +1,2 @@
+[dispatch] model 'sam_mamba_hiera_base' requires env 'cdbench-mamba' (current: 'cdbench')
+error: FileNotFoundError: /marc-projects/hsi/cd-models/datasets/manifests/whu/whu_official_1260_val20_690_512to256/split_manifest.json missing; run 'cdbench datasets prepare' first

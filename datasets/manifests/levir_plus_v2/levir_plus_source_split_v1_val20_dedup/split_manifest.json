@@ -1,0 +1,41 @@
+{
+  "protocol_id": "levir_plus_source_split_v1_val20_dedup",
+  "root": "/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val",
+  "split_source": "derived: official train partitioned by source id (seed 42, val_fraction 0.2); official test held out",
+  "split_seed": 42,
+  "counts": {
+    "train": 8176,
+    "val": 2016,
+    "test": 5568
+  },
+  "notes": "DERIVED protocol (cdbench, not an official split): official train source pairs are partitioned by source id (seeded) into train/val so no source image contributes patches to both; the official test pairs stay held out.  Results are NOT comparable with legacy test-as-val numbers.",
+  "known_issues": [
+    "train/val exact-duplicate resolution (move_to_train): 4 validation sample(s) shared T1 or T2 bytes with a train sample; 16 moved/removed in total (whole source images when move_to_train) (val/train_560_y0000_x0000, val/train_560_y0000_x0256, val/train_560_y0000_x0512, val/train_560_y0000_x0768, val/train_560_y0256_x0000, val/train_560_y0256_x0256, val/train_560_y0256_x0512, val/train_560_y0256_x0768, val/train_560_y0512_x0000, val/train_560_y0512_x0256 ...); moved to train; test untouched",
+    "dataset mixes mask encodings 0_1 and 0_255 across files; encoding is recorded per row in the manifest"
+  ],
+  "dataset": "levir_plus_v2",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": {
+      "0_255": 3607,
+      "0_1": 4569
+    },
+    "val": {
+      "0_255": 931,
+      "0_1": 1085
+    },
+    "test": {
+      "0_1": 3516,
+      "0_255": 2052
+    }
+  },
+  "sha256": {
+    "train": "1ed1d8e2c21a9a9f0e1da81d45d4506eaf7f80097b16f454ee9cd2d49540baf2",
+    "val": "0782f9257146938562eaf5452179f4d890d4aba5687d9fa663f01d7e4596b215",
+    "test": "9f88d6fa3a00ff3f100f349c070be9fdb33904ec2e96dfc99e5b7af6e255cc6b"
+  },
+  "manifest_hash": "01fc2730cde057ccb33e0d516109cdadc8be7cc52a12fea6ae95098eec955baf"
+}

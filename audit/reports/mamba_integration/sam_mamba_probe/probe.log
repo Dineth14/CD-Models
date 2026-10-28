@@ -1,0 +1,20 @@
+=> merge config from /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/configs/vssm.yaml
+cfg VSSM: [2, 2, 15, 2] 128 1 v3noz ln v3 v2 0.6 NUM_CLASSES 1000
+[probe] UNPATCHED CDMain fails: AssertionError GlobalHydra is not initialized, use @hydra.main() or call one of the hydra initialization methods first
+[probe] CDMain requested cfg='F:\\lyt\\SamCD-main\\SamCD-main\\sam2_configs\\sam2_hiera_b+.yaml' ckpt='F:\\lyt\\SamCD-main\\SamCD-main\\sam2_hiera_base_plus.pt'
+built in 3.7s
+params total 89.02M trainable 20.34M
+top-level children: [('encoder_sam', 69.3244), ('decoder', 19.695388), ('main_clf', 0.000258)]
+VSSM instances: 0  VSSBlock instances: 12
+Hiera blocks: 24
+[probe] CDMain requested cfg='F:\\lyt\\SamCD-main\\SamCD-main\\sam2_configs\\sam2_hiera_b+.yaml' ckpt='F:\\lyt\\SamCD-main\\SamCD-main\\sam2_hiera_base_plus.pt'
+bogus pretrained path accepted silently => kwarg unused
+fwd (1, 3, 256, 256) -> (1, 2, 256, 256) torch.float32 peakMB 522
+fwd (2, 3, 256, 256) -> (2, 2, 256, 256) torch.float32 peakMB 692
+fwd (1, 3, 512, 512) -> (1, 2, 512, 512) torch.float32 peakMB 1025
+train step ok loss 1.182579755783081 peakMB 2959
+encoder trunk params requires_grad: Counter({('trunk', False): 298, ('adapter', True): 96})
+state_dict tensors 963 keys sample ['encoder_sam.pos_embed', 'encoder_sam.pos_embed_window', 'encoder_sam.patch_embed.proj.weight'] ['decoder.prompt_encoder.no_mask_embed.weight', 'main_clf.weight', 'main_clf.bias']
+sam2 ckpt total keys 612 trunk keys 298
+trunk tensors in ckpt 298 identical in built CDMain.encoder_sam: 298 mismatch 0 []
+adapter-only keys in model: 96

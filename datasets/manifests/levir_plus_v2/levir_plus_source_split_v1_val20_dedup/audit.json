@@ -1,0 +1,49 @@
+{
+  "protocol_id": "levir_plus_source_split_v1_val20_dedup",
+  "manifest_hash": "01fc2730cde057ccb33e0d516109cdadc8be7cc52a12fea6ae95098eec955baf",
+  "root": "/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val",
+  "splits": {
+    "train": {
+      "count": 8176,
+      "scanned": 8176,
+      "image_sizes_WxH": {
+        "256x256": 8176
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 3607,
+      "error_examples": []
+    },
+    "val": {
+      "count": 2016,
+      "scanned": 2016,
+      "image_sizes_WxH": {
+        "256x256": 2016
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 931,
+      "error_examples": []
+    },
+    "test": {
+      "count": 5568,
+      "scanned": 5568,
+      "image_sizes_WxH": {
+        "256x256": 5568
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 2052,
+      "error_examples": []
+    }
+  },
+  "problems": [],
+  "warnings": [
+    "documented: train/val exact-duplicate resolution (move_to_train): 4 validation sample(s) shared T1 or T2 bytes with a train sample; 16 moved/removed in total (whole source images when move_to_train) (val/train_560_y0000_x0000, val/train_560_y0000_x0256, val/train_560_y0000_x0512, val/train_560_y0000_x0768, val/train_560_y0256_x0000, val/train_560_y0256_x0256, val/train_560_y0256_x0512, val/train_560_y0256_x0768, val/train_560_y0512_x0000, val/train_560_y0512_x0256 ...); moved to train; test untouched",
+    "documented: dataset mixes mask encodings 0_1 and 0_255 across files; encoding is recorded per row in the manifest"
+  ],
+  "full_scan": true,
+  "leakage": [],
+  "status": "WARN",
+  "seconds": 1409.8
+}

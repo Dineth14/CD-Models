@@ -1,0 +1,221 @@
+[1/5] scanning /marc-projects/hsi/CD-Models (read-only, symlinks not followed)
+      50000 entries
+      100000 entries
+      150000 entries
+      200000 entries
+      250000 entries
+      300000 entries
+      350000 entries
+      400000 entries
+      450000 entries
+      500000 entries
+      550000 entries
+      600000 entries
+      650000 entries
+      700000 entries
+      709445 entries; git repos: 27; unreadable dirs: 0
+[2/5] hashing important artifacts
+      hashed 2000/13075 (0s)
+      hashed 4000/13075 (1s)
+      hashed 6000/13075 (1s)
+      hashed 8000/13075 (2s)
+      hashed 10000/13075 (3s)
+      hashed 12000/13075 (3s)
+[3/5] analysing duplicates, symlinks, external dependencies
+[4/5] writing migration_manifest.csv and executing
+[5/5] summary
+{
+ "entries": 709445,
+ "total_bytes": 75357412460,
+ "by_type": {
+  "checkpoint": {
+   "count": 439,
+   "bytes": 69209895203
+  },
+  "doc": {
+   "count": 134,
+   "bytes": 1125440
+  },
+  "image": {
+   "count": 377654,
+   "bytes": 5483098174
+  },
+  "log": {
+   "count": 234,
+   "bytes": 63705939
+  },
+  "other": {
+   "count": 357,
+   "bytes": 469417387
+  },
+  "result_metric": {
+   "count": 9650,
+   "bytes": 102839299
+  },
+  "source_or_config": {
+   "count": 2614,
+   "bytes": 25705030
+  },
+  "symlink": {
+   "count": 318344,
+   "bytes": 0
+  },
+  "tensorboard": {
+   "count": 19,
+   "bytes": 1625988
+  }
+ },
+ "duplicate_groups": 139,
+ "duplicate_files": 322,
+ "symlinks": 318344,
+ "manifest_rows": 709445,
+ "verification_counts": {
+  "verified_alias_size": 302632,
+  "verified_in_place": 406584,
+  "verified_sha256": 229
+ },
+ "actions": {
+  "alias_dirs": [
+   "/marc-projects/hsi/cd-models/results/historical/_external/AEGFNet/vis/AEGFNet_DSIFN",
+   "/marc-projects/hsi/cd-models/results/historical/_external/AEGFNet/vis/AEGFNet_LEVIRPlus",
+   "/marc-projects/hsi/cd-models/results/historical/_external/AEGFNet/vis/AEGFNet_SYSU-CD",
+   "/marc-projects/hsi/cd-models/results/historical/_external/AEGFNet/vis/AEGFNet_WHU-CD",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BIT_CD/vis/CD_base_transformer_pos_s4_dd8_WildFireS2_b8_lr0.01_train_val_200_linear",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/WildFireS2-train-bifa_260531_233406",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/WildFireS2-train-bifa_260629_023047",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/WildFireS2-train-bifa_260629_023445",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/dsifn_cd-train-bifa_260629_120958",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/dsifn_cd-train-bifa_260629_154510",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/dsifn_cd-train-bifa_260629_154750",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/dsifn_cd-train-bifa_260629_202445",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/levir_cd_test_as_val-train-bifa_260629_122148",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/levir_cd_test_as_val-train-bifa_260629_155011",
+   "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/pretrain",
+   "/marc-projects/hsi/cd-models/results/historical/_external/CDMamba/experiments/dsifn_cd-train-cdmamba_260712_211259",
+   "/marc-projects/hsi/cd-models/results/historical/_external/ChangeFormer/vis/CD_ChangeFormerV6_WildFireS2_b8_lr6e-5_train_val_200_linear",
+   "/marc-projects/hsi/cd-models/results/historical/_external/ChangeFormer/vis/CD_base_transformer_pos_s4_dd8_LEVIR_b8_lr0.01_train_test_200_linear",
+   "/marc-projects/hsi/cd-models/results/historical/_external/EGRCNN/preds/dsifn",
+   "/marc-projects/hsi/cd-models/results/historical/_external/EGRCNN/preds/levir_plus",
+   "/marc-projects/hsi/cd-models/results/historical/_external/EGRCNN/preds/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/_external/EGRCNN/preds/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/_results_misc/qualitative_figures",
+   "/marc-projects/hsi/cd-models/results/historical/bifa/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/bifa/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/bifa/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/bifa/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/bit_cd/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/bit_cd/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/bit_cd/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/bit_cd/levir_val_as_test",
+   "/marc-projects/hsi/cd-models/results/historical/bit_cd/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/bit_cd/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/bit_cd/wildfire_s2",
+   "/marc-projects/hsi/cd-models/results/historical/cdmamba/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/cdmamba/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/cdmamba/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/cdmamba/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/cdmamba/wildfire_s2",
+   "/marc-projects/hsi/cd-models/results/historical/cgnet/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/cgnet/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/cgnet/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/cgnet/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/cgnet/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/change3d/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/change3d/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/change3d/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/changeformer/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/changeformer/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/changeformer/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/changeformer/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/changeformer/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/changeformer/wildfire_s2",
+   "/marc-projects/hsi/cd-models/results/historical/changemamba/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/changemamba/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/changemamba/levir_val_as_test",
+   "/marc-projects/hsi/cd-models/results/historical/changemamba/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/changemamba/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/changemamba/wildfire_s2",
+   "/marc-projects/hsi/cd-models/results/historical/changet3_full/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/dsamnet/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/dsamnet/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/dsamnet/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/dsamnet/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/dsamnet/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/dsifn/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/dsifn/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/dsifn/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/edgerefnet/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/edgerefnet/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/egpnet/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/egpnet/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/egpnet/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/elgcnet/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_ef/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_ef/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_ef/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/fc_ef/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_ef/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_ef/wildfire_s2",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/wildfire_s2",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/wildfire_s2",
+   "/marc-projects/hsi/cd-models/results/historical/hanet/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/hanet/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/hanet/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/ifnet/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/ifnet/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/ifnet/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/ifnet/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/ifnet/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/ifnet/wildfire_s2",
+   "/marc-projects/hsi/cd-models/results/historical/mambarefine_cd/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/mambarefine_cd/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/mambarefine_cd/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/mambarefine_cd/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/mercon",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/paper_figures",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/strips",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/wildfire_s2_six_model_comparison_20260914",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/levir_val_as_test",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/whu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/rsm_cd/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/schanger/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/schanger/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/schanger/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/siam_nestedunet/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/siam_nestedunet/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/siam_nestedunet/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/stanet/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/stanet/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/stanet/levir_cd_test_as_val",
+   "/marc-projects/hsi/cd-models/results/historical/stanet/sysu_cd",
+   "/marc-projects/hsi/cd-models/results/historical/tinycd/dsifn_cd",
+   "/marc-projects/hsi/cd-models/results/historical/tinycd/kate_cd",
+   "/marc-projects/hsi/cd-models/results/historical/tinycd/levir_cd",
+   "/marc-projects/hsi/cd-models/results/historical/tinycd/whu_cd"
+  ],
+  "copied": 229,
+  "collisions": [],
+  "verify_fail": [],
+  "git_bundle": {
+   "path": "/marc-projects/hsi/cd-models/legacy_archive/CD-Models_20261027_162928.bundle",
+   "sha256": "65e69782d54e325790d3fc0980290990126eff4f36e6bd4afda943c6cfa527df",
+   "verify_ok": true
+  }
+ }
+}

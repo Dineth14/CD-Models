@@ -1,7 +1,7 @@
 name: siam_nestedunet
 display_name: Siam-NestedUNet (SNUNet-CD)
 family: cnn
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: siam_nestedunet
 output_kind: logits2

@@ -45,7 +45,18 @@ def collect_runs(root: Path | None = None) -> list[dict]:
                 hist_peak = max(vals) if vals else None
         except Exception:
             pass
+        cats, year, mech, status = [run_dir.parents[2].name], NA, NA, NA
+        try:   # registry metadata (categories / edge mechanism / status); runs of unregistered models still list
+            from cdbench.registry import get_spec
+            sp = get_spec(s["model"])
+            cats, status = sp.categories, sp.status
+            year = str(sp.raw.get("publication_year", NA))
+            m = sp.raw.get("edge_strategy")
+            mech = ",".join(m) if isinstance(m, list) else (m or NA)
+        except Exception:
+            pass
         rows.append({
+            "categories": ",".join(cats), "year": year, "edge_mechanism": mech, "model_status": status,
             "run_id": s["run_id"], "model": s["model"], "family": run_dir.parents[2].name, "dataset": s["dataset"],
             "dataset_protocol": s["dataset_protocol"], "training_protocol": s["training_protocol"],
             "bf1_protocol": man.get("training_protocol", {}).get("bf1_protocol", "BF1_EUCLID_TOL2_GLOBAL_V1"),
@@ -76,12 +87,13 @@ def aggregate(rows: list[dict]) -> list[dict]:
     return out
 
 
-def build_leaderboard(rows: list[dict], *, dataset: str | None = None, sort: str = "f1") -> dict[tuple, list[dict]]:
+def build_leaderboard(rows: list[dict], *, dataset: str | None = None, sort: str = "f1", category: str | None = None) -> dict[tuple, list[dict]]:
     """-> {(dataset, dataset_protocol, training_protocol, bf1_protocol): ranked rows}"""
     if sort not in SORT_KEYS:
         raise ValueError(f"--sort must be one of {sorted(SORT_KEYS)}")
     key, desc = SORT_KEYS[sort]
-    agg = [r for r in aggregate(rows) if dataset in (None, r["dataset"])]
+    agg = [r for r in aggregate(rows) if dataset in (None, r["dataset"])
+           and (category is None or category in str(r.get("categories", r["family"])).split(","))]
     tables = defaultdict(list)
     for r in agg:
         tables[(r["dataset"], r["dataset_protocol"], r["training_protocol"], r["bf1_protocol"])].append(r)
@@ -141,3 +153,38 @@ def export_latex(tables: dict[tuple, list[dict]]) -> str:
             out.append(f"{r['model'].replace('_', chr(92) + '_')} & {r['family']} & {vals} \\\\")
         out.append("\\hline\n\\end{tabular}\n")
     return "\n".join(out)
+
+
+EDGE_COLUMNS = ["model", "year", "family", "edge_mechanism", "dataset", "dataset_protocol", "training_protocol", "bf1_protocol",
+                "f1", "iou", "precision", "recall", "oa", "bf1", "params", "gflops", "fps", "n_seeds", "seeds", "checkpoint", "model_status"]
+
+
+def export_category(rows: list[dict], category: str, out_csv: Path, out_tex: Path, out_md: Path) -> int:
+    """Write <category> leaderboard CSV/LaTeX and a markdown comparison.  Only completed, non-smoke runs (collect_runs)
+    appear; literature numbers are never imported here (keep them in a separate, labelled reference table)."""
+    tables = build_leaderboard(rows, category=category)
+    flat = [dict(r) for t in tables.values() for r in t]
+    for p in (out_csv, out_tex, out_md):
+        p.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_csv, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=EDGE_COLUMNS, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(flat)
+    out_tex.write_text(export_latex(tables) if tables else f"% no completed {category} runs\n")
+    md = [f"# {category} comparison", "",
+          "Generated from completed, non-smoke runs only. Groups differ by dataset / dataset protocol / training protocol / BF1 protocol and are never mixed. "
+          "Single-seed rows carry no variance estimate: differences between them are not evidence that one model is better.", ""]
+    if not tables:
+        md.append(f"_No completed {category} runs yet._")
+    for (ds, dproto, tproto, bproto), rs in tables.items():
+        md += [f"## {ds} — `{dproto}` / {tproto} / {bproto}", "",
+               "| # | model | year | edge mechanism | seeds | F1 | IoU | P | R | OA | BF1 | params | GFLOPs | FPS |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for i, r in enumerate(rs, 1):
+            def pm(k):
+                sd = r.get(f"{k}_std", NA)
+                return _fmt(r[k]) + (f" ± {_fmt(sd)}" if isinstance(sd, float) else "")
+            md.append(f"| {i} | {r['model']} | {r['year']} | {r['edge_mechanism']} | {r['seeds']} | {pm('f1')} | {pm('iou')} | {pm('precision')} | "
+                      f"{pm('recall')} | {pm('oa')} | {pm('bf1')} | {_fmt(r['params'], 0) if isinstance(r['params'], (int, float)) else NA} | {_fmt(r['gflops'], 2)} | {_fmt(r['fps'], 1)} |")
+        md.append("")
+    out_md.write_text("\n".join(md) + "\n")
+    return len(flat)

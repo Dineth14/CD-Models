@@ -1,0 +1,13 @@
+{
+ "model": "changeformer_t3recipe",
+ "device": "cuda:0",
+ "steps": {
+  "instantiate": {
+   "ok": false,
+   "error": "PermissionError: [Errno 13] Permission denied: '/new-home/buddhiw/VIT3-CD Oshadha'",
+   "tb": "rge3/envs/cdbench/lib/python3.10/contextlib.py\", line 135, in __enter__\n    return next(self.gen)\n  File \"/marc-projects/hsi/CD-Models/utils/model_adapters.py\", line 929, in changet3_import_context\n    if not CHANGET3_REPO.exists():\n  File \"/marc-home/dinethp/miniforge3/envs/cdbench/lib/python3.10/pathlib.py\", line 1290, in exists\n    self.stat()\n  File \"/marc-home/dinethp/miniforge3/envs/cdbench/lib/python3.10/pathlib.py\", line 1097, in stat\n    return self._accessor.stat(self, follow_symlinks=follow_symlinks)\nPermissionError: [Errno 13] Permission denied: '/new-home/buddhiw/VIT3-CD Oshadha'\n"
+  }
+ },
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "all_ok": false
+}

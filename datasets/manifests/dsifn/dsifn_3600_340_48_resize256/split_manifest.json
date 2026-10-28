@@ -1,0 +1,39 @@
+{
+  "protocol_id": "dsifn_3600_340_48_resize256",
+  "root": "/marc-projects/hsi/Datasets/DSIFN-CD",
+  "split_source": "existing list files /marc-projects/hsi/Datasets/DSIFN-CD/list/{train,val,test}.txt",
+  "split_seed": null,
+  "counts": {
+    "train": 3600,
+    "val": 340,
+    "test": 48
+  },
+  "notes": "Counts follow the historical ORBIT-style DSIFN protocol (3600 train / 340 val / 48 test). Train/val masks are 0/255 PNG, test masks are float32 0/1 TIFF at native 512x512; the framework resizes whole images (bilinear) and masks (nearest) to input_size.  Other DSIFN-CD distributions (e.g. 256x256 patches, different counts) are separate protocols.",
+  "known_issues": [
+    "65 validation samples have a T2 image and mask byte-identical to a training sample (T1 differs); verified with sha256 over train/val. Test split has no duplicates. Kept as-is by user decision; train with --allow-known-leakage. Validation F1/threshold selection may be slightly optimistic.",
+    "dataset mixes mask encodings 0_1 and 0_255 across files; encoding is recorded per row in the manifest"
+  ],
+  "dataset": "dsifn",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": {
+      "0_255": 1,
+      "0_1": 3599
+    },
+    "val": {
+      "0_1": 340
+    },
+    "test": {
+      "0_1": 48
+    }
+  },
+  "sha256": {
+    "train": "938e076fec43409c69bf166bba630e9576dfa3deba50e053f858127434cb9e41",
+    "val": "2b3ce6b6cbdde9ba83d197dd12f6794994f6c29b7dc2d99a06a7f10d5617a46d",
+    "test": "225880cfba1221b2e3393a0fbf1d108e1fe545bad58a3bfd8652f8dbeb5c8d0a"
+  },
+  "manifest_hash": "6760cc03a0b2ff86d4046457b41a712a9655252647571dd53ea1d4c938e54aa7"
+}

@@ -3,7 +3,7 @@ display_name: DSIFN-CD
 protocol_id: dsifn_3600_340_48_resize256
 root: ${CDBENCH_DATA_DSIFN:-/marc-projects/hsi/Datasets/DSIFN-CD}
 input_size: [256, 256]
-known_leakage: false
+known_leakage: true    # documented: 65 of 340 val samples share T2 bytes and mask with a train sample (test clean); kept by user decision 2026-10-28
 builder:
   kind: list_files            # <root>/list/{split}.txt, one image name per line
   split_dirs: {train: train, val: val, test: test}
@@ -11,6 +11,8 @@ builder:
   t2_dir: B
   mask_dir: label
   mask_exts: [png, tif, tiff]
+  known_issues:
+    - "65 validation samples have a T2 image and mask byte-identical to a training sample (T1 differs); verified with sha256 over train/val. Test split has no duplicates. Kept as-is by user decision; train with --allow-known-leakage. Validation F1/threshold selection may be slightly optimistic."
   protocol_notes: >
     Counts follow the historical ORBIT-style DSIFN protocol (3600 train / 340 val / 48 test).
     Train/val masks are 0/255 PNG, test masks are float32 0/1 TIFF at native 512x512; the

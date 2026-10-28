@@ -180,3 +180,37 @@ def test_different_dataset_protocols_never_share_a_table(synthetic):
                  params=1, gflops="N/A", fps="N/A", peak_mem_mb="N/A", train_seconds="N/A", known_leakage=False,
                  checkpoint="", path="", run_id=p) for p in ("p1", "p2")]
     assert len(build_leaderboard(rows)) == 2
+
+
+def test_category_leaderboard_filters_and_writes_artifacts(synthetic, tmp_path):
+    dcfg, ms, exp = synthetic
+    from cdbench.adapters.reference import TinyEdgeSiameseAdapter
+    from cdbench.reporting.leaderboard import build_leaderboard, collect_runs, export_category
+    execute_run(make_cfg(dcfg, epochs=1), TinySiameseAdapter(), family="test", device="cpu", experiments=exp)
+    cfg = make_cfg(dcfg, epochs=1)
+    cfg["model"] = {"name": "tiny_edge_siamese", "width": 4, "edge_targets": {"method": "morph_gradient"}}
+    execute_run(cfg, TinyEdgeSiameseAdapter({"width": 4}), family="test", device="cpu", experiments=exp)
+    rows = collect_runs(exp)
+    assert {r["model"] for r in rows} == {"tiny_siamese", "tiny_edge_siamese"}
+    assert all(r["categories"] == "test" for r in rows) and build_leaderboard(rows, category="edge_aware") == {}
+    n = export_category(rows, "edge_aware", tmp_path / "e.csv", tmp_path / "e.tex", tmp_path / "e.md")
+    assert n == 0 and "No completed edge_aware runs yet" in (tmp_path / "e.md").read_text()   # nothing imported / fabricated
+    n = export_category(rows, "test", tmp_path / "t.csv", tmp_path / "t.tex", tmp_path / "t.md")
+    assert n == 2 and "tiny_edge_siamese" in (tmp_path / "t.csv").read_text()
+
+
+def test_qualitative_figures_are_reproducible_and_follow_the_colour_convention(synthetic, tmp_path):
+    import numpy as np
+    from cdbench.reporting.figures import GREEN, RED, BLUE, YELLOW, DARK, boundary_map, error_map, make_figures
+    p = np.array([[1, 1, 0, 0]] * 4, bool); g = np.array([[0, 1, 1, 0]] * 4, bool)
+    e = error_map(p, g)
+    assert tuple(e[0, 0]) == RED and tuple(e[0, 1]) == GREEN and tuple(e[0, 2]) == BLUE and tuple(e[0, 3]) == DARK
+    assert tuple(boundary_map(g, g)[1, 1]) == YELLOW
+    dcfg, ms, exp = synthetic
+    for seed in (1, 2):
+        execute_run(make_cfg(dcfg, epochs=1, seed=seed), TinySiameseAdapter(), family="test", device="cpu", experiments=exp)
+    runs = [str(d) for d in sorted(exp.glob("*/*/*/run_*"))]
+    a = make_figures(runs, tmp_path / "a", per_category=1, seed=7, device="cpu")
+    b = make_figures(runs, tmp_path / "b", per_category=1, seed=7, device="cpu")
+    assert a["selection"] == b["selection"] and a["figures"] and all(__import__("pathlib").Path(f).exists() for f in a["figures"])
+    assert (tmp_path / "a" / "selection.json").exists() and "empty_predictions" in a["selection"]

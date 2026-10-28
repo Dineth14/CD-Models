@@ -1,0 +1,38 @@
+meta 36.18912315368652
+=> merge config from /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/configs/vssm.yaml
+build1 373.1681206226349
+         4403116 function calls (4282807 primitive calls) in 336.937 seconds
+
+   Ordered by: cumulative time
+   List reduced from 11689 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.006    0.006  336.979  336.979 /marc-projects/hsi/cd-models/src/cdbench/adapters/sam_mamba.py:415(build_model)
+  5454/48    0.043    0.000  320.659    6.680 <frozen importlib._bootstrap>:1022(_find_and_load)
+  2226/12    0.028    0.000  320.656   26.721 <frozen importlib._bootstrap>:987(_find_and_load_unlocked)
+  2105/20    0.019    0.000  320.379   16.019 <frozen importlib._bootstrap_external>:877(exec_module)
+  2139/12    0.028    0.000  320.160   26.680 <frozen importlib._bootstrap>:664(_load_unlocked)
+  2797/27    0.007    0.000  317.815   11.771 <frozen importlib._bootstrap>:233(_call_with_frames_removed)
+  3940/20    0.339    0.000  316.734   15.837 {built-in method builtins.exec}
+  3290/45    0.003    0.000  313.788    6.973 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/importlib/__init__.py:108(import_module)
+  3291/45    0.002    0.000  313.787    6.973 <frozen importlib._bootstrap>:1038(_gcd_import)
+   623/46    0.006    0.000  284.869    6.193 {built-in method builtins.__import__}
+        1    0.000    0.000  265.800  265.800 /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/__init__.py:1(<module>)
+        1    0.000    0.000  264.206  264.206 /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:1(<module>)
+11961/9581    0.023    0.000  258.291    0.027 <frozen importlib._bootstrap>:1053(_handle_fromlist)
+        1    0.000    0.000  229.420  229.420 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/timm/__init__.py:1(<module>)
+        1    0.001    0.001  210.404  210.404 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/timm/layers/__init__.py:1(<module>)
+     2105    0.073    0.000  210.265    0.100 <frozen importlib._bootstrap_external>:950(get_code)
+     2125    0.029    0.000  209.250    0.098 <frozen importlib._bootstrap_external>:1070(get_data)
+        1    0.000    0.000  207.175  207.175 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/timm/layers/_fx.py:1(<module>)
+        1    0.000    0.000  207.059  207.059 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/torchvision/__init__.py:1(<module>)
+        1    0.000    0.000  200.917  200.917 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/torchvision/models/__init__.py:1(<module>)
+        1    0.000    0.000  195.792  195.792 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/torchvision/models/convnext.py:1(<module>)
+        1    0.000    0.000  195.368  195.368 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/torchvision/ops/__init__.py:1(<module>)
+        1    0.000    0.000  170.708  170.708 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/torchvision/ops/poolers.py:1(<module>)
+        1    0.000    0.000  170.644  170.644 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/torchvision/ops/roi_align.py:1(<module>)
+        1    0.000    0.000  170.220  170.220 /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/torch/_dynamo/__init__.py:1(<module>)
+
+
+=> merge config from /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/configs/vssm.yaml
+build2 14.582369089126587

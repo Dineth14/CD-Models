@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import json
 import sys
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 from cdbench.configuration.loader import load_yaml, resolve_run_config
@@ -60,6 +63,15 @@ def plan_benchmark(spec_cfg: dict) -> tuple[list[dict], list[dict]]:
     return runnable, skipped
 
 
+def _env_python(env_name: str):
+    """Interpreter of a sibling conda env when it differs from the current one, else None."""
+    prefix = Path(sys.prefix)
+    if not env_name or prefix.parent.name != "envs" or prefix.name == env_name:
+        return None
+    cand = prefix.parent / env_name / "bin" / "python"
+    return cand if cand.exists() else None
+
+
 def run_benchmark(config_path: Path, *, dry_run: bool, device: str) -> None:
     spec_cfg = load_yaml(config_path)
     runnable, skipped = plan_benchmark(spec_cfg)
@@ -76,8 +88,18 @@ def run_benchmark(config_path: Path, *, dry_run: bool, device: str) -> None:
     for e in runnable:
         key = f"{e['model']}/{e['dataset']}/{e['seed']}"
         try:
-            s = execute_run(e["cfg"], build_adapter(e["cfg"]), family=e["family"], device=spec_cfg.get("device", device))
-            status["runs"][key] = {"status": "completed", "run_id": s["run_id"]}
+            env_py = _env_python(e["environment"])
+            if env_py is not None:    # model needs another conda env: run the same training through the CLI there
+                t = e["cfg"]["training"]
+                cmd = [str(env_py), "-m", "cdbench.cli", "train", "--model", e["model"], "--dataset", e["dataset"],
+                       "--seed", str(e["seed"]), "--epochs", str(e["epochs"]), "--device", spec_cfg.get("device", device)]
+                rc = subprocess.call(cmd, env=dict(os.environ, CDBENCH_NO_DISPATCH="1"))
+                if rc:
+                    raise RuntimeError(f"train subprocess in env {e['environment']} exited with {rc}")
+                status["runs"][key] = {"status": "completed (subprocess)", "env": e["environment"]}
+            else:
+                s = execute_run(e["cfg"], build_adapter(e["cfg"]), family=e["family"], device=spec_cfg.get("device", device))
+                status["runs"][key] = {"status": "completed", "run_id": s["run_id"]}
         except Exception as ex:  # keep going; failures are recorded, never turned into result rows
             status["runs"][key] = {"status": "failed", "error": f"{type(ex).__name__}: {ex}"}
             print(f"  FAILED {key}: {ex}", file=sys.stderr)

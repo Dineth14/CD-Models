@@ -1,0 +1,51 @@
+test 1334
+test 2667
+test 4000
+train 1715
+train 3430
+train 5144
+train 6858
+train 8572
+train 10286
+train 12000
+val 1334
+val 2667
+val 4000
+{
+  "samples_per_split": {
+    "test": 4000,
+    "train": 12000,
+    "val": 4000
+  },
+  "comparison": {
+    "compared": 21994,
+    "identical": 0,
+    "different": [
+      "train/A/00000.png",
+      "train/B/00000.png",
+      "train/A/00001.png",
+      "train/B/00001.png",
+      "train/A/00002.png",
+      "train/B/00002.png",
+      "train/A/00003.png",
+      "train/B/00003.png",
+      "train/A/00004.png",
+      "train/B/00004.png",
+      "train/A/00005.png",
+      "train/B/00005.png",
+      "train/A/00006.png",
+      "train/B/00006.png",
+      "train/A/00007.png",
+      "train/B/00007.png",
+      "train/A/00008.png",
+      "train/B/00008.png",
+      "train/A/00009.png",
+      "train/B/00009.png"
+    ],
+    "missing_in_existing": 26006,
+    "unreadable_split": [
+      "train",
+      "val"
+    ]
+  }
+}

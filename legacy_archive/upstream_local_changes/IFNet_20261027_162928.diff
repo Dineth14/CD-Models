@@ -1,0 +1,9 @@
+diff --git a/pytorch version/loss.py b/pytorch version/loss.py
+index a8323eb..0fe102d 100644
+--- a/pytorch version/loss.py	
++++ b/pytorch version/loss.py	
+@@ -1,3 +1,4 @@
++import torch
+ import torch.nn as nn
+ 
+ def cd_loss(input,target):

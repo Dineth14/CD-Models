@@ -1,0 +1,1243 @@
+{
+  "legacy_root": "/marc-projects/hsi/CD-Models",
+  "scanned_at": "20261027_162928",
+  "entries": 709445,
+  "total_bytes": 75357412460,
+  "by_type": {
+    "checkpoint": {
+      "count": 439,
+      "bytes": 69209895203
+    },
+    "doc": {
+      "count": 134,
+      "bytes": 1125440
+    },
+    "image": {
+      "count": 377654,
+      "bytes": 5483098174
+    },
+    "log": {
+      "count": 234,
+      "bytes": 63705939
+    },
+    "other": {
+      "count": 357,
+      "bytes": 469417387
+    },
+    "result_metric": {
+      "count": 9650,
+      "bytes": 102839299
+    },
+    "source_or_config": {
+      "count": 2614,
+      "bytes": 25705030
+    },
+    "symlink": {
+      "count": 318344,
+      "bytes": 0
+    },
+    "tensorboard": {
+      "count": 19,
+      "bytes": 1625988
+    }
+  },
+  "git_repos": [
+    {
+      "path": ".",
+      "remote": "git@github-dineth14:Dineth14/CD-Models.git",
+      "commit": "70846977346f36a401b4e75797afd7fae59f0877",
+      "branch": "changet3-unification",
+      "dirty_files": 74
+    },
+    {
+      "path": "third_party/EdgeRefNet",
+      "remote": "https://github.com/Wafaa-Hima/EdgeRefNet",
+      "commit": "ba6f872fd077dccb6e53418d9e88c65839b4ded4",
+      "branch": "main",
+      "dirty_files": 6
+    },
+    {
+      "path": "third_party/EGPNet",
+      "remote": "https://github.com/Lvkyky/EGPNet",
+      "commit": "5f5392e9d5fa60d4df2487c794da8f8484f5f43c",
+      "branch": "main",
+      "dirty_files": 0
+    },
+    {
+      "path": "model_repos/open-cd",
+      "remote": "https://github.com/likyoo/open-cd.git",
+      "commit": "790a1972b538baaaffd4c3022a4d9afaa3f861e5",
+      "branch": "main",
+      "dirty_files": 0
+    },
+    {
+      "path": "model_repos/fully_convolutional_change_detection",
+      "remote": "https://github.com/rcdaudt/fully_convolutional_change_detection.git",
+      "commit": "4dd83231f25319a7ebb16cbfa9912541ceabac9a",
+      "branch": "master",
+      "dirty_files": 0
+    },
+    {
+      "path": "model_repos/elgcnet",
+      "remote": "https://github.com/techmn/elgcnet.git",
+      "commit": "9cf7522adf924de4114979eb4e23e34104ff52f4",
+      "branch": "main",
+      "dirty_files": 1
+    },
+    {
+      "path": "model_repos/Tiny_model_4_CD",
+      "remote": "https://github.com/AndreaCodegoni/Tiny_model_4_CD.git",
+      "commit": "1696827ffb7473c448591aaaa4434d4d4934a1ba",
+      "branch": "main",
+      "dirty_files": 2
+    },
+    {
+      "path": "model_repos/TinyCD",
+      "remote": "https://github.com/AndreaCodegoni/Tiny_model_4_CD.git",
+      "commit": "1696827ffb7473c448591aaaa4434d4d4934a1ba",
+      "branch": "main",
+      "dirty_files": 1
+    },
+    {
+      "path": "model_repos/HANet-CD",
+      "remote": "https://github.com/ChengxiHAN/HANet-CD.git",
+      "commit": "a0b2cfbf67d5b937ab9b69bb09ee1397d96e9df6",
+      "branch": "main",
+      "dirty_files": 11
+    },
+    {
+      "path": "model_repos/DSAMNet",
+      "remote": "https://github.com/liumency/DSAMNet.git",
+      "commit": "165a0613b2e35b265378ac76832043e63b99a856",
+      "branch": "main",
+      "dirty_files": 1
+    },
+    {
+      "path": "model_repos/ChangeMamba",
+      "remote": "https://github.com/ChenHongruixuan/ChangeMamba.git",
+      "commit": "9ce9cec13f9ea14bc0ad91f071577ec9b3a97983",
+      "branch": "master",
+      "dirty_files": 3
+    },
+    {
+      "path": "model_repos/CGNet-CD",
+      "remote": "https://github.com/ChengxiHAN/CGNet-CD.git",
+      "commit": "7db98be52a9a1f61d7f3ca025947dbdf19b16505",
+      "branch": "main",
+      "dirty_files": 22
+    },
+    {
+      "path": "Siam-NestedUNet",
+      "remote": "https://github.com/likyoo/Siam-NestedUNet",
+      "commit": "aed3f1833f3d9d3eccba8c894fd097f358b5329e",
+      "branch": "master",
+      "dirty_files": 4
+    },
+    {
+      "path": "STANet",
+      "remote": "https://github.com/justchenhao/STANet",
+      "commit": "6152d72f55df00a43d341580970be7a58c6b0cd5",
+      "branch": "master",
+      "dirty_files": 6
+    },
+    {
+      "path": "SChanger",
+      "remote": "https://github.com/zhouziyu-cn/SChanger",
+      "commit": "bc016f5d3994791a142cf4e7ae3d7e344e66fff0",
+      "branch": "main",
+      "dirty_files": 1
+    },
+    {
+      "path": "RSM-CD",
+      "remote": "https://github.com/NJU-LHRS/Official_Remote_Sensing_Mamba",
+      "commit": "997866cbfff74f43bf44fdf350999716f62c23c7",
+      "branch": "main",
+      "dirty_files": 19
+    },
+    {
+      "path": "IFNet",
+      "remote": "https://github.com/GeoZcx/A-deeply-supervised-image-fusion-network-for-change-detection-in-remote-sensing-images",
+      "commit": "0ddad933493ab85875d09d6b2c92e2bd37b3b68e",
+      "branch": "master",
+      "dirty_files": 1
+    },
+    {
+      "path": "EGRCNN",
+      "remote": "https://github.com/luting-hnu/EGRCNN.git",
+      "commit": "b5eac99167423e04c12d479c01fc89f6a546f5ce",
+      "branch": "main",
+      "dirty_files": 5
+    },
+    {
+      "path": "DMSHNet",
+      "remote": "https://github.com/ahlpc/DMSHNet.git",
+      "commit": "1cb28bcd3642ba2d6f431ccc6badd74607765da1",
+      "branch": "main",
+      "dirty_files": 0
+    },
+    {
+      "path": "ChangeFormer",
+      "remote": "https://github.com/wgcban/ChangeFormer",
+      "commit": "afd1b7ed640aa265a2c730de958416ae7356a2f9",
+      "branch": "main",
+      "dirty_files": 17
+    },
+    {
+      "path": "Change3D",
+      "remote": "https://github.com/zhuduowang/Change3D",
+      "commit": "2f51deae1b23f444b4ed5e5262d8884769c0d46f",
+      "branch": "master",
+      "dirty_files": 27
+    },
+    {
+      "path": "CDMamba",
+      "remote": "https://github.com/zmoka-zht/CDMamba",
+      "commit": "bc07c72cee78bfe51f7ae39c84faded8f349537c",
+      "branch": "main",
+      "dirty_files": 59
+    },
+    {
+      "path": "BiFA",
+      "remote": "https://github.com/zmoka-zht/BiFA",
+      "commit": "4b439a449f27d51555273d4d5b8ac36b5befa40d",
+      "branch": "main",
+      "dirty_files": 60
+    },
+    {
+      "path": "BSCNet",
+      "remote": "https://github.com/IVIPLab/BSCNet.git",
+      "commit": "9f3b25e572c6ca7acaff54361a90b72220aad4f5",
+      "branch": "main",
+      "dirty_files": 748
+    },
+    {
+      "path": "BIT_CD",
+      "remote": "https://github.com/justchenhao/BIT_CD",
+      "commit": "adcd7aea6f234586ffffdd4e9959404f96271711",
+      "branch": "master",
+      "dirty_files": 9
+    },
+    {
+      "path": "AERNet",
+      "remote": "https://github.com/zjd1836/AERNet.git",
+      "commit": "31615d3a03dfe48ea44616211368222b152acbc7",
+      "branch": "main",
+      "dirty_files": 0
+    },
+    {
+      "path": "AEGFNet",
+      "remote": "https://github.com/HyperSystemAndImageProc/AEGFNet",
+      "commit": "3fbdbe173b8ef55a1f185d68f018c14ccfefd8b3",
+      "branch": "main",
+      "dirty_files": 1
+    }
+  ],
+  "unreadable_dirs": [],
+  "symlinks": 318344,
+  "external_symlinks": [
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00001.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00001.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00003.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00003.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00004.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00004.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00005.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00005.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00006.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00006.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00010.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00010.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00011.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00011.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00013.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00013.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00014.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00014.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00015.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00015.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00016.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00016.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00017.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00017.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00019.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00019.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00020.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00020.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00022.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00022.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00026.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00026.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00028.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00028.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00030.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00030.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00031.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00031.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00033.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00033.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00034.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00034.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00035.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00035.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00037.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00037.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00038.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00038.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00039.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00039.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00042.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00042.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00043.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00043.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00044.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00044.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00045.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00045.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00046.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00046.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00047.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00047.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00048.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00048.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00049.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00049.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00052.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00052.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00053.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00053.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00054.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00054.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00055.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00055.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00059.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00059.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00061.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00061.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00062.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00062.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00064.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00064.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00065.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00065.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00066.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00066.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00067.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00067.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00069.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00069.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00070.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00070.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00073.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00073.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00074.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00074.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00075.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00075.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00077.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00077.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00078.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00078.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00079.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00079.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00080.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00080.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00081.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00081.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00082.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00082.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00083.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00083.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00085.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00085.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00086.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00086.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00087.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00087.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00091.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00091.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00092.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00092.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00095.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00095.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00096.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00096.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00097.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00097.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00100.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00100.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00101.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00101.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00102.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00102.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00103.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00103.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00104.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00104.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00105.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00105.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00106.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00106.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00107.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00107.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00108.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00108.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00111.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00111.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00112.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00112.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00113.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00113.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00114.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00114.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00115.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00115.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00117.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00117.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00118.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00118.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00120.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00120.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00121.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00121.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00122.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00122.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00123.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00123.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00124.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00124.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00125.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00125.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00126.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00126.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00127.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00127.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00128.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00128.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00129.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00129.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00130.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00130.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00132.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00132.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00133.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00133.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00134.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00134.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00135.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00135.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00136.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00136.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00137.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00137.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00138.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00138.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00140.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00140.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00142.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00142.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00144.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00144.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00146.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00146.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00147.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00147.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00148.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00148.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00149.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00149.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00150.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00150.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00151.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00151.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00154.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00154.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00155.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00155.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00158.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00158.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00159.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00159.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00160.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00160.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00161.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00161.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00162.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00162.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00163.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00163.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00164.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00164.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00166.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00166.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00167.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00167.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00169.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00169.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00170.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00170.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00171.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00171.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00172.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00172.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00173.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00173.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00176.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00176.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00177.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00177.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00178.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00178.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00179.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00179.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00180.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00180.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00181.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00181.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00182.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00182.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00183.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00183.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00185.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00185.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00186.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00186.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00189.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00189.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00192.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00192.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00193.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00193.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00196.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00196.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00198.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00198.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00199.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00199.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00200.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00200.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00201.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00201.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00202.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00202.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00205.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00205.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T2/train__00206.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/B/00206.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00001.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00001.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00003.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00003.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00004.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00004.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00005.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00005.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00006.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00006.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00010.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00010.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00011.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00011.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00013.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00013.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00014.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00014.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00015.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00015.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00016.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00016.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00017.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00017.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00019.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00019.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00020.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00020.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00022.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00022.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00026.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00026.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00028.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00028.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00030.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00030.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00031.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00031.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00033.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00033.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00034.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00034.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00035.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00035.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00037.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00037.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00038.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00038.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00039.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00039.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00042.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00042.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00043.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00043.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00044.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00044.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00045.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00045.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00046.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00046.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00047.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00047.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00048.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00048.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00049.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00049.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00052.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00052.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00053.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00053.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00054.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00054.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00055.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00055.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00059.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00059.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00061.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00061.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00062.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00062.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00064.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00064.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00065.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00065.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00066.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00066.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00067.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00067.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00069.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00069.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00070.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00070.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00073.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00073.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00074.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00074.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00075.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00075.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00077.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00077.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00078.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00078.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00079.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00079.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00080.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00080.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00081.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00081.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00082.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00082.png"
+    ],
+    [
+      "generated_dataset_views/wildfire_s2/changemamba/train/T1/train__00083.png",
+      "/new-home/buddhiw/Datasets/WildFireS2/train/A/00083.png"
+    ]
+  ],
+  "duplicate_groups": 139,
+  "duplicate_files": 322,
+  "duplicate_bytes_redundant": 5198810462,
+  "files_with_hardcoded_buddhiw_paths": {
+    "configs/qualitative/wildfire_s2_six_model.yaml": 24,
+    "render_all_zooms.py": 17,
+    "generate_all_grids.sh": 13,
+    "batch_dump_masks.sh": 10,
+    "configs/local_dataset_cache.yaml": 10,
+    "find_sysu.py": 5,
+    "tools/generate_wildfire_s2_qualitative.py": 4,
+    "generated_configs/dsifn_cd__hanet_metadata.json": 4,
+    "generated_configs/levir_cd__hanet_metadata.json": 4,
+    "generated_configs/levir_cd_test_as_val__hanet_metadata.json": 4,
+    "generated_configs/whu_cd__hanet_metadata.json": 4,
+    "generated_configs/wildfire_s2__hanet_metadata.json": 4,
+    "render_zoomed_regions.py": 3,
+    "generated_configs/dsifn_cd__bifa.json": 3,
+    "generated_configs/dsifn_cd__cdmamba.json": 3,
+    "generated_configs/dsifn_cd__changer_opencd.py": 3,
+    "generated_configs/kate_cd__bifa.json": 3,
+    "generated_configs/kate_cd__cdmamba.json": 3,
+    "generated_configs/levir_cd__bifa.json": 3,
+    "generated_configs/levir_cd__cdmamba.json": 3,
+    "generated_configs/levir_cd__changer_opencd.py": 3,
+    "generated_configs/levir_cd_test_as_val__bifa.json": 3,
+    "generated_configs/levir_cd_test_as_val__cdmamba.json": 3,
+    "generated_configs/levir_cd_test_as_val__changer_opencd.py": 3,
+    "generated_configs/sysu_cd__bifa.json": 3,
+    "generated_configs/sysu_cd__cdmamba.json": 3,
+    "generated_configs/whu_cd__bifa.json": 3,
+    "generated_configs/whu_cd__cdmamba.json": 3,
+    "bf1_diagnosis/s3b_infer.py": 3,
+    "bf1_diagnosis/s4_analyze.py": 3,
+    ".claude/settings.local.json": 3,
+    "utils/model_adapters.py": 2,
+    "tools/cache_edge_datasets.sh": 2,
+    "tools/run_edge_model_queue.sh": 2,
+    "tools/run_remaining_sweep_gpu0.sh": 2,
+    "tools/wait_and_profile_edge_models.sh": 2,
+    "bf1_diagnosis/common.py": 2,
+    "bf1_diagnosis/run_rest.sh": 2,
+    "bf1_diagnosis/s5_figures.py": 2,
+    "bf1_diagnosis/s6_orbit_style.py": 2,
+    "EGRCNN_native256/train_egrcnn_native256.py": 2,
+    "EGRCNN_native256/seed20_smoke/split.json": 2,
+    "EGRCNN_native256/seed20/split.json": 2,
+    "tools/migrate_datasets_to_local.py": 1,
+    "bf1_diagnosis/env.sh": 1,
+    "bf1_diagnosis/s2_integrity.py": 1,
+    "bf1_diagnosis/s3_sanity.py": 1,
+    "EGRCNN_native256/check_setup.py": 1
+  },
+  "hash_errors": [],
+  "actions": {
+    "alias_dirs": [
+      "/marc-projects/hsi/cd-models/results/historical/_external/AEGFNet/vis/AEGFNet_DSIFN",
+      "/marc-projects/hsi/cd-models/results/historical/_external/AEGFNet/vis/AEGFNet_LEVIRPlus",
+      "/marc-projects/hsi/cd-models/results/historical/_external/AEGFNet/vis/AEGFNet_SYSU-CD",
+      "/marc-projects/hsi/cd-models/results/historical/_external/AEGFNet/vis/AEGFNet_WHU-CD",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BIT_CD/vis/CD_base_transformer_pos_s4_dd8_WildFireS2_b8_lr0.01_train_val_200_linear",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/WildFireS2-train-bifa_260531_233406",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/WildFireS2-train-bifa_260629_023047",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/WildFireS2-train-bifa_260629_023445",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/dsifn_cd-train-bifa_260629_120958",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/dsifn_cd-train-bifa_260629_154510",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/dsifn_cd-train-bifa_260629_154750",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/dsifn_cd-train-bifa_260629_202445",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/levir_cd_test_as_val-train-bifa_260629_122148",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/levir_cd_test_as_val-train-bifa_260629_155011",
+      "/marc-projects/hsi/cd-models/results/historical/_external/BiFA/experiments/pretrain",
+      "/marc-projects/hsi/cd-models/results/historical/_external/CDMamba/experiments/dsifn_cd-train-cdmamba_260712_211259",
+      "/marc-projects/hsi/cd-models/results/historical/_external/ChangeFormer/vis/CD_ChangeFormerV6_WildFireS2_b8_lr6e-5_train_val_200_linear",
+      "/marc-projects/hsi/cd-models/results/historical/_external/ChangeFormer/vis/CD_base_transformer_pos_s4_dd8_LEVIR_b8_lr0.01_train_test_200_linear",
+      "/marc-projects/hsi/cd-models/results/historical/_external/EGRCNN/preds/dsifn",
+      "/marc-projects/hsi/cd-models/results/historical/_external/EGRCNN/preds/levir_plus",
+      "/marc-projects/hsi/cd-models/results/historical/_external/EGRCNN/preds/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/_external/EGRCNN/preds/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/_results_misc/qualitative_figures",
+      "/marc-projects/hsi/cd-models/results/historical/bifa/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/bifa/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/bifa/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/bifa/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/bit_cd/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/bit_cd/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/bit_cd/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/bit_cd/levir_val_as_test",
+      "/marc-projects/hsi/cd-models/results/historical/bit_cd/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/bit_cd/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/bit_cd/wildfire_s2",
+      "/marc-projects/hsi/cd-models/results/historical/cdmamba/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/cdmamba/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/cdmamba/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/cdmamba/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/cdmamba/wildfire_s2",
+      "/marc-projects/hsi/cd-models/results/historical/cgnet/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/cgnet/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/cgnet/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/cgnet/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/cgnet/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/change3d/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/change3d/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/change3d/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/changeformer/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/changeformer/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/changeformer/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/changeformer/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/changeformer/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/changeformer/wildfire_s2",
+      "/marc-projects/hsi/cd-models/results/historical/changemamba/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/changemamba/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/changemamba/levir_val_as_test",
+      "/marc-projects/hsi/cd-models/results/historical/changemamba/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/changemamba/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/changemamba/wildfire_s2",
+      "/marc-projects/hsi/cd-models/results/historical/changet3_full/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/dsamnet/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/dsamnet/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/dsamnet/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/dsamnet/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/dsamnet/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/dsifn/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/dsifn/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/dsifn/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/edgerefnet/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/edgerefnet/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/egpnet/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/egpnet/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/egpnet/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/elgcnet/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_ef/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_ef/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_ef/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/fc_ef/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_ef/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_ef/wildfire_s2",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_conc/wildfire_s2",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/fc_siam_diff/wildfire_s2",
+      "/marc-projects/hsi/cd-models/results/historical/hanet/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/hanet/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/hanet/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/ifnet/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/ifnet/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/ifnet/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/ifnet/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/ifnet/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/ifnet/wildfire_s2",
+      "/marc-projects/hsi/cd-models/results/historical/mambarefine_cd/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/mambarefine_cd/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/mambarefine_cd/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/mambarefine_cd/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/mercon",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/paper_figures",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/strips",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_figures/wildfire_s2_six_model_comparison_20260914",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/levir_val_as_test",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/qualitative_samples/whu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/rsm_cd/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/schanger/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/schanger/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/schanger/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/siam_nestedunet/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/siam_nestedunet/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/siam_nestedunet/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/stanet/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/stanet/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/stanet/levir_cd_test_as_val",
+      "/marc-projects/hsi/cd-models/results/historical/stanet/sysu_cd",
+      "/marc-projects/hsi/cd-models/results/historical/tinycd/dsifn_cd",
+      "/marc-projects/hsi/cd-models/results/historical/tinycd/kate_cd",
+      "/marc-projects/hsi/cd-models/results/historical/tinycd/levir_cd",
+      "/marc-projects/hsi/cd-models/results/historical/tinycd/whu_cd"
+    ],
+    "copied": 229,
+    "collisions": [],
+    "verify_fail": [],
+    "git_bundle": {
+      "path": "/marc-projects/hsi/cd-models/legacy_archive/CD-Models_20261027_162928.bundle",
+      "sha256": "65e69782d54e325790d3fc0980290990126eff4f36e6bd4afda943c6cfa527df",
+      "verify_ok": true
+    }
+  },
+  "manifest_rows": 709445,
+  "verification_counts": {
+    "verified_alias_size": 302632,
+    "verified_in_place": 406584,
+    "verified_sha256": 229
+  }
+}

@@ -1,0 +1,161 @@
+diff --git a/data_config.py b/data_config.py
+index ba0a4f1..d4c27bd 100644
+--- a/data_config.py
++++ b/data_config.py
+@@ -1,3 +1,5 @@
++import os
++
+ 
+ class DataConfig:
+     data_name = ""
+@@ -9,8 +11,16 @@ class DataConfig:
+             self.root_dir = 'path to the root of LEVIR-CD dataset'
+         elif data_name == 'quick_start':
+             self.root_dir = './samples/'
++        elif data_name == 'WildFireS2':
++            self.root_dir = '/home/buddhiw/SemanticSegmentation/WildFire-S2/Wildfire'
++            self.label_transform = 'norm'
++        elif data_name == 'DSIFN':
++            self.root_dir = os.environ.get('CD_MODELS_DSIFN_ROOT', os.environ.get('CD_MODELS_DATASET_ROOT', ''))
++            self.label_transform = 'norm'
+         else:
+             raise TypeError('%s has not defined' % data_name)
++        if not self.root_dir:
++            raise EnvironmentError('CD_MODELS_DSIFN_ROOT or CD_MODELS_DATASET_ROOT must be set for %s' % data_name)
+         return self
+ 
+ 
+@@ -19,4 +29,3 @@ if __name__ == '__main__':
+     print(data.data_name)
+     print(data.root_dir)
+     print(data.label_transform)
+-
+diff --git a/datasets/CD_dataset.py b/datasets/CD_dataset.py
+index 06463c2..86922ed 100644
+--- a/datasets/CD_dataset.py
++++ b/datasets/CD_dataset.py
+@@ -28,7 +28,7 @@ IGNORE = 255
+ label_suffix='.png' # jpg for gan dataset, others : png
+ 
+ def load_img_name_list(dataset_path):
+-    img_name_list = np.loadtxt(dataset_path, dtype=np.str)
++    img_name_list = np.loadtxt(dataset_path, dtype=str)
+     if img_name_list.ndim == 2:
+         return img_name_list[:, 0]
+     return img_name_list
+@@ -109,7 +109,7 @@ class CDDataset(ImageDataset):
+         img_B = np.asarray(Image.open(B_path).convert('RGB'))
+         L_path = get_label_path(self.root_dir, self.img_name_list[index % self.A_size])
+ 
+-        label = np.array(Image.open(L_path), dtype=np.uint8)
++        label = np.array(Image.open(L_path).convert('L'), dtype=np.uint8)
+         #  二分类中，前景标注为255
+         if self.label_transform == 'norm':
+             label = label // 255
+diff --git a/eval_cd.py b/eval_cd.py
+index ec8bc17..20aa396 100644
+--- a/eval_cd.py
++++ b/eval_cd.py
+@@ -2,6 +2,7 @@ from argparse import ArgumentParser
+ import torch
+ from models.evaluator import *
+ 
++torch.backends.cudnn.enabled = False
+ print(torch.cuda.is_available())
+ 
+ 
+diff --git a/main_cd.py b/main_cd.py
+index 320a5f4..3d7640b 100644
+--- a/main_cd.py
++++ b/main_cd.py
+@@ -74,4 +74,5 @@ if __name__ == '__main__':
+ 
+     train(args)
+ 
++    torch.cuda.empty_cache()
+     test(args)
+diff --git a/models/evaluator.py b/models/evaluator.py
+index e3d509b..32f2038 100644
+--- a/models/evaluator.py
++++ b/models/evaluator.py
+@@ -65,7 +65,7 @@ class CDEvaluator():
+         if os.path.exists(os.path.join(self.checkpoint_dir, checkpoint_name)):
+             self.logger.write('loading last checkpoint...\n')
+             # load the entire checkpoint
+-            checkpoint = torch.load(os.path.join(self.checkpoint_dir, checkpoint_name), map_location=self.device)
++            checkpoint = torch.load(os.path.join(self.checkpoint_dir, checkpoint_name), map_location=self.device, weights_only=False)
+ 
+             self.net_G.load_state_dict(checkpoint['model_G_state_dict'])
+ 
+diff --git a/models/resnet.py b/models/resnet.py
+index 62f1c13..892c7f9 100644
+--- a/models/resnet.py
++++ b/models/resnet.py
+@@ -1,6 +1,6 @@
+ import torch
+ import torch.nn as nn
+-from torchvision.models.utils import load_state_dict_from_url
++from torch.hub import load_state_dict_from_url
+ 
+ 
+ __all__ = ['ResNet', 'resnet18', 'resnet34', 'resnet50', 'resnet101',
+diff --git a/models/trainer.py b/models/trainer.py
+index 6efc131..4f07b12 100644
+--- a/models/trainer.py
++++ b/models/trainer.py
+@@ -101,7 +101,7 @@ class CDTrainer():
+             self.logger.write('loading last checkpoint...\n')
+             # load the entire checkpoint
+             checkpoint = torch.load(os.path.join(self.checkpoint_dir, ckpt_name),
+-                                    map_location=self.device)
++                                    map_location=self.device, weights_only=False)
+             # update net_G states
+             self.net_G.load_state_dict(checkpoint['model_G_state_dict'])
+ 
+diff --git a/scripts/eval.sh b/scripts/eval.sh
+deleted file mode 100644
+index 3bb7aaa..0000000
+--- a/scripts/eval.sh
++++ /dev/null
+@@ -1,13 +0,0 @@
+-#!/usr/bin/env bash
+-
+-gpus=0
+-
+-data_name=LEVIR
+-net_G=base_transformer_pos_s4_dd8_dedim8
+-split=test
+-project_name=BIT_LEVIR
+-checkpoint_name=best_ckpt.pt
+-
+-python eval_cd.py --split ${split} --net_G ${net_G} --checkpoint_name ${checkpoint_name} --gpu_ids ${gpus} --project_name ${project_name} --data_name ${data_name}
+-
+-
+diff --git a/scripts/run_cd.sh b/scripts/run_cd.sh
+deleted file mode 100644
+index 7372163..0000000
+--- a/scripts/run_cd.sh
++++ /dev/null
+@@ -1,21 +0,0 @@
+-#!/usr/bin/env bash
+-
+-gpus=0
+-checkpoint_root=checkpoints
+-data_name=LEVIR
+-
+-img_size=256
+-batch_size=8
+-lr=0.01
+-max_epochs=200
+-net_G=base_transformer_pos_s4_dd8
+-#base_resnet18
+-#base_transformer_pos_s4_dd8
+-#base_transformer_pos_s4_dd8_dedim8
+-lr_policy=linear
+-
+-split=trainval
+-split_val=test
+-project_name=CD_${net_G}_${data_name}_b${batch_size}_lr${lr}_${split}_${split_val}_${max_epochs}_${lr_policy}
+-
+-python main_cd.py --img_size ${img_size} --checkpoint_root ${checkpoint_root} --lr_policy ${lr_policy} --split ${split} --split_val ${split_val} --net_G ${net_G} --gpu_ids ${gpus} --max_epochs ${max_epochs} --project_name ${project_name} --batch_size ${batch_size} --data_name ${data_name}  --lr ${lr}
+\ No newline at end of file

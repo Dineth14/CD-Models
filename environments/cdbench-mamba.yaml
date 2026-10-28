@@ -1,0 +1,20 @@
+# Mamba environment: same torch stack as `cdbench` plus a conda-provided CUDA 12.4 nvcc so the
+# selective-scan kernels (ChangeMamba/VMamba) and mamba_ssm can be built without sudo.
+# The system CUDA is 13.0 (driver 580); torch 2.6.0+cu124 extensions must be built with a 12.x nvcc.
+# Built by scripts/build_mamba_env.sh (restartable); not meant to be created from this file alone.
+name: cdbench-mamba
+channels:
+  - nvidia/label/cuda-12.4.1
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - ninja
+  - cuda-nvcc=12.4.*
+  - cuda-cudart-dev=12.4.*
+  - cuda-libraries-dev=12.4.*
+  - cuda-cccl=12.4.*
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - torch==2.6.0+cu124
+      - torchvision==0.21.0+cu124

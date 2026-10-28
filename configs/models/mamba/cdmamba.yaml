@@ -1,10 +1,8 @@
 name: cdmamba
 display_name: CDMamba
 family: mamba
-status: ENV_BLOCKED
-adapter: cdbench.adapters.legacy:LegacyBridge
-legacy_name: cdmamba
-output_kind: logits2
+status: READY
+adapter: cdbench.adapters.mamba_models:CDMambaAdapter
 environment: cdbench-mamba
 source:
   lock_entry: CDMamba
@@ -19,4 +17,4 @@ datasets: []
 native_protocol:
   available: false
   note: not transcribed; legacy config files are descriptive only and disagree with the legacy adapters in places
-notes: needs mamba_ssm; legacy adapter reported CUDA unavailable in its env
+notes: "needs env cdbench-mamba (mamba_ssm 2.2.4, monai 1.4.0, selective_scan_cuda_oflex built); adapter in cdbench.adapters.mamba_models"

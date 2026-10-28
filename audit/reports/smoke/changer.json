@@ -1,0 +1,13 @@
+{
+ "model": "changer",
+ "device": "cuda:0",
+ "steps": {
+  "instantiate": {
+   "ok": false,
+   "error": "RuntimeError: legacy adapter for 'changer' unavailable: Changer command construction is wired through Open-CD/OpenMMLab; verify runtime dependencies in cd-openmmlab before treating it as trainable.",
+   "tb": "er(cfg); st[\"m\"] = st[\"ad\"].build_model(cfg).to(a.device); st[\"ad\"].native_threshold\n  File \"/marc-projects/hsi/cd-models/src/cdbench/adapters/legacy.py\", line 57, in build_model\n    leg = self._load()\n  File \"/marc-projects/hsi/cd-models/src/cdbench/adapters/legacy.py\", line 48, in _load\n    raise RuntimeError(f\"legacy adapter for '{self.name}' unavailable: {self._legacy.notes_or_failure_reason}\")\nRuntimeError: legacy adapter for 'changer' unavailable: Changer command construction is wired through Open-CD/OpenMMLab; verify runtime dependencies in cd-openmmlab before treating it as trainable.\n"
+  }
+ },
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "all_ok": false
+}

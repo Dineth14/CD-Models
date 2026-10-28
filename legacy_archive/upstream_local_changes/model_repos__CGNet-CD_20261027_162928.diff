@@ -1,0 +1,115 @@
+diff --git a/network/__pycache__/Net.cpython-38.pyc b/network/__pycache__/Net.cpython-38.pyc
+deleted file mode 100644
+index 02473e2..0000000
+Binary files a/network/__pycache__/Net.cpython-38.pyc and /dev/null differ
+diff --git a/train_CGNet.py b/train_CGNet.py
+index 2e19302..000be18 100644
+--- a/train_CGNet.py
++++ b/train_CGNet.py
+@@ -137,6 +137,8 @@ if __name__ == '__main__':
+                         help='the test rgb images root')
+     parser.add_argument('--save_path', type=str,
+                         default='./output/')
++    parser.add_argument('--train_root', type=str, default=None)
++    parser.add_argument('--val_root', type=str, default=None)
+     opt = parser.parse_args()
+ 
+     # set the device for training
+@@ -172,6 +174,10 @@ if __name__ == '__main__':
+     elif opt.data_name == 'S2Looking':
+         opt.train_root = '/data/chengxi.han/data/S2Looking256/train/'
+         opt.val_root = '/data/chengxi.han/data/S2Looking256/val/'
++    if opt.train_root is not None:
++        opt.train_root = opt.train_root
++    if opt.val_root is not None:
++        opt.val_root = opt.val_root
+ 
+     train_loader = data_loader.get_loader(opt.train_root, opt.batchsize, opt.trainsize, num_workers=2, shuffle=True, pin_memory=True)
+     val_loader = data_loader.get_test_loader(opt.val_root, opt.batchsize, opt.trainsize, num_workers=2, shuffle=False, pin_memory=True)
+@@ -215,4 +221,4 @@ if __name__ == '__main__':
+         # print('现在的数据是：', args.data_name)
+ 
+ end=time.time()
+-print('程序训练train的时间为:',end-start)
+\ No newline at end of file
++print('程序训练train的时间为:',end-start)
+diff --git a/utils/__pycache__/data_loader.cpython-36.pyc b/utils/__pycache__/data_loader.cpython-36.pyc
+deleted file mode 100644
+index 4840ee7..0000000
+Binary files a/utils/__pycache__/data_loader.cpython-36.pyc and /dev/null differ
+diff --git a/utils/__pycache__/data_loader.cpython-37.pyc b/utils/__pycache__/data_loader.cpython-37.pyc
+deleted file mode 100644
+index 610d1f9..0000000
+Binary files a/utils/__pycache__/data_loader.cpython-37.pyc and /dev/null differ
+diff --git a/utils/__pycache__/data_loader.cpython-38.pyc b/utils/__pycache__/data_loader.cpython-38.pyc
+deleted file mode 100644
+index 7f629bf..0000000
+Binary files a/utils/__pycache__/data_loader.cpython-38.pyc and /dev/null differ
+diff --git a/utils/__pycache__/data_loader.cpython-39.pyc b/utils/__pycache__/data_loader.cpython-39.pyc
+deleted file mode 100644
+index 61de8d5..0000000
+Binary files a/utils/__pycache__/data_loader.cpython-39.pyc and /dev/null differ
+diff --git a/utils/__pycache__/evaluation.cpython-37.pyc b/utils/__pycache__/evaluation.cpython-37.pyc
+deleted file mode 100644
+index 3443bbd..0000000
+Binary files a/utils/__pycache__/evaluation.cpython-37.pyc and /dev/null differ
+diff --git a/utils/__pycache__/evaluation.cpython-39.pyc b/utils/__pycache__/evaluation.cpython-39.pyc
+deleted file mode 100644
+index 695b2fe..0000000
+Binary files a/utils/__pycache__/evaluation.cpython-39.pyc and /dev/null differ
+diff --git a/utils/__pycache__/loss.cpython-36.pyc b/utils/__pycache__/loss.cpython-36.pyc
+deleted file mode 100644
+index 6c9f61b..0000000
+Binary files a/utils/__pycache__/loss.cpython-36.pyc and /dev/null differ
+diff --git a/utils/__pycache__/loss.cpython-39.pyc b/utils/__pycache__/loss.cpython-39.pyc
+deleted file mode 100644
+index a43b171..0000000
+Binary files a/utils/__pycache__/loss.cpython-39.pyc and /dev/null differ
+diff --git a/utils/__pycache__/metrics.cpython-36.pyc b/utils/__pycache__/metrics.cpython-36.pyc
+deleted file mode 100644
+index 6ece78d..0000000
+Binary files a/utils/__pycache__/metrics.cpython-36.pyc and /dev/null differ
+diff --git a/utils/__pycache__/metrics.cpython-37.pyc b/utils/__pycache__/metrics.cpython-37.pyc
+deleted file mode 100644
+index 1ce1f84..0000000
+Binary files a/utils/__pycache__/metrics.cpython-37.pyc and /dev/null differ
+diff --git a/utils/__pycache__/metrics.cpython-38.pyc b/utils/__pycache__/metrics.cpython-38.pyc
+deleted file mode 100644
+index 6773a07..0000000
+Binary files a/utils/__pycache__/metrics.cpython-38.pyc and /dev/null differ
+diff --git a/utils/__pycache__/metrics.cpython-39.pyc b/utils/__pycache__/metrics.cpython-39.pyc
+deleted file mode 100644
+index 4598bc8..0000000
+Binary files a/utils/__pycache__/metrics.cpython-39.pyc and /dev/null differ
+diff --git a/utils/__pycache__/utils.cpython-36.pyc b/utils/__pycache__/utils.cpython-36.pyc
+deleted file mode 100644
+index 2020d7c..0000000
+Binary files a/utils/__pycache__/utils.cpython-36.pyc and /dev/null differ
+diff --git a/utils/__pycache__/utils.cpython-37.pyc b/utils/__pycache__/utils.cpython-37.pyc
+deleted file mode 100644
+index cbb6266..0000000
+Binary files a/utils/__pycache__/utils.cpython-37.pyc and /dev/null differ
+diff --git a/utils/__pycache__/utils.cpython-38.pyc b/utils/__pycache__/utils.cpython-38.pyc
+deleted file mode 100644
+index 72dc2e9..0000000
+Binary files a/utils/__pycache__/utils.cpython-38.pyc and /dev/null differ
+diff --git a/utils/__pycache__/utils.cpython-39.pyc b/utils/__pycache__/utils.cpython-39.pyc
+deleted file mode 100644
+index 5050267..0000000
+Binary files a/utils/__pycache__/utils.cpython-39.pyc and /dev/null differ
+diff --git a/utils/__pycache__/visualization.cpython-36.pyc b/utils/__pycache__/visualization.cpython-36.pyc
+deleted file mode 100644
+index b4f1dd9..0000000
+Binary files a/utils/__pycache__/visualization.cpython-36.pyc and /dev/null differ
+diff --git a/utils/__pycache__/visualization.cpython-37.pyc b/utils/__pycache__/visualization.cpython-37.pyc
+deleted file mode 100644
+index 368291f..0000000
+Binary files a/utils/__pycache__/visualization.cpython-37.pyc and /dev/null differ
+diff --git a/utils/__pycache__/visualization.cpython-38.pyc b/utils/__pycache__/visualization.cpython-38.pyc
+deleted file mode 100644
+index ef5b387..0000000
+Binary files a/utils/__pycache__/visualization.cpython-38.pyc and /dev/null differ
+diff --git a/utils/__pycache__/visualization.cpython-39.pyc b/utils/__pycache__/visualization.cpython-39.pyc
+deleted file mode 100644
+index 639e362..0000000
+Binary files a/utils/__pycache__/visualization.cpython-39.pyc and /dev/null differ

@@ -1,0 +1,10 @@
+total params 89020046 buffers 4814 state_dict numel 89024860
+trunk (frozen) 68675712
+adapters 648688
+decoder total 19695388 of which prompt_encoder 1804 prompt_encoder buffers 64
+st_block_3 in dec2-4 (never called) 766976
+main_clf 258
+trainable 20344334
+n VSSBlock 12 n tensors state_dict 963
+
+[exited with code 0]

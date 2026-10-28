@@ -1,7 +1,7 @@
 name: fc_siam_diff
 display_name: FC-Siam-diff
 family: cnn
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: fc_siam_diff
 output_kind: logits2

@@ -1,0 +1,41 @@
+--- a/models/CDDecoder.py
++++ b/models/CDDecoder.py
+@@ -606,12 +606,12 @@
+ 
+         p_1 = self.st_block_1(torch.cat([pre_feat, post_feat, dense_embeddings], dim=1))
+         B, C, H, W = pre_feat.size()
+-        p_tensor_2 = torch.empty(B, C, H, 2 * W).cuda()
++        p_tensor_2 = torch.empty(B, C, H, 2 * W, device=pre_feat.device)
+         p_tensor_2[:, :, :, ::2] = pre_feat
+         p_tensor_2[:, :, :, 1::2] = post_feat
+         p_2 = self.st_block_2(p_tensor_2)
+ 
+-        p_tensor_3 = torch.empty(B, C, H, 2 * W).cuda()
++        p_tensor_3 = torch.empty(B, C, H, 2 * W, device=pre_feat.device)
+         p_tensor_3[:, :, :, 0:W] = pre_feat
+         p_tensor_3[:, :, :, W:] = post_feat
+         p_3 = self.st_block_3(p_tensor_3)
+@@ -695,12 +695,12 @@
+     def forward(self, pre_feat, post_feat, prior):
+         p_1 = self.st_block_1(torch.cat([pre_feat, post_feat], dim=1))
+         B, C, H, W = pre_feat.size()
+-        p_tensor_2 = torch.empty(B, C, H, 2 * W).cuda()
++        p_tensor_2 = torch.empty(B, C, H, 2 * W, device=pre_feat.device)
+         p_tensor_2[:, :, :, ::2] = pre_feat
+         p_tensor_2[:, :, :, 1::2] = post_feat
+         p_2 = self.st_block_2(p_tensor_2)
+ 
+-        p_tensor_3 = torch.empty(B, C, H, 2 * W).cuda()
++        p_tensor_3 = torch.empty(B, C, H, 2 * W, device=pre_feat.device)
+         p_tensor_3[:, :, :, 0:W] = pre_feat
+         p_tensor_3[:, :, :, W:] = post_feat
+         p_3 = self.st_block_2(p_tensor_3)
+@@ -827,7 +827,7 @@
+         change_map1 = F.interpolate(change_map, size, mode='bilinear', align_corners=True)
+         self.weight_net = nn.Sigmoid()
+ 
+-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++        device = change_map.device   # cdbench patch: follow the input device (was: cuda if available)
+         self.weight_net = self.weight_net.to(device)
+ 
+         change_map2 = change_map1.squeeze(1).detach().cpu().numpy()  #

@@ -1,0 +1,85 @@
+{
+  "zip": "/marc-projects/hsi/Datasets/_downloads/whu_official/whu_cd_add.zip",
+  "tile": 512,
+  "seed": 42,
+  "val_fraction": 0.2,
+  "tiles": {
+    "train": 1260,
+    "test": 690
+  },
+  "train_whole_size_WxH": [
+    21243,
+    15354
+  ],
+  "train_change_label_size_WxH": [
+    21243,
+    15354
+  ],
+  "train_grid": {
+    "nrows": 30,
+    "ncols": 42,
+    "expected_tiles": 1260,
+    "found_tiles": 1260
+  },
+  "train_grid_probe": {
+    "scores_exact": {
+      "row_major_end_aligned": 108,
+      "row_major_zero_pad": 37,
+      "col_major_end_aligned": 1,
+      "col_major_zero_pad": 0
+    },
+    "tiles_checked": {
+      "row_major_end_aligned": 108,
+      "row_major_zero_pad": 108,
+      "col_major_end_aligned": 110,
+      "col_major_zero_pad": 110
+    }
+  },
+  "train_change_label_values": [
+    0,
+    1
+  ],
+  "train_empty_change_tiles": 656,
+  "test_whole_size_WxH": [
+    11265,
+    15354
+  ],
+  "test_change_label_size_WxH": [
+    11265,
+    15354
+  ],
+  "test_grid": {
+    "nrows": 30,
+    "ncols": 23,
+    "expected_tiles": 690,
+    "found_tiles": 690
+  },
+  "test_grid_probe": {
+    "scores_exact": {
+      "row_major_end_aligned": 90,
+      "row_major_zero_pad": 38,
+      "col_major_end_aligned": 1,
+      "col_major_zero_pad": 0
+    },
+    "tiles_checked": {
+      "row_major_end_aligned": 90,
+      "row_major_zero_pad": 90,
+      "col_major_end_aligned": 89,
+      "col_major_zero_pad": 89
+    }
+  },
+  "test_change_label_values": [
+    0,
+    1
+  ],
+  "test_empty_change_tiles": 394,
+  "grid_hypothesis": {
+    "train": "row_major_end_aligned",
+    "test": "row_major_end_aligned"
+  },
+  "lists": {
+    "train": 1008,
+    "val": 252,
+    "test": 690
+  }
+}

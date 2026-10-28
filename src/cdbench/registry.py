@@ -5,6 +5,7 @@ Status vocabulary (never upgraded by cloning a repo alone):
   UNVERIFIED         adapter exists, has not passed the verification suite
   ENV_BLOCKED        source exists but its dependencies cannot be satisfied here
   SOURCE_UNVERIFIED  no verified official source; nothing integrated
+  NOT_IMPLEMENTED    public source located and pinned, but no adapter has been written yet (not runnable, not READY)
   TEST_ONLY          built-in reference model used by the test-suite; not a benchmark model
 """
 from __future__ import annotations
@@ -16,7 +17,7 @@ from pathlib import Path
 from cdbench.configuration.loader import load_yaml
 from cdbench.utils.paths import repo_root
 
-STATUSES = ("READY", "UNVERIFIED", "ENV_BLOCKED", "SOURCE_UNVERIFIED", "TEST_ONLY")
+STATUSES = ("READY", "UNVERIFIED", "ENV_BLOCKED", "SOURCE_UNVERIFIED", "NOT_IMPLEMENTED", "TEST_ONLY")
 
 
 @dataclass
@@ -32,6 +33,12 @@ class ModelSpec:
     datasets: list = field(default_factory=list)
     notes: str = ""
     raw: dict = field(default_factory=dict)
+
+    @property
+    def categories(self) -> list[str]:
+        """Benchmark categories (a model may belong to several, e.g. edge_aware + foundation); defaults to the family."""
+        c = self.raw.get("category", self.family)
+        return [c] if isinstance(c, str) else list(c)
 
     @property
     def supports_all_datasets(self) -> bool:

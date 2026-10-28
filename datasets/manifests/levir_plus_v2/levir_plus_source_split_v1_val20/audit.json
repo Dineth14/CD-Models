@@ -1,0 +1,62 @@
+{
+  "protocol_id": "levir_plus_source_split_v1_val20",
+  "manifest_hash": "884b4870131b05737725ca168944b20494d6de5d1cf77f0deb95ac646528cf9d",
+  "root": "/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val",
+  "splits": {
+    "train": {
+      "count": 8160,
+      "scanned": 8160,
+      "image_sizes_WxH": {
+        "256x256": 8160
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 3598,
+      "error_examples": []
+    },
+    "val": {
+      "count": 2032,
+      "scanned": 2032,
+      "image_sizes_WxH": {
+        "256x256": 2032
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 940,
+      "error_examples": []
+    },
+    "test": {
+      "count": 5568,
+      "scanned": 5568,
+      "image_sizes_WxH": {
+        "256x256": 5568
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 2052,
+      "error_examples": []
+    }
+  },
+  "problems": [
+    "leakage train/val: 4 x exact_duplicate_t1_sha",
+    "leakage train/val: 4 x exact_duplicate_t2_sha"
+  ],
+  "warnings": [
+    "documented: dataset mixes mask encodings 0_1 and 0_255 across files; encoding is recorded per row in the manifest"
+  ],
+  "full_scan": true,
+  "leakage": [
+    {
+      "pair": "train/val",
+      "kind": "exact_duplicate_t1_sha",
+      "count": 4
+    },
+    {
+      "pair": "train/val",
+      "kind": "exact_duplicate_t2_sha",
+      "count": 4
+    }
+  ],
+  "status": "FAIL",
+  "seconds": 1156.3
+}

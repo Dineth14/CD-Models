@@ -1,0 +1,47 @@
+=> merge config from /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/configs/vssm.yaml
+2026-10-28 12:05:42,174 INFO epoch 001/2 loss 0.5575 val_f1 0.0774 val_iou 0.0403 val_bf1 0.0335 thr 0.099 lr 5.00e-05 *best*
+2026-10-28 12:05:44,255 INFO epoch 002/2 loss 0.4998 val_f1 0.1153 val_iou 0.0612 val_bf1 0.0505 thr 0.237 lr 0.00e+00 *best*
+=> merge config from /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/configs/vssm.yaml
+2026-10-28 12:05:47,844 INFO run finalised; removed ['/tmp/claude-3886/-marc-projects-hsi/cc242112-1016-4643-bd8c-35537c0a9939/scratchpad/exp_sammamba/foundation/sam_mamba_hiera_base/synth/run_20261028_120210/checkpoints/latest.pth']
+SUMMARY {"run_id": "sam_mamba_hiera_base__synth__run_20261028_120210", "status": "completed", "model": "sam_mamba_hiera_base", "dataset": "synth", "dataset_protocol": "synth_v1", "training_protocol": "standardized", "seed": 1, "epochs": 2, "best_epoch": 2, "params": 89020046, "smoke": false, "known_leakage": false, "test": {"precision": 0.049336199266658234, "recall": 0.30484375, "f1": 0.08492763086298835, "iou": 0.044346956403145885, "oa": 0.8396186828613281, "bf1": 0.0480732023763458, "threshold": 0.237}}
+ROWS [{"categories": "foundation,mamba", "year": "N/A", "edge_mechanism": "N/A", "model_status": "UNVERIFIED", "run_id": "sam_mamba_hiera_base__synth__run_20261028_120210", "model": "sam_mamba_hiera_base", "family": "foundation", "dataset": "synth", "dataset_protocol": "synth_v1", "training_protocol": "standardized", "bf1_protocol": "BF1_EUCLID_TOL2_GLOBAL_V1", "seed": 1, "epochs": 2, "best_epoch": 2, "precision": 0.049336199266658234, "recall": 0.30484375, "f1": 0.08492763086298835, "iou": 0.044346956403145885, "oa": 0.8396186828613281, "bf1": 0.0480732023763458, "params": 89020046, "gflops": "N/A", "fps": "N/A", "peak_mem_mb": 3128.03369140625, "train_seconds": "N/A", "known_leakage": false, "checkpoint": "/tmp/claude-3886/-marc-projects-hsi/cc242112-1016-4643-bd8c-35537c0a9939/scratchpad/exp_sammamba/foundation/sam_mamba_hiera_base/synth/run_20261028_120210/checkpoints/best.pth", "path": "/tmp/claude-3886/-marc-projects-hsi/cc242112-1016-4643-bd8c-35537c0a9939/scratchpad/exp_sammamba/foundation/sam_mamba_hiera_base/synth/run_20261028_120210"}]
+
+== synth | dataset protocol: synth_v1 | training: standardized | BF1: BF1_EUCLID_TOL2_GLOBAL_V1
+#  model                 family      seed(s)  ep  best  prec    rec     F1      IoU     OA      BF1     params    GFLOPs  FPS  mem MB
+1  sam_mamba_hiera_base  foundation  1        2   2     0.0493  0.3048  0.0849  0.0443  0.8396  0.0481  89020046  N/A     N/A  3128  
+(single-seed rows: no variance estimate; differences are not statistically established)
+
+MODEL_INFO /tmp/claude-3886/-marc-projects-hsi/cc242112-1016-4643-bd8c-35537c0a9939/scratchpad/exp_sammamba/foundation/sam_mamba_hiera_base/synth/run_20261028_120210/model_info.json
+{
+  "adapter": "SAMMambaAdapter",
+  "output_kind": "logits2",
+  "name": "sam_mamba_hiera_base",
+  "source": {
+    "url": "https://github.com/lytwxyyyds/Sam-Mamba",
+    "commit": "3b23b6b0ba2ea1fec61106f8db68d37c14303a0f"
+  },
+  "sam2_upstream": {
+    "url": "https://github.com/facebookresearch/sam2",
+    "commit": "0c5f8c54321b08c451d7680e12892f8017f819ca",
+    "note": "imported privately; vendored sam2/ of Sam-Mamba is incomplete"
+  },
+  "patches": {
+    "models/CDNet.py": {
+      "diff": "sam_mamba_cdnet_paths.diff",
+      "pre_sha256": "e5ab2681c6a5f0f4ef30d8836658b45fa090bcc7e2c637fe5d1a2cfa1f181a71",
+      "post_sha256": "72bf0f9d0090af838023ed62b7938ca42eb9542db9c23979020bfa2f0ef58b00"
+    },
+    "models/CDDecoder.py": {
+      "diff": "sam_mamba_cddecoder_device.diff",
+      "pre_sha256": "de18ed9efeb3da9ba3c882fef4204a8ce67d72e9e13db3f4220ffff13d3a538a",
+      "post_sha256": "6d25a56e4178c045c529923bda6511ac6b43329bed5a43ea9e04cb38c03697d2"
+    }
+  },
+  "decoder_pretrained": null,
+  "decoder_init": "random (upstream never loads VSSM/ChangeMamba weights)",
+  "encoder": "frozen SAM2 Hiera-B+ trunk (298 tensors, bit-identical to the checkpoint) + 24 trainable adapters",
+  "loss": "upstream train.py: CE(ignore_index=255) + 0.75 * lovasz_softmax(softmax, ignore=255)",
+  "forward_precision": "fp32 (autocast disabled inside forward)",
+  "model_selection": "validation F1 in the shared engine (upstream test-split selection is not used)",
+  "sam2_checkpoint": {
+    "path": "/mar

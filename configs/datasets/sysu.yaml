@@ -1,7 +1,7 @@
 name: sysu
-display_name: SYSU-CD
-protocol_id: sysu_12000_4000_4000
-root: ${CDBENCH_DATA_SYSU:-/marc-projects/hsi/Datasets/SYSU-CD}
+display_name: SYSU-CD (HF mirror)
+protocol_id: sysu_hf_mirror_12000_4000_4000
+root: ${CDBENCH_DATA_SYSU:-/marc-projects/hsi/Datasets/SYSU-CD-hf}
 input_size: [256, 256]
 known_leakage: false
 builder:
@@ -11,6 +11,13 @@ builder:
   t2_dir: B
   mask_dir: label
   mask_exts: [png]
+  known_issues:
+    - "third-party mirror (ericyu/SYSU_CD): labels/val/test provenance not verifiable against the authors' release on this server"
   protocol_notes: >
-    Standard partition 12000 / 4000 / 4000.  No source-image provenance is available in the file
+    Standard partition 12000 / 4000 / 4000 (counts match the official split) from the THIRD-PARTY Hugging Face mirror
+    ericyu/SYSU_CD (parquet, unpacked byte-for-byte by scripts/extract_sysu_hf.py; not the authors' release).  The local
+    /marc-projects/hsi/Datasets/SYSU-CD copy is partly unreadable (val/ and some label folders owned by another group), so it
+    cannot be used.  Provenance check: 237 of 237 readable train A/B images from the mirror were pixel-identical to the local
+    copy; labels, val and test could NOT be compared (unreadable / differently named).  Separate protocol id: results are not
+    claimed to be identical to runs on the original files.  No source-image provenance is available in the file
     names, so source-level leakage cannot be checked (only exact-duplicate content).

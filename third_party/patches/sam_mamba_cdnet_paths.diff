@@ -1,0 +1,21 @@
+--- a/models/CDNet.py
++++ b/models/CDNet.py
+@@ -40,12 +40,14 @@
+     def __init__(self, **kwargs):
+         super(CDMain, self).__init__()
+ 
+-        model_cfg = "F:\lyt\SamCD-main\SamCD-main\sam2_configs\sam2_hiera_b+.yaml"
+-        checkpoint_path = "F:\lyt\SamCD-main\SamCD-main\sam2_hiera_base_plus.pt"
++        # cdbench patch sam_mamba_cdnet_paths: the two Windows literals are replaced by explicit arguments and the model is
++        # built on the CPU (build_sam2 defaults to device="cuda"); device placement is done by the caller (.to(device)).
++        model_cfg = kwargs.pop("sam2_config_name")          # Hydra config name inside the initialised config dir, e.g. "sam2_hiera_b+"
++        checkpoint_path = kwargs.pop("sam2_checkpoint")     # verified SAM2 checkpoint path (None -> random init)
+         if checkpoint_path:
+-            model = build_sam2(model_cfg, checkpoint_path)
++            model = build_sam2(model_cfg, checkpoint_path, device="cpu")
+         else:
+-            model = build_sam2(model_cfg)
++            model = build_sam2(model_cfg, device="cpu")
+         del model.sam_mask_decoder
+         del model.sam_prompt_encoder
+         del model.memory_encoder

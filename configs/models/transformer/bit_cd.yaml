@@ -1,7 +1,7 @@
 name: bit_cd
 display_name: BIT-CD
 family: transformer
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: bit_cd
 output_kind: logits2

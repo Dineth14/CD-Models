@@ -36,22 +36,54 @@ def _header_size(p: Path):
         return None
 
 
-def _detect_mask_encoding(root: Path, rows: list[dict], n: int = 8) -> str | None:
-    seen = set()
-    for r in rows[:n]:
-        try:
-            with Image.open(root / r["mask"]) as im:
-                a = np.asarray(im)
-        except Exception:
-            continue
-        seen |= {float(v) for v in np.unique(a)}
-    if not seen:
+def _mask_encoding_of(path: Path) -> str | None:
+    """Encoding of ONE mask file: '0_1' ({0,1}, incl. all-zero), '0_255' ({0,255}) or 'UNKNOWN:[...]'.
+    None if unreadable (e.g. permissions).  Per file because some datasets (DSIFN-CD) mix both encodings."""
+    try:
+        with Image.open(path) as im:
+            a = np.asarray(im)
+    except Exception:
         return None
-    if seen <= {0.0, 1.0}:
+    seen = {int(v) for v in np.unique(a)}
+    if seen <= {0}:
+        return "EMPTY"          # all-background mask is valid under every encoding; must not count as a distinct encoding
+    if seen <= {0, 1}:
         return "0_1"
-    if seen <= {0.0, 255.0}:
+    if seen <= {0, 255}:
         return "0_255"
     return f"UNKNOWN:{sorted(seen)[:6]}"
+
+
+def _file_sha(p: Path) -> str:
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _dedup_val(root: Path, split_rows: dict, mode: str):
+    """Resolve exact content duplicates between train and val (val sample whose T1 *or* T2 bytes equal a train sample's):
+    'move_to_train' moves the val sample into train, 'drop' removes it.  Test is never touched.  Deterministic (row order)."""
+    with ThreadPoolExecutor(16) as ex:
+        h = {s: [(ex.submit(_file_sha, root / r["t1"]), ex.submit(_file_sha, root / r["t2"])) for r in split_rows[s]] for s in ("train", "val")}
+        sha = {s: [(a.result(), b.result()) for a, b in h[s]] for s in h}
+    tr1 = {a for a, _ in sha["train"]}
+    tr2 = {b for _, b in sha["train"]}
+    flagged = [r for r, (a, b) in zip(split_rows["val"], sha["val"]) if (a in tr1 or b in tr2)]
+    if mode == "move_to_train":
+        # keep the source-level split clean: a source image that contributed a duplicate moves to train as a whole
+        srcs = {r.get("source_id") for r in flagged if r.get("source_id") and not str(r["source_id"]).startswith(("train/", "val/", "test/"))}
+        dup = [r for r in split_rows["val"] if r in flagged or (r.get("source_id") in srcs)]
+    else:
+        dup = flagged
+    dup_ids = {id(r) for r in dup}
+    keep = [r for r in split_rows["val"] if id(r) not in dup_ids]
+    out = dict(split_rows)
+    out["val"] = keep
+    if mode == "move_to_train":
+        out["train"] = split_rows["train"] + dup
+    note = (f"train/val exact-duplicate resolution ({mode}): {len(flagged)} validation sample(s) shared T1 or T2 bytes with a train sample; {len(dup)} moved/removed in total (whole source images when move_to_train) "
+            f"({', '.join(r['sample_id'] for r in dup[:10])}{' ...' if len(dup) > 10 else ''}); "
+            + ("moved to train" if mode == "move_to_train" else "dropped") + "; test untouched")
+    return out, note
 
 
 def _rows_for_split(root: Path, b: dict, split: str, names: list[str], input_size, src_re) -> list[dict]:
@@ -103,12 +135,18 @@ def prepare_dataset(cfg: dict, *, force: bool = False, out_root: Path | None = N
         names = {s: _read_list(root / "list" / f"{s}.txt") for s in SPLITS}
         split_source = f"existing list files {root / 'list'}/{{train,val,test}}.txt"
     split_rows = {s: _rows_for_split(root, b, s, names[s], size, src_re) for s in SPLITS}
+    dedup_note = None
+    if b.get("dedup_val") in ("move_to_train", "drop"):
+        split_rows, dedup_note = _dedup_val(root, split_rows, b["dedup_val"])
     enc_by_split = {}
-    for s in SPLITS:
-        enc = _detect_mask_encoding(root, split_rows[s])
-        enc_by_split[s] = enc
-        for r in split_rows[s]:
-            r["mask_encoding"] = enc or d.get("mask_encoding", "0_255")
+    with ThreadPoolExecutor(16) as ex:
+        for s in SPLITS:
+            encs = list(ex.map(lambda r: _mask_encoding_of(root / r["mask"]), split_rows[s]))
+            hist: dict = {}
+            for r, e in zip(split_rows[s], encs):
+                hist[e or "UNREADABLE"] = hist.get(e or "UNREADABLE", 0) + 1
+                r["mask_encoding"] = e if e not in (None, "EMPTY") else d.get("mask_encoding", "0_255")
+            enc_by_split[s] = hist
     with ThreadPoolExecutor(16) as ex:
         for s in SPLITS:
             sizes = list(ex.map(lambda r: _header_size(root / r["t1"]), split_rows[s]))
@@ -116,9 +154,14 @@ def prepare_dataset(cfg: dict, *, force: bool = False, out_root: Path | None = N
                 if sz:
                     r["native_h"], r["native_w"] = sz
     issues = list(b.get("known_issues", []))
-    undetected = [s for s, e in enc_by_split.items() if e is None]
-    if undetected:
-        issues.append(f"mask encoding could not be detected for split(s) {undetected} (files unreadable at prepare time); defaulted to 0_255")
+    if dedup_note:
+        issues.append(dedup_note)
+    unreadable = {s: h["UNREADABLE"] for s, h in enc_by_split.items() if "UNREADABLE" in h}
+    if unreadable:
+        issues.append(f"mask files unreadable at prepare time (counts per split {unreadable}); encoding defaulted to {d.get('mask_encoding', '0_255')} for those rows")
+    mixed = sorted({e for h in enc_by_split.values() for e in h if e in ("0_1", "0_255")})
+    if len(mixed) > 1:
+        issues.append("dataset mixes mask encodings 0_1 and 0_255 across files; encoding is recorded per row in the manifest")
     return write_manifest_set(out, root, d["protocol_id"], split_rows, split_source=split_source, seed=seed,
                               notes=b.get("protocol_notes", "").strip(), known_issues=issues,
                               extra={"dataset": d["name"], "input_size": size, "mask_encoding_by_split": enc_by_split})

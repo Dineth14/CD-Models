@@ -1,0 +1,69 @@
+name: egafnet
+display_name: EGAFNet
+family: edge_aware
+category: [edge_aware]
+status: READY
+adapter: cdbench.adapters.edge.egafnet:EGAFNetAdapter
+environment: cdbench
+source:
+  url: https://github.com/wpeng0166/EGAFNet
+  commit: 40fdbd5b3ebebf48898450d42b5ad21251f5afe3
+  local_path: third_party/src_edge/EGAFNet
+  license: UNVERIFIED (no LICENSE file in the clone; README states only 'released for academic research', badge 'Academic')
+paper:
+  title: 'EGAFNet: Edge-Guided Adaptive Fusion Network With Spatial-Frequency Interaction for Remote Sensing Change Detection'
+  venue: IEEE Transactions on Geoscience and Remote Sensing (TGRS), vol. 64
+  year: 2026
+  doi: 10.1109/TGRS.2026.3690504
+  verified: false
+publication_year: 2026
+publication_venue: IEEE TGRS (as stated in the upstream README; not independently verified)
+implementation_commit: 40fdbd5b3ebebf48898450d42b5ad21251f5afe3
+edge_strategy: [auxiliary_edge_supervision, explicit_edge_feature_fusion]
+edge_target_type: "Sobel(ksize 3) of the 0/255 change mask, 0.5|gx|+0.5|gy| > 20 (edge_make.py); equivalent to 'gx!=0 or gy!=0'; ~2 px band straddling the contour, no extra dilation"
+edge_targets: {method: sobel, sobel_ksize: 3, sobel_threshold: 0.0, dilate_edge: 0}
+auxiliary_boundary_head: true
+boundary_loss: "edge = focal(alpha 0.25, gamma 4) + kornia dice on the 2-class edge logits, weight 1.0 in the total"
+semantic_edge_fusion: "EARM: edge predictor (Haar-DWT spatial-frequency Fusion of diff_p2 and diff_p5) -> 1-ch attention at p2, max-pooled to p3/p4/p5, features guided as f*att+f, then EOL_Fusion_Block + DSAM per level, before the top-down VerticalFusion decoder"
+edge_features_used_at_inference: true   # EARM sits in the main forward path (Detectorv3.forward); the semantic prediction depends on it. Upstream inference() returns pred (element 0) of the same forward.
+supported_datasets: [SYSU-CD, SECOND, JLYHCD]   # README: trained checkpoints for SYSU / SECOND / JLYHCD; edge_make.py default path points to LEVIR-CD256full (not claimed as supported)
+datasets: []
+training_dependencies: [torch, torchvision, timm, einops, kornia, PyWavelets, opencv, thop (profiling only), tqdm, numpy, pillow]
+arch:
+  imagenet_pretrained: true     # upstream get_backbone hard-codes mobilenet_v2(pretrained=True): downloads torchvision weights to the torch hub cache
+loss:
+  focal_alpha: 0.25
+  focal_gamma: 4
+  w_focal: 0.5
+  w_dice: 1.0
+  w_deep: 1.0
+  w_deep_focal: 0.5
+  w_edge: 1.0
+training:
+  mixed_precision: off           # upstream trains fp32; Haar DWT / focal**4 not validated under bf16/fp16
+native_protocol:
+  available: true
+  source: option.py + trainval_edge.py + model/create_model_edge.py (EGAFNet @ 40fdbd5)
+  optimizer: {name: adamw, lr: 5.0e-4, weight_decay: 5.0e-4}
+  epochs: 100
+  batch_size: 16                 # test batch size 1
+  input_size: {SYSU: 256, SECOND: 512, JLYHCD: 256, option_default: 512}   # resize of images/labels/edges (README commands)
+  scheduler: "cosine with linear warmup (HF-style), stepped per iteration; warmup 20 epochs, total 100 epochs, BUT hard-coded 625 iterations/epoch (625*20 warmup steps, 625*100 total) regardless of dataset size"
+  warmup_epochs: 20
+  grad_clip: none
+  mixed_precision: none (fp32)
+  augmentation: "T1/T2 swap p=.5, hflip .5, vflip .5, rot 90/180/270 .5, RandomResizedCrop(scale .333-1, ratio .75-1.333) .5; ImageNet mean/std normalisation"
+  model_selection: "best val F1 of the changed class (>=), argmax of 2-class logits (threshold 0.5 on softmax)"
+  seed: 63
+  imagenet_pretrained_backbone: mobilenetv2 (torchvision)
+  note: "cdbench standardised runs use configs/training/default_200epochs.yaml instead; the native recipe above is recorded, not applied automatically"
+notes: >
+  UNVERIFIED: adapter written, verification suite not yet READY-qualified (see audit/reports/edge_integration/egafnet.md and
+  audit/reports/smoke/egafnet.json). Upstream code is imported untouched. Upstream total loss excludes the p2 deep-supervision
+  term (computed but not summed in trainval_edge.py); this is reproduced as-is (p2 is logged as deep_p2_not_in_total) so the p2
+  head receives no gradient. Edge target: upstream builds Sobel edges offline from the original-resolution label and resizes them
+  nearest-neighbour; cdbench builds the identical Sobel rule on the already resized/augmented mask (EdgeSpec method sobel,
+  threshold 0), so targets match exactly only when native resolution equals model input size and under flips/rot90; they differ
+  slightly after resize / RandomResizedCrop. Edge targets are never built for the test split. Upstream pretrained checkpoints
+  (Baidu/Google Drive) were not downloaded or evaluated. Upstream cd_dataset_edge.py and the cdbench dataset both normalise with ImageNet mean/std.
+  Input size: upstream Gram-Schmidt channel attention fixes its filter size at the first forward (256 and 512 are the README sizes; 64 and a fresh 192 fail); the adapter warms the model up at training.input_size so state_dicts load strictly.

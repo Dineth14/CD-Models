@@ -1,0 +1,32 @@
+{
+  "protocol_id": "levir_plus_legacy_test_as_val",
+  "root": "/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val",
+  "split_source": "existing list files /marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val/list/{train,val,test}.txt",
+  "split_seed": null,
+  "counts": {
+    "train": 10192,
+    "val": 5568,
+    "test": 5568
+  },
+  "notes": "Legacy CD-Models protocol: official train (637 pairs -> 10192 patches) for training, official test (348 pairs -> 5568 patches) for both validation and test.",
+  "known_issues": [
+    "val == test (5568 identical patches): checkpoint selection and threshold selection see the test set. Literature-comparable only; NOT an unbiased protocol.",
+    "mask encoding could not be detected for split(s) ['train', 'val', 'test'] (files unreadable at prepare time); defaulted to 0_255"
+  ],
+  "dataset": "levir_plus",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": null,
+    "val": null,
+    "test": null
+  },
+  "sha256": {
+    "train": "78852727749f38ecd115f2ba8bfc5057271e7c6dcd567b45e4a75e65adc592f6",
+    "val": "361872c84dc4cda43bdd6cfd1645ac14364b7063518d7cf1768f17d06552ab6a",
+    "test": "1312de7bda1138852346876f022ca6394d0f7bfd94a96b0d022d189e2e8a1ac9"
+  },
+  "manifest_hash": "1c091a628867295ef8fd3ec82bd49bb324ae81f30e3cdedc2328860643b673b8"
+}

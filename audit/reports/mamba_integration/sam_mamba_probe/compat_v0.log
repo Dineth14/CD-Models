@@ -1,0 +1,10 @@
+=> merge config from /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/configs/vssm.yaml
+TARGET repo-config VSSM: tensors 402 params 88.56M
+
+== v0cls_vssmbase_dp06_ckpt_epoch_241.pth top-level keys ['model'] n_tensors 446
+ exact key+shape matches: 0 / target 402 (ckpt 446)
+ shape mismatches: 0
+ unexpected (in ckpt, not target): 446 ['patch_embed.proj.weight', 'patch_embed.proj.bias', 'patch_embed.norm.weight', 'patch_embed.norm.bias', 'layers.0.blocks.0.ln_1.weight', 'layers.0.blocks.0.ln_1.bias']
+ missing (in target, not ckpt): 402 ['patch_embed.0.weight', 'patch_embed.0.bias', 'patch_embed.2.weight', 'patch_embed.2.bias', 'patch_embed.5.weight', 'patch_embed.5.bias']
+   ckpt depths per stage: [2, 2, 27, 2]
+   sample ckpt keys: ['patch_embed.proj.weight', 'patch_embed.proj.bias', 'patch_embed.norm.weight', 'patch_embed.norm.bias']

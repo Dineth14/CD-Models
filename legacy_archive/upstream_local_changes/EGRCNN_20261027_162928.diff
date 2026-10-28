@@ -1,0 +1,604 @@
+diff --git a/change_dataset_np.py b/change_dataset_np.py
+index 367060b..46099c5 100644
+--- a/change_dataset_np.py
++++ b/change_dataset_np.py
+@@ -1,35 +1,34 @@
+-"# -- coding: UTF-8 --"
+-from torch.utils.data import Dataset
+-import numpy as np
+-import torchvision
++# -- coding: UTF-8 --
++import glob
++import os
+ import helper_augmentations
++import numpy as np
+ from PIL import Image
+-import glob
++import torch
++from torch.utils.data import Dataset
++import torchvision
++
+ 
+ class ChangeDatasetNumpy(Dataset):
+-    """ChangeDataset Numpy Pickle Dataset"""
++    """ChangeDataset Numpy Dataset supporting multi-extension images and tif masks"""
+ 
+     def __init__(self, files, transform=None):
++        exts = ('*.png', '*.PNG', '*.tif', '*.TIF', '*.jpg', '*.jpeg')
++
++        image_path1 = sorted([f for ext in exts for f in glob.glob(os.path.join(files, 'A', ext))])
++        image_path2 = sorted([f for ext in exts for f in glob.glob(os.path.join(files, 'B', ext))])
++        target = sorted([f for ext in exts for f in glob.glob(os.path.join(files, 'label', ext))])
++        target_edge = sorted([f for ext in exts for f in glob.glob(os.path.join(files, 'label_edge', ext))])
+ 
+-        image_path1 = glob.glob(files + '/A' + '/*.png')
+-        image_path1.sort()
+         self.image_path1 = image_path1
+-        image_path2 = glob.glob(files + '/B' + '/*.png')
+-        image_path2.sort()
+         self.image_path2 = image_path2
+-        target = glob.glob(files + '/label' + '/*.png')
+-        target.sort()
+         self.target = target
+-        #label_edge
+-        target_edge = glob.glob(files + '/label_edge' + '/*.png')
+-        target_edge.sort()
+         self.target_edge = target_edge
+-    
+         self.transform = transform
+ 
+     def __len__(self):
+-        # return len(self.data_dict)
+-        assert len(self.image_path1) == len(self.image_path2)
++        assert len(self.image_path1) == len(self.image_path2), \
++            f"Mismatch in image count: A={len(self.image_path1)}, B={len(self.image_path2)}"
+         return len(self.image_path1)
+ 
+     def __getitem__(self, idx):
+@@ -37,37 +36,35 @@ class ChangeDatasetNumpy(Dataset):
+         images2 = Image.open(self.image_path2[idx])
+         mask = Image.open(self.target[idx])
+         mask_edge = Image.open(self.target_edge[idx])
++
+         sample = {'reference': images1, 'test': images2, 'label': mask, 'label_edge': mask_edge}
+-        # Handle Augmentations
++
+         if self.transform:
+             trf_reference = sample['reference']
+-            trf_test = sample['test']          
++            trf_test = sample['test']
+             trf_label = sample['label']
+             trf_label_edge = sample['label_edge']
+-            # Dont do Normalize on label, all the other transformations apply...
++
+             for t in self.transform.transforms:
+-                if (isinstance(t, helper_augmentations.SwapReferenceTest)) or (isinstance(t, helper_augmentations.JitterGamma)):
++                if isinstance(t, (helper_augmentations.SwapReferenceTest, helper_augmentations.JitterGamma)):
+                     trf_reference, trf_test = t(sample)
+                 else:
+-                    # All other type of augmentations
+                     trf_reference = t(trf_reference)
+                     trf_test = t(trf_test)
+-                
+-                # Don't Normalize or Swap
+-                if not isinstance(t, torchvision.transforms.transforms.Normalize):
+-                    # ToTensor divide every result by 255
+-                    # https://pytorch.org/docs/stable/_modules/torchvision/transforms/functional.html#to_tensor
+-                    if isinstance(t, torchvision.transforms.transforms.ToTensor):
+-                        trf_label = t(trf_label) * 255.0
+-                        trf_label_edge = t(trf_label_edge) * 255.0
++
++                if not isinstance(t, torchvision.transforms.Normalize):
++                    if isinstance(t, torchvision.transforms.ToTensor):
++                        # Convert both 255-based pngs and 1-based uint8 tif masks into clean binary [0.0, 1.0] tensors
++                        trf_label = (t(trf_label) > 0).float()
++                        trf_label_edge = (t(trf_label_edge) > 0).float()
+                     else:
+-                        if not isinstance(t, helper_augmentations.SwapReferenceTest):
+-                            if not isinstance(t, torchvision.transforms.transforms.ColorJitter):
+-                                if not isinstance(t, torchvision.transforms.transforms.RandomGrayscale):
+-                                    if not isinstance(t, helper_augmentations.JitterGamma):
+-                                        trf_label = t(trf_label)
+-                                        trf_label_edge = t(trf_label_edge)
+-                              
++                        if not isinstance(t, (helper_augmentations.SwapReferenceTest,
++                                             torchvision.transforms.ColorJitter,
++                                             torchvision.transforms.RandomGrayscale,
++                                             helper_augmentations.JitterGamma)):
++                            trf_label = t(trf_label)
++                            trf_label_edge = t(trf_label_edge)
++
+             sample = {'reference': trf_reference, 'test': trf_test, 'label': trf_label, 'label_edge': trf_label_edge}
+ 
+         return sample
+\ No newline at end of file
+diff --git a/generate edges.py b/generate edges.py
+deleted file mode 100644
+index e05ca19..0000000
+--- a/generate edges.py	
++++ /dev/null
+@@ -1,18 +0,0 @@
+-
+-import cv2
+-import glob
+-import os
+-
+-#source path
+-image_path = '/home/luting/桌面/Bai/CD/dataset/train/'
+-image_list = glob.glob(image_path + 'label/*.png')
+-#target path
+-dir_name = '/home/luting/桌面/Bai/CD/dataset/train/edge/'
+-
+-for i in range(len(image_list)):
+-    img = cv2.imread(image_list[i])
+-    canny = cv2.Canny(img, 50, 150)
+-    basename = os.path.basename(image_list[i])
+-    if not os.path.exists(dir_name):
+-        os.makedirs(dir_name)
+-    cv2.imwrite(dir_name + basename, canny)
+diff --git a/metrics.py b/metrics.py
+index 67025ae..70fd7b5 100644
+--- a/metrics.py
++++ b/metrics.py
+@@ -11,7 +11,7 @@ class Metrics:
+     """
+ 
+     def __init__(self, labels):
+-        """Creates an new `Metrics` instance.
++        """Creates a new `Metrics` instance.
+ 
+         Args:
+           labels: the labels for all classes.
+@@ -32,90 +32,64 @@ class Metrics:
+           predicted: the predicted labels.
+         """
+         masks = torch.argmax(predicted, 0)
+-        # confusion = masks.view(-1).float() / actual.view(-1).float()
+-        ground_truths = actual
+-        pred = masks
++        
++        # Threshold actual to 0/1 to handle float32 interpolation values (e.g. 0.98 -> 1)
++        ground_truths = (actual > 0.5).int()
++        pred = (masks > 0).int()
++
+         self.tn += np.array(torch.sum((ground_truths == 0) & (pred == 0)).cpu())
+         self.fn += np.array(torch.sum((ground_truths == 1) & (pred == 0)).cpu())
+         self.fp += np.array(torch.sum((ground_truths == 0) & (pred == 1)).cpu())
+         self.tp += np.array(torch.sum((ground_truths == 1) & (pred == 1)).cpu())
+-        # a = self.tp / (self.tp + self.fp)
+-        # a = pred
+-
+-        # self.tn += torch.sum(torch.isnan(confusion)).item()
+-        # self.fn += torch.sum(confusion == float("inf")).item()
+-        # self.fp += torch.sum(confusion == 0).item()
+-        # self.tp += torch.sum(confusion == 1).item()
+ 
+     def get_precision(self):
+-
+-        return self.tp / (self.tp + self.fp)
++        denom = self.tp + self.fp
++        return float(self.tp / denom) if denom > 0 else 0.0
+ 
+     def get_recall(self):
+-
+-        return self.tp / (self.tp + self.fn)
++        denom = self.tp + self.fn
++        return float(self.tp / denom) if denom > 0 else 0.0
+ 
+     def get_f_score(self):
+-
+-        pr = 2 *(self.tp / (self.tp + self.fp)) * (self.tp / (self.tp + self.fn))
+-        p_r = (self.tp / (self.tp + self.fp)) + (self.tp / (self.tp + self.fn))
+-        return pr / p_r
++        p = self.get_precision()
++        r = self.get_recall()
++        if (p + r) == 0:
++            return 0.0
++        return float(2 * p * r / (p + r))
+ 
+     def get_oa(self):
+-        
+         t_pn = self.tp + self.tn
+         t_tpn = self.tp + self.tn + self.fp + self.fn
+-        return t_pn / t_tpn
++        return float(t_pn / t_tpn) if t_tpn > 0 else 0.0
+ 
+     def kappa(self):
+-
+         t_pn = self.tp + self.tn
+         t_tpn = self.tp + self.tn + self.fp + self.fn
++        if t_tpn == 0:
++            return 0.0
+         po = t_pn / t_tpn
+-        pe_1 = (self.tn + self.fn)*(self.tn + self.fp) + (self.fp + self.tp)*(self.fn + self.tp)
++        pe_1 = (self.tn + self.fn) * (self.tn + self.fp) + (self.fp + self.tp) * (self.fn + self.tp)
+         pe_2 = t_tpn * t_tpn
+-        pe = pe_1 / pe_2
+-        ka = (po - pe) / (1 - pe)
+-        return ka
++        pe = pe_1 / pe_2 if pe_2 > 0 else 0.0
++        denom = 1 - pe
++        return float((po - pe) / denom) if denom != 0 else 0.0
+ 
+     def get_miou(self):
+-        """Retrieves the mean Intersection over Union score.
+-
+-        Returns:
+-          The mean Intersection over Union score for all observations seen so far.
+-        """
+-        return np.nanmean([self.tn / (self.tn + self.fn + self.fp), self.tp / (self.tp + self.fn + self.fp)])
++        """Retrieves the mean Intersection over Union score."""
++        d0 = self.tn + self.fn + self.fp
++        d1 = self.tp + self.fn + self.fp
++        iou0 = float(self.tn / d0) if d0 > 0 else 0.0
++        iou1 = float(self.tp / d1) if d1 > 0 else 0.0
++        return float(np.nanmean([iou0, iou1]))
+ 
+     def get_fg_iou(self):
+-        """Retrieves the foreground Intersection over Union score.
+-
+-        Returns:
+-          The foreground Intersection over Union score for all observations seen so far.
+-        """
+-
+-        try:
+-            iou = self.tp / (self.tp + self.fn + self.fp)
+-        except ZeroDivisionError:
+-            iou = float("Inf")
+-
+-        return iou
++        """Retrieves the foreground Intersection over Union score."""
++        denom = self.tp + self.fn + self.fp
++        return float(self.tp / denom) if denom > 0 else 0.0
+ 
+     def get_mcc(self):
+-        """Retrieves the Matthew's Coefficient Correlation score.
+-
+-        Returns:
+-          The Matthew's Coefficient Correlation score for all observations seen so far.
+-        """
+-
+-        try:
+-            mcc = (self.tp * self.tn - self.fp * self.fn) / math.sqrt(
+-                (self.tp + self.fp) * (self.tp + self.fn) * (self.tn + self.fp) * (self.tn + self.fn)
+-            )
+-        except ZeroDivisionError:
+-            mcc = float("Inf")
+-
+-        return mcc
+-
+-
+-# Todo:
+-# - Rewrite mIoU to handle N classes (and not only binary SemSeg)
++        """Retrieves the Matthew's Coefficient Correlation score."""
++        denom = (self.tp + self.fp) * (self.tp + self.fn) * (self.tn + self.fp) * (self.tn + self.fn)
++        if denom <= 0:
++            return 0.0
++        return float((self.tp * self.tn - self.fp * self.fn) / math.sqrt(denom))
+\ No newline at end of file
+diff --git a/test.py b/test.py
+index e52e269..30dc83f 100644
+--- a/test.py
++++ b/test.py
+@@ -1,114 +1,121 @@
+ #!/usr/bin/env python
+ # coding: utf-8
+ 
+-from PIL import Image
++import argparse
+ import glob
+-import collections
++import os
++import cv2
++import numpy as np
++from PIL import Image
+ import torch
+ import torch.nn.functional as F
+ from torchvision import transforms
+-import datetime
+-import os
+-import argparse
+-from logsetting import get_log
++from torchvision.transforms import InterpolationMode
++
+ from metrics import Metrics
+-import cv2
+-import models
+-from model import UNet_mtask
+-device = 'cuda'
+-path = './dataset'
+ 
+ 
+-def test(num_classes, net, files, device):
+-    trf = transforms.Compose([
+-        transforms.ToTensor(),
+-        # transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.255])
++def test(num_classes, net, files, device, save_dir, img_size):
++    # Image transform
++    img_trf = transforms.Compose([
++        transforms.Resize((img_size, img_size)),
++        transforms.ToTensor()
+     ])
++    
++    # Mask transform (Nearest Neighbor to preserve binary 0/1 labels)
++    mask_trf = transforms.Compose([
++        transforms.Resize((img_size, img_size), interpolation=InterpolationMode.NEAREST),
++        transforms.ToTensor()
++    ])
++
+     metrics = Metrics(range(num_classes))
+-    image_path1 = glob.glob(files + '/A' + '/*.png')
+-    image_path2 = glob.glob(files + '/B' + '/*.png')
+-    masks_path = glob.glob(files + '/label' + '/*.png')
++    
++    exts = ('*.png', '*.PNG', '*.tif', '*.TIF', '*.jpg', '*.jpeg')
++    image_path1 = sorted([f for ext in exts for f in glob.glob(os.path.join(files, 'A', ext))])
++    image_path2 = sorted([f for ext in exts for f in glob.glob(os.path.join(files, 'B', ext))])
++    masks_path = sorted([f for ext in exts for f in glob.glob(os.path.join(files, 'label', ext))])
++        
+     for i in range(len(masks_path)):
+-        images1 = Image.open(image_path1[i])
+-        images2 = Image.open(image_path2[i])
+-        masks = Image.open(masks_path[i])
+-        images1 = trf(images1).unsqueeze(0).to(device)
+-        images2 = trf(images2).unsqueeze(0).to(device)
+-        masks = trf(masks)
+-        masks = (masks > 0).squeeze(1).type(torch.LongTensor).to(device)
+-
+-        images1 = images1.unsqueeze(0)
+-        images2 = images2.unsqueeze(0)
+-        image_input = torch.cat([images1, images2], dim=0)
+-        d6_out, d5_out, d4_out, d3_out, d2_out, d3_edge, d2_edge = net(image_input)
+-        print('load:{:d}/{:d}'.format(i, len(masks_path)))
++        img1_pil = Image.open(image_path1[i])
++        orig_w, orig_h = img1_pil.size
++        
++        img2_pil = Image.open(image_path2[i])
++        mask_pil = Image.open(masks_path[i])
++        
++        # Shape: (1, 3, H, W)
++        images1 = img_trf(img1_pil).unsqueeze(0).to(device)
++        images2 = img_trf(img2_pil).unsqueeze(0).to(device)
++        
++        # Ground-truth binary target: shape (H, W)
++        masks = mask_trf(mask_pil)
++        masks = (masks > 0).squeeze(0).type(torch.LongTensor).to(device)
+ 
+-        #save
++        # Concatenate bi-temporal pair along batch dimension -> shape: (2, 3, H, W)
++        image_input = torch.stack([images1, images2], dim=0)
++        
++        with torch.no_grad():
++            d6_out, d5_out, d4_out, d3_out, d2_out, d3_edge, d2_edge = net(image_input)
++        
++        # Get class predictions: shape (1, H, W)
+         _, preds = torch.max(d2_out, 1)
+-        preds = torch.reshape(preds, (256, 256))
+-        preds[preds == 0] = 0
+-        preds[preds == 1] = 255
+-        preds = preds.cpu().numpy()
+-        basename = os.path.basename(masks_path[i])
+-        cv2.imwrite('./result_UNet_mlstm/' + 'pre_'+basename, preds)
+-
+-        d2_edge = F.softmax(d2_edge, dim=1)
+-        d2_edge = d2_edge[0][1]
+-        d2_edge[d2_edge < 0.3] = 0
+-        d2_edge[d2_edge >= 0.3] = 1
+-        preds_edge = torch.reshape(d2_edge, (256, 256))
+-        preds_edge[preds_edge == 0] = 0
+-        preds_edge[preds_edge == 1] = 255
+-        preds_edge = preds_edge.cpu().detach().numpy()
++        
++        # Convert PyTorch tensor to 2D NumPy array for OpenCV processing
++        preds_np = preds.squeeze(0).cpu().numpy().astype(np.uint8)
++        preds_np[preds_np == 1] = 255  # Scale class 1 to 255 for visualization saving
++        
++        # Resize saved image back to original resolution
++        preds_resized = cv2.resize(preds_np, (orig_w, orig_h), interpolation=cv2.INTER_NEAREST)
++        
+         basename = os.path.basename(masks_path[i])
+-        cv2.imwrite('./result_UNet_mlstm_edge/' + 'pre_' + basename, preds_edge)
++        cv2.imwrite(os.path.join(save_dir, basename), preds_resized)
+ 
+-        for mask, output in zip(masks, d2_out):
++        # Compute evaluation metrics against unscaled ground truth
++        for mask, output in zip(masks.unsqueeze(0), d2_out):
+             metrics.add(mask, output)
++            
++        if (i + 1) % 100 == 0:
++            print(f"Processed {i+1}/{len(masks_path)} images...")
+ 
+-    return {
+-        "precision": metrics.get_precision(),
+-        "recall": metrics.get_recall(),
+-        "f_score": metrics.get_f_score(),
+-        "oa": metrics.get_oa(),
+-        "kappa": metrics.kappa(),
+-        "iou": metrics.get_miou()
+-    }
++    return metrics
+ 
+ 
+ if __name__ == '__main__':
+-
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--batch_size', nargs='?', type=int, default=1,
+-                    help='Batch Size')
++    parser.add_argument('--dataset_dir', type=str, required=True, help='Path to dataset test/val folder')
++    parser.add_argument('--weights', type=str, required=True, help='Path to .pth weight file')
++    parser.add_argument('--save_dir', type=str, required=True, help='Directory to save prediction PNGs')
++    parser.add_argument('--img_size', type=int, default=512, help='Image resolution (512 for DSIFN-CD, 256 for SYSU-CD)')
+     arg = parser.parse_args()
+ 
+-    num_classes = 2
+-    img_size = 256
+-    batch_size = arg.batch_size
++    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+ 
+-    history = collections.defaultdict(list)
+-    test_datapath = '/home/bbf/桌面/CD/dataset/test'
+-    net = torch.load("./UNet_mlstm_model/best_model_epoch51_f_score0.8936.pth")
+-    net.eval()
+-    if not os.path.exists('./result_UNet_mlstm_edge'):
+-        os.makedirs('./result_UNet_mlstm_edge')
+-    if not os.path.exists('./result_UNet_mlstm'):
+-        os.makedirs('./result_UNet_mlstm')
+-    today = str(datetime.date.today())
+-    logger = get_log("UNet_mlstm" + today +'test_log.txt')
++    print(f"Loading weights from: {arg.weights}")
++    weights = torch.load(arg.weights, map_location=device)
+     
+-    test_hist = test(num_classes, net, test_datapath, device)
+-    logger.info(('precision={}'.format(test_hist["precision"]),
+-                 'recall={}'.format(test_hist["recall"]),
+-                 'f_score={}'.format(test_hist["f_score"]),
+-                  'oa={}'.format(test_hist["oa"]),
+-                 'kappa={}'.format(test_hist["kappa"]),
+-                 'iou={}'.format(test_hist["iou"])))
+-
+-    for k, v in test_hist.items():
+-        history["test " + k].append(v)
+-
++    # Handle state_dict vs full model saving
++    if isinstance(weights, dict) and 'state_dict' in weights:
++        from model import UNet_mtask
++        net = UNet_mtask().to(device)
++        net.load_state_dict(weights['state_dict'])
++    elif isinstance(weights, torch.nn.Module):
++        net = weights.to(device)
++    else:
++        net = weights
++        if hasattr(net, 'to'):
++            net = net.to(device)
+ 
++    net.eval()
++    
++    if not os.path.exists(arg.save_dir):
++        os.makedirs(arg.save_dir)
+         
+-
++    print(f"Starting inference on: {arg.dataset_dir} (resolution: {arg.img_size}x{arg.img_size})")
++    metrics = test(2, net, arg.dataset_dir, device, arg.save_dir, arg.img_size)
++    
++    print("\n✅ Inference Complete!")
++    print(f"Predictions saved to: {arg.save_dir}")
++    print(f"F-Score:     {metrics.get_f_score():.4f}")
++    print(f"IoU:         {metrics.get_miou():.4f}")
++    print(f"Accuracy:    {metrics.get_oa():.4f}")
++    print(f"Precision:   {metrics.get_precision():.4f}")
++    print(f"Recall:      {metrics.get_recall():.4f}")
+\ No newline at end of file
+diff --git a/train.py b/train.py
+index b555a8d..8948973 100644
+--- a/train.py
++++ b/train.py
+@@ -1,4 +1,4 @@
+-"# -- coding: UTF-8 --"
++# -- coding: UTF-8 --
+ import torch
+ import torch.nn as nn
+ import torch.optim as optim
+@@ -7,24 +7,32 @@ import numpy as np
+ import torchvision
+ from torchvision import datasets, models, transforms
+ import random
+-import models
+ import losses
+ import UNet_mloss_train
+ import change_dataset_np
+ import matplotlib.pyplot as plt
+ from model import UNet_mtask
+ import tools
++import argparse
++import os
++
++# Set up argument parser for batch training
++parser = argparse.ArgumentParser(description="Train EGRCNN on different datasets")
++parser.add_argument('--dataset_path', type=str, required=True, help="Base path to the dataset (e.g., /new-home/buddhiw/Datasets/WHU-CD)")
++parser.add_argument('--epochs', type=int, default=100, help="Number of training epochs")
++parser.add_argument('--batch_size', type=int, default=12, help="Batch size")
++parser.add_argument('--lr', type=float, default=1e-4, help="Learning rate")
++args = parser.parse_args()
+ 
+ print("PyTorch Version: ", torch.__version__)
+ print("Torchvision Version: ", torchvision.__version__)
+ 
+ # Hyperparameters
+-num_epochs = 100
++num_epochs = args.epochs
+ num_classes = 2
+-batch_size = 12
++batch_size = args.batch_size
+ img_size = 256
+-base_lr = 1e-4
+-
++base_lr = args.lr
+ 
+ def setup_seed(seed):
+     torch.manual_seed(seed)
+@@ -38,12 +46,15 @@ setup_seed(20)
+ device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+ print('Device:', device)
+ num_gpu = torch.cuda.device_count()
+-batch_size *= num_gpu
+-base_lr *= num_gpu
++if num_gpu > 0:
++    batch_size *= num_gpu
++    base_lr *= num_gpu
+ print('Number of GPUs Available:', num_gpu)
+ 
+-train_pickle_file = '/home/luting/桌面/Bai/CD/dataset/train' #Path to training set
+-val_pickle_file = '/home/luting/桌面/Bai/CD/dataset/val' #Path to validation set
++# Use dynamic paths passed from the terminal argument
++train_pickle_file = os.path.join(args.dataset_path, 'train')
++val_pickle_file = os.path.join(args.dataset_path, 'val')
++
+ data_transforms = {
+     'train': transforms.Compose([
+         transforms.Resize(img_size),
+@@ -51,13 +62,11 @@ data_transforms = {
+         transforms.RandomGrayscale(p=0.2),
+         transforms.ColorJitter(brightness=0.5, contrast=0.5, saturation=0, hue=0),
+         transforms.ToTensor(),
+-        # transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.255])
+     ]),
+     'val': transforms.Compose([
+         transforms.Resize(img_size),
+         transforms.CenterCrop(img_size),
+         transforms.ToTensor(),
+-        # transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.255])
+     ]),
+ }
+ 
+@@ -65,9 +74,10 @@ data_transforms = {
+ train_dataset = change_dataset_np.ChangeDatasetNumpy(train_pickle_file, data_transforms['train'])
+ val_dataset = change_dataset_np.ChangeDatasetNumpy(val_pickle_file, data_transforms['val'])
+ image_datasets = {'train': train_dataset, 'val': val_dataset}
++
+ # Create training and validation dataloaders
+-train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=16)
+-val_loader = torch.utils.data.DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=16)
++train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=4)
++val_loader = torch.utils.data.DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=4)
+ dataloaders_dict = {'train': train_loader, 'val': val_loader}
+ 
+ # Initialize Model
+@@ -81,10 +91,15 @@ sc_plt = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='max', patie
+ 
+ # train
+ val_acc, train_loss = UNet_mloss_train.train_model(UNet_mlstm, dataloaders_dict, criterion, criterion1, optimizer, sc_plt, device, num_epochs=num_epochs)
++
++# Extract dataset name for saving plots
++dataset_name = os.path.basename(os.path.normpath(args.dataset_path))
+ x = np.arange(0, num_epochs, 1)
++
+ plt.figure()
+ plt.plot(x, val_acc, 'r', label='val_f1')
+-plt.savefig('./UNet_mtask_val_f_score.png')
++plt.savefig(f'./UNet_mtask_{dataset_name}_val_f_score.png')
++
+ plt.figure()
+ plt.plot(x, train_loss, 'g', label='train_loss')
+-plt.savefig('./UNet_mtask_train_loss.png')
++plt.savefig(f'./UNet_mtask_{dataset_name}_train_loss.png')
+\ No newline at end of file

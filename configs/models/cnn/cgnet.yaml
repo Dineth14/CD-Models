@@ -1,7 +1,7 @@
 name: cgnet
 display_name: CGNet
 family: cnn
-status: UNVERIFIED
+status: READY
 adapter: cdbench.adapters.legacy:LegacyBridge
 legacy_name: cgnet
 output_kind: logits

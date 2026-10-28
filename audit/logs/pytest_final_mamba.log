@@ -1,0 +1,118 @@
+....................sss................................................. [ 60%]
+...............................................                          [100%]
+=============================== warnings summary ===============================
+tests/unit/test_adapter_cdlamba.py::test_forward_shape_and_logits
+  /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+    warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+
+tests/unit/test_adapter_cdlamba.py::test_forward_shape_and_logits
+  /marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+    warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+tests/unit/test_adapter_cdlamba.py::test_forward_shape_and_logits
+  /marc-projects/hsi/cd-models/third_party/src_mamba/rschange/rscd/models/backbones/lamba_util/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+    def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+
+tests/unit/test_adapter_cdlamba.py::test_forward_shape_and_logits
+  /marc-projects/hsi/cd-models/third_party/src_mamba/rschange/rscd/models/backbones/lamba_util/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+    def backward(ctx, dout, *args):
+
+tests/unit/test_adapter_cdlamba.py::test_forward_shape_and_logits
+tests/unit/test_adapter_cdlamba.py::test_loss_equals_upstream_build_loss_when_importable
+  /marc-projects/hsi/cd-models/third_party/src_mamba/rschange/rscd/losses/loss_func.py:163: SyntaxWarning: "is" with a literal. Did you mean "=="?
+    if (classes is 'present' and fg.sum() == 0):
+
+tests/unit/test_adapter_cdlamba.py::test_loss_components_equal_upstream_myloss_formula_and_backward
+tests/unit/test_adapter_cdlamba.py::test_loss_equals_upstream_build_loss_when_importable
+tests/unit/test_adapter_cdlamba.py::test_loss_equals_upstream_build_loss_when_importable
+  /marc-projects/hsi/cd-models/third_party/src_mamba/rschange/rscd/losses/loss_func.py:46: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+    logpt = F.log_softmax(input)
+
+tests/unit/test_adapter_egenet.py::test_forward_shapes_and_official_prediction_is_change_head
+  /marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:388: UserWarning: Overwriting pvt_v2_b0 in registry with models.pvtv2.pvt_v2_b0. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+    class pvt_v2_b0(PyramidVisionTransformerImpr):
+
+tests/unit/test_adapter_egenet.py::test_forward_shapes_and_official_prediction_is_change_head
+  /marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:398: UserWarning: Overwriting pvt_v2_b1 in registry with models.pvtv2.pvt_v2_b1. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+    class pvt_v2_b1(PyramidVisionTransformerImpr):
+
+tests/unit/test_adapter_egenet.py::test_forward_shapes_and_official_prediction_is_change_head
+  /marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:406: UserWarning: Overwriting pvt_v2_b2 in registry with models.pvtv2.pvt_v2_b2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+    class pvt_v2_b2(PyramidVisionTransformerImpr):
+
+tests/unit/test_adapter_egenet.py::test_forward_shapes_and_official_prediction_is_change_head
+  /marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:414: UserWarning: Overwriting pvt_v2_b3 in registry with models.pvtv2.pvt_v2_b3. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+    class pvt_v2_b3(PyramidVisionTransformerImpr):
+
+tests/unit/test_adapter_egenet.py::test_forward_shapes_and_official_prediction_is_change_head
+  /marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:422: UserWarning: Overwriting pvt_v2_b4 in registry with models.pvtv2.pvt_v2_b4. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+    class pvt_v2_b4(PyramidVisionTransformerImpr):
+
+tests/unit/test_adapter_egenet.py::test_forward_shapes_and_official_prediction_is_change_head
+  /marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:431: UserWarning: Overwriting pvt_v2_b5 in registry with models.pvtv2.pvt_v2_b5. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+    class pvt_v2_b5(PyramidVisionTransformerImpr):
+
+tests/unit/test_adapter_sam_mamba.py::test_loss_equals_upstream_ce_plus_075_lovasz_on_fixed_input
+tests/unit/test_adapter_sam_mamba.py::test_loss_equals_upstream_ce_plus_075_lovasz_on_fixed_input
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/utils_func/lovasz_loss.py:79: DeprecationWarning: invalid escape sequence '\i'
+    """
+
+tests/unit/test_adapter_sam_mamba.py::test_loss_equals_upstream_ce_plus_075_lovasz_on_fixed_input
+tests/unit/test_adapter_sam_mamba.py::test_loss_equals_upstream_ce_plus_075_lovasz_on_fixed_input
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/utils_func/lovasz_loss.py:95: DeprecationWarning: invalid escape sequence '\i'
+    """
+
+tests/unit/test_adapter_sam_mamba.py::test_loss_equals_upstream_ce_plus_075_lovasz_on_fixed_input
+tests/unit/test_adapter_sam_mamba.py::test_loss_equals_upstream_ce_plus_075_lovasz_on_fixed_input
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/utils_func/lovasz_loss.py:139: DeprecationWarning: invalid escape sequence '\i'
+    """
+
+tests/unit/test_adapter_sam_mamba.py::test_loss_equals_upstream_ce_plus_075_lovasz_on_fixed_input
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/utils_func/lovasz_loss.py:186: SyntaxWarning: "is" with a literal. Did you mean "=="?
+    if (classes is 'present' and fg.sum() == 0):
+
+tests/unit/test_adapter_sam_mamba.py::test_trunk_298_tensors_loaded_identically_and_no_other_weights_loaded
+tests/unit/test_adapter_sam_mamba.py::test_load_pretrained_rejects_foreign_weight_files
+tests/unit/test_adapter_sam_mamba.py::test_state_dict_roundtrip_including_frozen_trunk
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:251: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+    def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=1, backnrows=1, oflex=True):
+
+tests/unit/test_adapter_sam_mamba.py::test_trunk_298_tensors_loaded_identically_and_no_other_weights_loaded
+tests/unit/test_adapter_sam_mamba.py::test_load_pretrained_rejects_foreign_weight_files
+tests/unit/test_adapter_sam_mamba.py::test_state_dict_roundtrip_including_frozen_trunk
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:259: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+    def backward(ctx, dout, *args):
+
+tests/unit/test_adapter_sam_mamba.py::test_trunk_298_tensors_loaded_identically_and_no_other_weights_loaded
+tests/unit/test_adapter_sam_mamba.py::test_load_pretrained_rejects_foreign_weight_files
+tests/unit/test_adapter_sam_mamba.py::test_state_dict_roundtrip_including_frozen_trunk
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:274: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+    def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=1, backnrows=1, oflex=True):
+
+tests/unit/test_adapter_sam_mamba.py::test_trunk_298_tensors_loaded_identically_and_no_other_weights_loaded
+tests/unit/test_adapter_sam_mamba.py::test_load_pretrained_rejects_foreign_weight_files
+tests/unit/test_adapter_sam_mamba.py::test_state_dict_roundtrip_including_frozen_trunk
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:282: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+    def backward(ctx, dout, *args):
+
+tests/unit/test_adapter_sam_mamba.py::test_trunk_298_tensors_loaded_identically_and_no_other_weights_loaded
+tests/unit/test_adapter_sam_mamba.py::test_load_pretrained_rejects_foreign_weight_files
+tests/unit/test_adapter_sam_mamba.py::test_state_dict_roundtrip_including_frozen_trunk
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:295: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+    def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=1, backnrows=1, oflex=True):
+
+tests/unit/test_adapter_sam_mamba.py::test_trunk_298_tensors_loaded_identically_and_no_other_weights_loaded
+tests/unit/test_adapter_sam_mamba.py::test_load_pretrained_rejects_foreign_weight_files
+tests/unit/test_adapter_sam_mamba.py::test_state_dict_roundtrip_including_frozen_trunk
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:303: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+    def backward(ctx, dout, *args):
+
+tests/unit/test_adapter_sam_mamba.py::test_trunk_298_tensors_loaded_identically_and_no_other_weights_loaded
+tests/unit/test_adapter_sam_mamba.py::test_trunk_298_tensors_loaded_identically_and_no_other_weights_loaded
+tests/unit/test_adapter_sam_mamba.py::test_load_pretrained_rejects_foreign_weight_files
+tests/unit/test_adapter_sam_mamba.py::test_state_dict_roundtrip_including_frozen_trunk
+  /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/CDNet.py:136: DeprecationWarning: invalid escape sequence '\l'
+    parser.add_argument('--batch_size', type=int, default=16)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+116 passed, 3 skipped, 44 warnings in 756.62s (0:12:36)
