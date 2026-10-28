@@ -1,0 +1,3 @@
+levir_plus model_compat ok: True {'fc_siam_diff': (0, 'validation'), 'cd_lamba': (0, 'validation')}
+dsifn model_compat ok: True {'fc_siam_diff': (0, 'test'), 'cd_lamba': (0, 'test')}
+sysu model_compat ok: True {'fc_siam_diff': (0, 'test'), 'cd_lamba': (0, 'test')}

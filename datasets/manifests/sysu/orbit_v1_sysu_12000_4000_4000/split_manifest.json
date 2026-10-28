@@ -1,0 +1,65 @@
+{
+  "protocol_id": "orbit_v1_sysu_12000_4000_4000",
+  "root": "/marc-projects/hsi/Datasets/SYSU-CD-hf",
+  "split_source": "existing list files /marc-projects/hsi/Datasets/SYSU-CD-hf/list/{train,val,test}.txt",
+  "split_seed": null,
+  "counts": {
+    "train": 12000,
+    "val": 4000,
+    "test": 4000
+  },
+  "has_independent_test": true,
+  "reported_split": "test",
+  "notes": "Existing standard 12000 / 4000 / 4000 partition as laid out by the mirror (train/ 00000-11999, val/ 12000-15999, test/ 00000-03999) via list files; never re-drawn. No source-image provenance exists in the file names (source-level leakage cannot be checked, only exact-duplicate content).",
+  "known_issues": [
+    "Data come from the Hugging Face mirror ericyu/SYSU_CD, not from the original folder (there val/ and all train labels are permission-restricted). Decoded-pixel comparison with the original (results/reports/sysu_mirror_equivalence.json): test 4000/4000 pairs and labels identical; train 7646 of 12000 original T1/T2 pairs readable and all identical to the same mirror partition (train labels and the other 4354 pairs not comparable); val not comparable (0/4000). Equivalence to the original standard split is therefore UNVERIFIED for val and for the train labels."
+  ],
+  "dataset": "sysu",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": {
+      "0_255": 12000
+    },
+    "val": {
+      "0_255": 4000
+    },
+    "test": {
+      "0_255": 4000
+    }
+  },
+  "protocol_set": "orbit_v1",
+  "patch_extraction": {
+    "applies": false,
+    "note": "SYSU-CD is distributed as 256x256 pairs; no extraction performed"
+  },
+  "expected": {
+    "counts": {
+      "train": 12000,
+      "val": 4000,
+      "test": 4000
+    },
+    "native_size_WxH": {
+      "train": [
+        256,
+        256
+      ],
+      "val": [
+        256,
+        256
+      ],
+      "test": [
+        256,
+        256
+      ]
+    }
+  },
+  "sha256": {
+    "train": "e9d57994b7c37206d51610229389533708d581aaed1b14e4ccdb13cdfda40fc4",
+    "val": "bd56bbf6f01468e08cf4abd6ef54b93479a8df8be685c9abf4e2e01405ad5eab",
+    "test": "b83827eb24be52648deff4abc1f77e4dd59cda3add083aec042ec50e025e16b6"
+  },
+  "manifest_hash": "d0a192f5efdef0ad23aa3c8e33d804c0820b380e0f38d2f0a5560edd4ad88b08"
+}

@@ -1,0 +1,182 @@
+{
+  "created": "2026-10-28T19:27:03",
+  "protocol_set": "orbit_v1",
+  "args": {
+    "datasets": [
+      "sysu"
+    ],
+    "sample_per_split": 256,
+    "skip_rebuild": false,
+    "skip_models": false,
+    "only_model_compat": false,
+    "device": "cuda:0",
+    "mamba_batch_size": 2,
+    "models": [
+      "fc_siam_diff"
+    ],
+    "mamba_models": [
+      "cd_lamba"
+    ],
+    "out": "results/reports/_orbit_parts/sysu_rerun"
+  },
+  "datasets": {
+    "sysu": {
+      "dataset": "sysu",
+      "protocol_id": "orbit_v1_sysu_12000_4000_4000",
+      "checks": {
+        "config_and_manifest": {
+          "ran": true,
+          "ok": true,
+          "detail": "audit WARN; bound to manifest hash and full scan: True",
+          "manifest_hash": "d0a192f5efdef0ad23aa3c8e33d804c0820b380e0f38d2f0a5560edd4ad88b08",
+          "counts": {
+            "train": 12000,
+            "val": 4000,
+            "test": 4000
+          },
+          "has_independent_test": true,
+          "audit_status": "WARN",
+          "audit_problems": [],
+          "warnings": [
+            "documented: Data come from the Hugging Face mirror ericyu/SYSU_CD, not from the original folder (there val/ and all train labels are permission-restricted). Decoded-pixel comparison with the original (results/reports/sysu_mirror_equivalence.json): test 4000/4000 pairs and labels identical; train 7646 of 12000 original T1/T2 pairs readable and all identical to the same mirror partition (train labels and the other 4354 pairs not comparable); val not comparable (0/4000). Equivalence to the original standard split is therefore UNVERIFIED for val and for the train labels."
+          ]
+        },
+        "sample_counts": {
+          "ran": true,
+          "ok": true,
+          "detail": "expected {'train': 12000, 'val': 4000, 'test': 4000}, found {'train': 12000, 'val': 4000, 'test': 4000}",
+          "reference": {
+            "train": 12000,
+            "val": 4000,
+            "test": 4000
+          }
+        },
+        "dimensions_and_masks": {
+          "ran": true,
+          "ok": true,
+          "detail": "image sizes {split: sizes} = {'train': {'256x256': 12000}, 'val': {'256x256': 4000}, 'test': {'256x256': 4000}}; file/mask/alignment errors: 0",
+          "mask_encoding_by_split": {
+            "train": {
+              "0_255": 12000
+            },
+            "val": {
+              "0_255": 4000
+            },
+            "test": {
+              "0_255": 4000
+            }
+          },
+          "samples_with_change": {
+            "train": 12000,
+            "val": 4000,
+            "test": 4000
+          }
+        },
+        "temporal_pairing": {
+          "ran": true,
+          "ok": true,
+          "detail": "0 rows whose T1/T2/mask stems differ (full scan: T1/T2/mask sizes agree)",
+          "examples": []
+        },
+        "source_disjointness": {
+          "ran": true,
+          "ok": true,
+          "detail": "unaccepted leakage: []; accepted by protocol: []",
+          "source_level_note": "source ids come from file names; none available",
+          "accepted_leakage": []
+        },
+        "patch_geometry": {
+          "ran": false,
+          "ok": null,
+          "reason": "not a patch-extracted dataset"
+        },
+        "manifest_reproducibility": {
+          "ran": true,
+          "ok": true,
+          "detail": "rebuilt csv hashes equal stored: True",
+          "stored": "d0a192f5efdef0ad",
+          "rebuilt": "d0a192f5efdef0ad"
+        },
+        "deterministic_loading": {
+          "ran": true,
+          "ok": true,
+          "detail": "val/test identical across independent loaders; train augmentation reproducible per (seed, epoch)",
+          "detail_by_split": {
+            "train": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            },
+            "train_augmentation": {
+              "same_seed_epoch_reproducible": true,
+              "changes_with_epoch": true,
+              "note": "training augmentation is seeded per (seed, epoch, index); validation/test never augmented"
+            },
+            "val": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            },
+            "test": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            }
+          }
+        },
+        "loader_smoke": {
+          "ran": true,
+          "ok": true,
+          "detail": "subset of every split loaded and shape/value-checked (the full audit scan covers existence, sizes, mask values of ALL samples)",
+          "by_split": {
+            "train": {
+              "loaded": 256,
+              "of": 12000,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            },
+            "val": {
+              "loaded": 256,
+              "of": 4000,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            },
+            "test": {
+              "loaded": 256,
+              "of": 4000,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            }
+          }
+        },
+        "model_compat": {
+          "ran": true,
+          "ok": true,
+          "detail": "real CLI: 1 epoch, 2 batches per loop (plumbing only; metrics not results); expected result_split=test",
+          "runs": {
+            "fc_siam_diff": {
+              "exit": 0,
+              "seconds": 220.8,
+              "result_split": "test",
+              "independent_test": true,
+              "status": "completed",
+              "dataset_protocol": "orbit_v1_sysu_12000_4000_4000"
+            },
+            "cd_lamba": {
+              "exit": 0,
+              "seconds": 369.9,
+              "result_split": "test",
+              "independent_test": true,
+              "status": "completed",
+              "dataset_protocol": "orbit_v1_sysu_12000_4000_4000"
+            }
+          }
+        }
+      },
+      "all_required_checks_ran": true,
+      "all_ran_checks_ok": true,
+      "computed_status": "READY"
+    }
+  },
+  "seconds": 1922.3
+}

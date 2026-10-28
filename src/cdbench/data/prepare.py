@@ -86,6 +86,16 @@ def _dedup_val(root: Path, split_rows: dict, mode: str):
     return out, note
 
 
+def _scan_names(d: Path) -> list[str]:
+    """File names of one directory in natural order (0.png, 1.png, 2.png, 10.png ...); empty if unreadable."""
+    try:
+        files = os.listdir(d)
+    except (PermissionError, FileNotFoundError):
+        return []
+    key = lambda n: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", n)]
+    return sorted(files, key=key)
+
+
 def _rows_for_split(root: Path, b: dict, split: str, names: list[str], input_size, src_re) -> list[dict]:
     sdir = b["split_dirs"][split]
     idx_t1 = _index_dir(root / sdir / b["t1_dir"])
@@ -118,6 +128,7 @@ def prepare_dataset(cfg: dict, *, force: bool = False, out_root: Path | None = N
         raise FileExistsError(f"{out} already exists; manifests are immutable (use --force to rebuild into the same protocol id)")
     src_re = re.compile(b["source_regex"]) if b.get("source_regex") else None
     size = d.get("input_size", [256, 256])
+    has_test = bool(b.get("has_test", True))
     seed = None
     if b["kind"] == "levir_source_split":
         base_b = dict(b)
@@ -131,9 +142,13 @@ def prepare_dataset(cfg: dict, *, force: bool = False, out_root: Path | None = N
                  "val": [n for n in lists["train"] if src_re.match(n).group("source") in val_src],
                  "test": lists["test"]}
         split_source = f"derived: official train partitioned by source id (seed {seed}, val_fraction {b['val_fraction']}); official test held out"
+    elif b["kind"] == "dir_scan":      # every file of <split_dir>/<t1_dir>, natural order (datasets shipped without list files)
+        names = {s: _scan_names(root / b["split_dirs"][s] / b["t1_dir"]) if (s != "test" or has_test) else [] for s in SPLITS}
+        split_source = f"directory scan of {root}/{{train,val,test}}/{b['t1_dir']} (natural file order)"
     else:
-        names = {s: _read_list(root / "list" / f"{s}.txt") for s in SPLITS}
-        split_source = f"existing list files {root / 'list'}/{{train,val,test}}.txt"
+        names = {s: _read_list(root / "list" / f"{s}.txt") if (s != "test" or has_test) else [] for s in SPLITS}
+        split_source = (f"existing list files {root / 'list'}/{{train,val}}.txt; NO independent test partition"
+                        if not has_test else f"existing list files {root / 'list'}/{{train,val,test}}.txt")
     split_rows = {s: _rows_for_split(root, b, s, names[s], size, src_re) for s in SPLITS}
     dedup_note = None
     if b.get("dedup_val") in ("move_to_train", "drop"):
@@ -162,6 +177,10 @@ def prepare_dataset(cfg: dict, *, force: bool = False, out_root: Path | None = N
     mixed = sorted({e for h in enc_by_split.values() for e in h if e in ("0_1", "0_255")})
     if len(mixed) > 1:
         issues.append("dataset mixes mask encodings 0_1 and 0_255 across files; encoding is recorded per row in the manifest")
+    extra = {"dataset": d["name"], "input_size": size, "mask_encoding_by_split": enc_by_split}
+    for k in ("protocol_set", "patch_extraction", "expected", "preprocessing_note", "accepted_leakage"):   # orbit_v1 metadata, recorded verbatim
+        if d.get(k) is not None:
+            extra[k] = d[k]
     return write_manifest_set(out, root, d["protocol_id"], split_rows, split_source=split_source, seed=seed,
-                              notes=b.get("protocol_notes", "").strip(), known_issues=issues,
-                              extra={"dataset": d["name"], "input_size": size, "mask_encoding_by_split": enc_by_split})
+                              notes=b.get("protocol_notes", "").strip(), known_issues=issues, extra=extra,
+                              has_independent_test=has_test)

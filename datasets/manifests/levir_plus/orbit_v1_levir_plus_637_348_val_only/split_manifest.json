@@ -1,0 +1,70 @@
+{
+  "protocol_id": "orbit_v1_levir_plus_637_348_val_only",
+  "root": "/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val",
+  "split_source": "existing list files /marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val/list/{train,val}.txt; NO independent test partition",
+  "split_seed": null,
+  "counts": {
+    "train": 10192,
+    "val": 5568,
+    "test": 0
+  },
+  "has_independent_test": false,
+  "reported_split": "val",
+  "notes": "Train = the 637 source pairs (10192 patches), val = the 348 source pairs (5568 patches) of the prepared folder LEVIR-CD-plus-256-test-as-val (its own list/train.txt and list/val.txt). Patches are nonoverlapping 256x256 crops, 16 per 1024x1024 source pair, coordinates recorded. No independent test partition exists in this protocol and none is created; final evaluation reports the best-checkpoint VALIDATION result (result_split = validation).",
+  "known_issues": [
+    "VALIDATION-ONLY protocol: the 348 validation pairs also select the checkpoint and threshold, so reported numbers are selection-split numbers, not independent test results. The on-disk test/ directory (a copy of the same 348 pairs) is intentionally unused."
+  ],
+  "dataset": "levir_plus",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": {
+      "0_255": 4538,
+      "EMPTY": 5654
+    },
+    "val": {
+      "EMPTY": 3516,
+      "0_255": 2052
+    },
+    "test": {}
+  },
+  "protocol_set": "orbit_v1",
+  "patch_extraction": {
+    "size": 256,
+    "stride": 256,
+    "overlap": false,
+    "patches_per_source": 16,
+    "source_size": 1024,
+    "coordinates": "origin_y/origin_x in the manifest (from the _yYYYY_xXXXX file-name suffix)"
+  },
+  "expected": {
+    "counts": {
+      "train": 10192,
+      "val": 5568,
+      "test": 0
+    },
+    "native_size_WxH": {
+      "train": [
+        256,
+        256
+      ],
+      "val": [
+        256,
+        256
+      ]
+    },
+    "source_pairs": {
+      "train": 637,
+      "val": 348
+    },
+    "patches_per_source": 16
+  },
+  "sha256": {
+    "train": "3bc83955224b80c21f6daaa2312eacdedac9f60894daa97d742c2823619646c1",
+    "val": "63f98eba63a1ecea68115993b602b943e3f6b6a3dfd436a8b79145d95b4351a8",
+    "test": "313ce5018a280ae5dcd33e43f21aaf9564cd665aec6c6b6536ea83f754a5f414"
+  },
+  "manifest_hash": "443f5174e210ccdee5a8e6919b6a2600540b60d1a0f5cab6f48961f9e3aeb4ad"
+}

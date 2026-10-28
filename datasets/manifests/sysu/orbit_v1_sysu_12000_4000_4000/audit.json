@@ -1,0 +1,75 @@
+{
+  "protocol_id": "orbit_v1_sysu_12000_4000_4000",
+  "manifest_hash": "d0a192f5efdef0ad23aa3c8e33d804c0820b380e0f38d2f0a5560edd4ad88b08",
+  "root": "/marc-projects/hsi/Datasets/SYSU-CD-hf",
+  "splits": {
+    "train": {
+      "count": 12000,
+      "scanned": 12000,
+      "image_sizes_WxH": {
+        "256x256": 12000
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 12000,
+      "error_examples": []
+    },
+    "val": {
+      "count": 4000,
+      "scanned": 4000,
+      "image_sizes_WxH": {
+        "256x256": 4000
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 4000,
+      "error_examples": []
+    },
+    "test": {
+      "count": 4000,
+      "scanned": 4000,
+      "image_sizes_WxH": {
+        "256x256": 4000
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 4000,
+      "error_examples": []
+    }
+  },
+  "problems": [],
+  "warnings": [
+    "documented: Data come from the Hugging Face mirror ericyu/SYSU_CD, not from the original folder (there val/ and all train labels are permission-restricted). Decoded-pixel comparison with the original (results/reports/sysu_mirror_equivalence.json): test 4000/4000 pairs and labels identical; train 7646 of 12000 original T1/T2 pairs readable and all identical to the same mirror partition (train labels and the other 4354 pairs not comparable); val not comparable (0/4000). Equivalence to the original standard split is therefore UNVERIFIED for val and for the train labels."
+  ],
+  "full_scan": true,
+  "has_independent_test": true,
+  "accepted_leakage": [],
+  "leakage": [],
+  "expected_check": {
+    "checks": {
+      "counts": {
+        "ok": true,
+        "detail": "expected {'train': 12000, 'val': 4000, 'test': 4000}, found {'train': 12000, 'val': 4000, 'test': 4000}"
+      },
+      "independent_test_declared": {
+        "ok": true,
+        "detail": "manifest has_independent_test=True"
+      },
+      "native_size_WxH[train]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 12000}"
+      },
+      "native_size_WxH[val]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 4000}"
+      },
+      "native_size_WxH[test]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 4000}"
+      }
+    },
+    "mismatches": []
+  },
+  "status": "WARN",
+  "seconds": 1862.2
+}

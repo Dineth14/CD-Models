@@ -1,0 +1,77 @@
+{
+  "protocol_id": "orbit_v1_dsifn_3600_340_48_direct256",
+  "root": "/marc-projects/hsi/Datasets/DSIFN-CD",
+  "split_source": "existing list files /marc-projects/hsi/Datasets/DSIFN-CD/list/{train,val,test}.txt",
+  "split_seed": null,
+  "counts": {
+    "train": 3600,
+    "val": 340,
+    "test": 48
+  },
+  "has_independent_test": true,
+  "reported_split": "test",
+  "notes": "Established 3600 / 340 / 48 partition from the dataset's own list files (unchanged). Every image is natively 512x512 RGB; train/val masks are uint8 PNG {0,1}, test masks are float32 TIFF {0.0,1.0} (encoding is recorded per row). All splits are resized directly to the 256x256 network input (images PIL bilinear, masks nearest). Evaluation uses the 48 resized pairs: no four-tile inference, no reconstruction. BF1 is computed on the 256x256 final mask.",
+  "known_issues": [
+    "65 of 340 validation samples have a T2 image and mask byte-identical to a training sample (T1 differs; sha256 verified). The test split has no duplicates. The established 3600/340/48 partition is preserved unchanged by instruction; train with --allow-known-leakage. Validation F1 and the validation-selected threshold are mildly optimistic.",
+    "dataset mixes mask encodings 0_1 and 0_255 across files; encoding is recorded per row in the manifest"
+  ],
+  "dataset": "dsifn",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": {
+      "0_255": 1,
+      "0_1": 3430,
+      "EMPTY": 169
+    },
+    "val": {
+      "0_1": 323,
+      "EMPTY": 17
+    },
+    "test": {
+      "0_1": 48
+    }
+  },
+  "protocol_set": "orbit_v1",
+  "patch_extraction": {
+    "applies": false,
+    "note": "whole 512x512 images, no patch extraction; each image is resized directly to 256x256"
+  },
+  "expected": {
+    "counts": {
+      "train": 3600,
+      "val": 340,
+      "test": 48
+    },
+    "native_size_WxH": {
+      "train": [
+        512,
+        512
+      ],
+      "val": [
+        512,
+        512
+      ],
+      "test": [
+        512,
+        512
+      ]
+    },
+    "eval_resize": "direct_whole_image_256"
+  },
+  "accepted_leakage": [
+    {
+      "pair": "train/val",
+      "kind": "exact_duplicate_t2_sha",
+      "count": 65
+    }
+  ],
+  "sha256": {
+    "train": "037bff7774cace4c3bfd46919c5ee563b60f6ebae69417b71babcef3c8d3e02c",
+    "val": "8967116c015756303ed5204fe48a821575755fe8be420f7c9a82337f2cf5ba31",
+    "test": "225880cfba1221b2e3393a0fbf1d108e1fe545bad58a3bfd8652f8dbeb5c8d0a"
+  },
+  "manifest_hash": "020c68978ed237abefe8b722c14116d8eafdd888de7875a43e2ccf0a27cb5d04"
+}

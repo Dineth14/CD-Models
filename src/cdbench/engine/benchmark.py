@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from cdbench.configuration.loader import load_yaml, resolve_run_config
+from cdbench.configuration.loader import DatasetBlockedError, cli_protocol, load_yaml, resolve_run_config
 from cdbench.data.manifest import ManifestSet
 from cdbench.registry import build_adapter, get_spec, load_specs
 from cdbench.utils.env import environment_info, git_info
@@ -45,7 +45,7 @@ def plan_benchmark(spec_cfg: dict) -> tuple[list[dict], list[dict]]:
                 spec = specs.get(m)
                 if spec is None:
                     skipped.append({**e, "reason": "unknown model"}); continue
-                if spec.status in ("SOURCE_UNVERIFIED", "ENV_BLOCKED"):
+                if spec.status in ("SOURCE_UNVERIFIED", "ENV_BLOCKED", "NOT_IMPLEMENTED"):
                     skipped.append({**e, "reason": f"model status {spec.status}"}); continue
                 if spec.status == "TEST_ONLY":
                     skipped.append({**e, "reason": "TEST_ONLY fixture"}); continue
@@ -55,9 +55,9 @@ def plan_benchmark(spec_cfg: dict) -> tuple[list[dict], list[dict]]:
                     skipped.append({**e, "reason": f"dataset not supported by model ({spec.datasets})"}); continue
                 try:
                     cfg = resolve_run_config(m, d, protocol=protocol, overrides={"training": {"seed": sd, **spec_cfg.get("overrides", {})}})
-                except FileNotFoundError as ex:
+                except (FileNotFoundError, DatasetBlockedError) as ex:
                     skipped.append({**e, "reason": str(ex)}); continue
-                done = _completed(m, d, protocol, sd, cfg["training"]["epochs"], cfg["dataset"]["protocol_id"])
+                done = _completed(m, d, cfg["protocol"]["training_protocol"], sd, cfg["training"]["epochs"], cfg["dataset"]["protocol_id"])
                 e.update(epochs=cfg["training"]["epochs"], family=spec.family, environment=spec.environment, cfg=cfg)
                 (skipped if done else runnable).append({**e, "reason": f"already completed: {done}"} if done else e)
     return runnable, skipped
@@ -92,7 +92,8 @@ def run_benchmark(config_path: Path, *, dry_run: bool, device: str) -> None:
             if env_py is not None:    # model needs another conda env: run the same training through the CLI there
                 t = e["cfg"]["training"]
                 cmd = [str(env_py), "-m", "cdbench.cli", "train", "--model", e["model"], "--dataset", e["dataset"],
-                       "--seed", str(e["seed"]), "--epochs", str(e["epochs"]), "--device", spec_cfg.get("device", device)]
+                       "--protocol", e["protocol"], "--seed", str(e["seed"]), "--epochs", str(e["epochs"]),
+                       "--device", spec_cfg.get("device", device)]
                 rc = subprocess.call(cmd, env=dict(os.environ, CDBENCH_NO_DISPATCH="1"))
                 if rc:
                     raise RuntimeError(f"train subprocess in env {e['environment']} exited with {rc}")
@@ -135,7 +136,7 @@ def reproduce(run_ref: str, *, execute: bool, device: str) -> None:
     for p in problems:
         print("  PROBLEM:", p)
     t = cfg["training"]
-    print(f"  command: cdbench train --model {cfg['model']['name']} --dataset {cfg['dataset']['name']} --protocol {cfg['protocol']['training_protocol']}"
+    print(f"  command: cdbench train --model {cfg['model']['name']} --dataset {cfg['dataset']['name']} --protocol {cli_protocol(cfg)}"
           f" --seed {t['seed']} --epochs {t['epochs']} --batch-size {t['batch_size']}  (full resolved config: {run.path / 'config.yaml'})")
     if execute:
         if problems:

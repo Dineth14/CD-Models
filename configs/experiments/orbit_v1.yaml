@@ -1,0 +1,10 @@
+# orbit_v1 benchmark matrix (all registered READY models x the four orbit_v1 datasets).  ALWAYS dry-run first:
+#   cdbench benchmark --config configs/experiments/orbit_v1.yaml --dry-run
+# WHU-CD is BLOCKED while the original folder is unreadable (every WHU entry is skipped with that reason, never approximated).
+# LEVIR-CD+ has no independent test partition: its rows report VALIDATION results (leaderboard keeps them separate).
+protocol: orbit_v1
+seeds: [42]
+datasets: [dsifn, sysu, whu, levir_plus]
+models: all
+include_unverified: false
+device: cuda:0

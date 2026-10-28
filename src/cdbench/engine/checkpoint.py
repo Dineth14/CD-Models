@@ -70,15 +70,20 @@ def finalize_run(run_dir: Path) -> dict:
         verify_best_checkpoint(best)
     except Exception as e:
         problems.append(f"best checkpoint: {e}")
-    test_json = run_dir / "metrics" / "final_test.json"
+    try:
+        reported = read_json(run_dir / "run_manifest.json").get("reported_split", "test")
+    except Exception:
+        reported = "test"
+    fname = "final_test.json" if reported == "test" else "final_validation.json"
+    test_json = run_dir / "metrics" / fname
     if not test_json.exists():
-        problems.append("metrics/final_test.json missing (final test did not complete)")
+        problems.append(f"metrics/{fname} missing (final {'test' if reported == 'test' else 'validation report'} did not complete)")
     else:
         try:
             if "f1" not in read_json(test_json):
-                problems.append("final_test.json has no f1")
+                problems.append(f"{fname} has no f1")
         except Exception as e:
-            problems.append(f"final_test.json unreadable: {e}")
+            problems.append(f"{fname} unreadable: {e}")
     for rel in ("config.yaml", "run_manifest.json", "metrics/history.csv", "summary.json"):
         if not (run_dir / rel).exists():
             problems.append(f"{rel} missing")

@@ -71,12 +71,51 @@ def find_model_config(name: str, root: Path | None = None) -> Path:
     return hits[0]
 
 
-def load_dataset_config(name: str, root: Path | None = None) -> dict:
+DATASET_PROTOCOL_SETS = ("orbit_v1",)     # versioned, cross-dataset protocol sets (configs/datasets/<set>/<dataset>.yaml)
+
+
+class DatasetBlockedError(RuntimeError):
+    """The dataset of a protocol set cannot be built/used (e.g. unreadable source); never trained around."""
+
+
+def load_dataset_config(name: str, root: Path | None = None, protocol_set: str | None = None) -> dict:
     root = root or repo_root()
-    p = root / "configs" / "datasets" / f"{name}.yaml"
-    if not p.exists():
-        raise FileNotFoundError(f"unknown dataset '{name}': {p} does not exist")
+    if protocol_set:
+        if protocol_set not in DATASET_PROTOCOL_SETS:
+            raise ValueError(f"unknown dataset protocol set '{protocol_set}' (known: {DATASET_PROTOCOL_SETS})")
+        p = root / "configs" / "datasets" / protocol_set / f"{name}.yaml"
+        if not p.exists():
+            known = sorted(q.stem for q in p.parent.glob("*.yaml"))
+            raise FileNotFoundError(f"dataset '{name}' is not part of protocol set '{protocol_set}' (members: {known})")
+    else:
+        p = root / "configs" / "datasets" / f"{name}.yaml"
+        if not p.exists():
+            raise FileNotFoundError(f"unknown dataset '{name}': {p} does not exist")
     return load_yaml(p)
+
+
+def dataset_block_reason(dcfg: dict) -> str | None:
+    """Why a dataset config cannot be used right now (None = usable).  ``status: BLOCKED`` is permanent until edited;
+    ``blocked_unless_readable: <path>`` blocks only while that path cannot be listed (e.g. permission denied)."""
+    why = (dcfg.get("blocked_reason") or "source unavailable").strip()
+    if dcfg.get("status") == "BLOCKED":
+        return why
+    p = dcfg.get("blocked_unless_readable")
+    if p:
+        try:
+            os.listdir(p)
+        except OSError as e:
+            return f"{why} [{type(e).__name__} listing {p}]"
+    return None
+
+
+def protocol_set_members(protocol_set: str, root: Path | None = None) -> list[str]:
+    return sorted(q.stem for q in ((root or repo_root()) / "configs" / "datasets" / protocol_set).glob("*.yaml"))
+
+
+def cli_protocol(cfg: dict) -> str:
+    """Value to pass as ``--protocol`` to reproduce this resolved config."""
+    return cfg["protocol"].get("dataset_protocol_set") or cfg["protocol"]["training_protocol"]
 
 
 def resolve_run_config(model: str, dataset: str, *, protocol: str = "standardized",
@@ -84,8 +123,12 @@ def resolve_run_config(model: str, dataset: str, *, protocol: str = "standardize
                        root: Path | None = None) -> dict:
     """Return the fully resolved config dict for one (model, dataset, protocol) run."""
     root = root or repo_root()
-    if protocol not in ("standardized", "native"):
-        raise ValueError("protocol must be 'standardized' or 'native'")
+    if protocol not in ("standardized", "native", *DATASET_PROTOCOL_SETS):
+        raise ValueError(f"protocol must be 'standardized', 'native' or one of {DATASET_PROTOCOL_SETS}")
+    # a dataset protocol set (orbit_v1) fixes the dataset side (splits, preprocessing); training uses the standardized recipe
+    protocol_set = protocol if protocol in DATASET_PROTOCOL_SETS else None
+    if protocol_set:
+        protocol = "standardized"
     train_path = root / "configs" / "training" / f"{training}.yaml"
     if protocol == "native":
         native = root / "configs" / "training" / "original_protocols" / f"{model}.yaml"
@@ -96,13 +139,18 @@ def resolve_run_config(model: str, dataset: str, *, protocol: str = "standardize
         train_path = native
     cfg = {"training": load_yaml(train_path)}
     mcfg = load_yaml(find_model_config(model, root))
-    dcfg = load_dataset_config(dataset, root)
+    dcfg = load_dataset_config(dataset, root, protocol_set)
+    why = dataset_block_reason(dcfg)
+    if why:
+        raise DatasetBlockedError(f"dataset '{dataset}' is BLOCKED under protocol '{protocol_set or 'default'}': {why}")
     cfg["model"] = {k: v for k, v in mcfg.items() if k != "training"}
     cfg["dataset"] = {k: v for k, v in dcfg.items() if k != "training"}
     cfg["training"] = deep_merge(cfg["training"], mcfg.get("training", {}))
     cfg["training"] = deep_merge(cfg["training"], dcfg.get("training", {}))
     cfg["protocol"] = {"training_protocol": protocol, "training_config": train_path.name,
                        "metric_protocol": "SEM_GLOBAL_CHANGED_CLASS_V1", "bf1_protocol": "BF1_EUCLID_TOL2_GLOBAL_V1"}
+    if protocol_set:
+        cfg["protocol"]["dataset_protocol_set"] = protocol_set
     if overrides:
         cfg = deep_merge(cfg, overrides)
     return cfg

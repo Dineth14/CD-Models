@@ -26,15 +26,20 @@ def load_audit(ms: ManifestSet) -> dict | None:
 
 
 def write_summary(run: RunDir, cfg: dict, test: dict | None) -> dict:
+    """``test`` is the final-evaluation result of the reported split.  It is stored under ``test`` only when that split IS an
+    independent test; otherwise under ``validation`` (never relabelled)."""
     m = run.read_manifest()
+    keys = ("precision", "recall", "f1", "iou", "oa", "bf1", "threshold")
+    is_test = test is None or test.get("split", "test") == "test"
     summary = {"run_id": run.run_id, "status": m.get("status"), "model": cfg["model"]["name"],
                "dataset": cfg["dataset"]["name"], "dataset_protocol": cfg["dataset"]["protocol_id"],
                "training_protocol": cfg["protocol"]["training_protocol"], "seed": cfg["training"]["seed"],
                "epochs": cfg["training"]["epochs"], "best_epoch": m.get("best_epoch"),
                "params": m.get("params"), "smoke": bool(cfg.get("smoke")),
                "known_leakage": bool(cfg["dataset"].get("known_leakage")),
-               "test": None if test is None else {k: test[k] for k in
-                                                  ("precision", "recall", "f1", "iou", "oa", "bf1", "threshold")}}
+               "result_split": "test" if is_test else "validation", "independent_test": is_test,
+               "test": None if (test is None or not is_test) else {k: test[k] for k in keys},
+               "validation": None if (test is None or is_test) else {k: test[k] for k in keys}}
     write_json(run.path / "summary.json", summary)
     return summary
 
@@ -62,7 +67,8 @@ def execute_run(cfg: dict, adapter, *, family: str, device: str = "cuda:0", resu
             audit_status=why, training_protocol=cfg["protocol"], seed=cfg["training"]["seed"],
             epochs=cfg["training"]["epochs"], git=git_info(repo_root()), environment=environment_info(),
             smoke=bool(cfg.get("smoke")), threshold_policy=cfg["training"].get("threshold_source"),
-            dataset_known_leakage=bool(cfg["dataset"].get("known_leakage")))
+            dataset_known_leakage=bool(cfg["dataset"].get("known_leakage")),
+            reported_split=ms.reported_split, independent_test=ms.has_test)
         write_json(run.path / "environment.json", environment_info())
         write_json(run.path / "model_info.json", adapter.get_model_metadata())
     log = run.logger()
@@ -86,7 +92,7 @@ def finish_run(cfg, adapter, run: RunDir, ms: ManifestSet, *, device="cuda:0", m
     """Final test + finalisation.  A failed test keeps best.pth AND latest.pth."""
     from .tester import run_test
     log = run.logger()
-    run.set_status("testing")
+    run.set_status("testing")      # for protocols without an independent test this evaluates the (labelled) validation split
     try:
         test = run_test(cfg, adapter, run, ms, device=device, max_batches=max_test_batches,
                         save_predictions=save_predictions)
@@ -94,7 +100,8 @@ def finish_run(cfg, adapter, run: RunDir, ms: ManifestSet, *, device="cuda:0", m
         run.set_status("test_failed", error=f"{type(e).__name__}: {e}", traceback=traceback.format_exc())
         log.error("final test failed: %s; best.pth and latest.pth preserved ('cdbench test --run %s' to retry)", e, run.run_id)
         raise
-    run.set_status("completed", final_test_f1=test["f1"])
+    run.set_status("completed", final_f1=test["f1"], final_result_split=test.get("result_split", "test"),
+                   **({"final_test_f1": test["f1"]} if test.get("split", "test") == "test" else {"final_validation_f1": test["f1"]}))
     summary = write_summary(run, cfg, test)
     fin = finalize_run(run.path)
     run.update_manifest(retention=fin)

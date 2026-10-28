@@ -1,0 +1,31 @@
+# orbit_v1 / DSIFN-CD.  Spec: 3600 / 340 / 48 pairs, network input 256x256, native evaluation resolution 512x512.
+# The 48 native 512x512 test pairs are resized DIRECTLY to 256x256 (masks: nearest) -> 48 predictions.  No four-tile inference,
+# no reconstruction, no 2758/394/789 partition, no 3156-tile protocol.
+name: dsifn
+display_name: DSIFN-CD (orbit_v1)
+protocol_set: orbit_v1
+protocol_id: orbit_v1_dsifn_3600_340_48_direct256
+root: ${CDBENCH_DATA_DSIFN:-/marc-projects/hsi/Datasets/DSIFN-CD}
+input_size: [256, 256]
+known_leakage: true      # the established partition is preserved as-is; 65 of 340 val samples duplicate a train T2+mask (see known_issues)
+accepted_leakage:        # exact, versioned acceptance: any other or larger overlap still FAILs the audit
+  - {pair: train/val, kind: exact_duplicate_t2_sha, count: 65}
+expected:
+  counts: {train: 3600, val: 340, test: 48}
+  native_size_WxH: {train: [512, 512], val: [512, 512], test: [512, 512]}
+  eval_resize: direct_whole_image_256       # 48 test pairs -> 48 predictions of 256x256
+patch_extraction: {applies: false, note: "whole 512x512 images, no patch extraction; each image is resized directly to 256x256"}
+builder:
+  kind: list_files
+  split_dirs: {train: train, val: val, test: test}
+  t1_dir: A
+  t2_dir: B
+  mask_dir: label
+  mask_exts: [png, tif, tiff]
+  known_issues:
+    - "65 of 340 validation samples have a T2 image and mask byte-identical to a training sample (T1 differs; sha256 verified). The test split has no duplicates. The established 3600/340/48 partition is preserved unchanged by instruction; train with --allow-known-leakage. Validation F1 and the validation-selected threshold are mildly optimistic."
+  protocol_notes: >
+    Established 3600 / 340 / 48 partition from the dataset's own list files (unchanged). Every image is natively 512x512 RGB;
+    train/val masks are uint8 PNG {0,1}, test masks are float32 TIFF {0.0,1.0} (encoding is recorded per row). All splits
+    are resized directly to the 256x256 network input (images PIL bilinear, masks nearest). Evaluation uses the 48 resized
+    pairs: no four-tile inference, no reconstruction. BF1 is computed on the 256x256 final mask.

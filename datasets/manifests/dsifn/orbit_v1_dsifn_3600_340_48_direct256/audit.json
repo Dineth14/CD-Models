@@ -1,0 +1,83 @@
+{
+  "protocol_id": "orbit_v1_dsifn_3600_340_48_direct256",
+  "manifest_hash": "020c68978ed237abefe8b722c14116d8eafdd888de7875a43e2ccf0a27cb5d04",
+  "root": "/marc-projects/hsi/Datasets/DSIFN-CD",
+  "splits": {
+    "train": {
+      "count": 3600,
+      "scanned": 3600,
+      "image_sizes_WxH": {
+        "512x512": 3600
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 3431,
+      "error_examples": []
+    },
+    "val": {
+      "count": 340,
+      "scanned": 340,
+      "image_sizes_WxH": {
+        "512x512": 340
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 323,
+      "error_examples": []
+    },
+    "test": {
+      "count": 48,
+      "scanned": 48,
+      "image_sizes_WxH": {
+        "512x512": 48
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 48,
+      "error_examples": []
+    }
+  },
+  "problems": [],
+  "warnings": [
+    "ACCEPTED known leakage by protocol: train/val 65 x exact_duplicate_t2_sha (established partition preserved)",
+    "documented: 65 of 340 validation samples have a T2 image and mask byte-identical to a training sample (T1 differs; sha256 verified). The test split has no duplicates. The established 3600/340/48 partition is preserved unchanged by instruction; train with --allow-known-leakage. Validation F1 and the validation-selected threshold are mildly optimistic.",
+    "documented: dataset mixes mask encodings 0_1 and 0_255 across files; encoding is recorded per row in the manifest"
+  ],
+  "full_scan": true,
+  "has_independent_test": true,
+  "accepted_leakage": [
+    {
+      "pair": "train/val",
+      "kind": "exact_duplicate_t2_sha",
+      "count": 65
+    }
+  ],
+  "leakage": [],
+  "expected_check": {
+    "checks": {
+      "counts": {
+        "ok": true,
+        "detail": "expected {'train': 3600, 'val': 340, 'test': 48}, found {'train': 3600, 'val': 340, 'test': 48}"
+      },
+      "independent_test_declared": {
+        "ok": true,
+        "detail": "manifest has_independent_test=True"
+      },
+      "native_size_WxH[train]": {
+        "ok": true,
+        "detail": "expected only 512x512, found {'512x512': 3600}"
+      },
+      "native_size_WxH[val]": {
+        "ok": true,
+        "detail": "expected only 512x512, found {'512x512': 340}"
+      },
+      "native_size_WxH[test]": {
+        "ok": true,
+        "detail": "expected only 512x512, found {'512x512': 48}"
+      }
+    },
+    "mismatches": []
+  },
+  "status": "WARN",
+  "seconds": 666.7
+}

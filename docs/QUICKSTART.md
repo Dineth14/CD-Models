@@ -12,3 +12,13 @@ cdbench leaderboard --dataset sysu
 ```
 Always look at `nvidia-smi` first: the GPUs on ada are shared. Try the plumbing cheaply with
 `cdbench train ... --smoke-batches 2 --epochs 1` (marked `smoke`, never ranked).
+
+## `orbit_v1` datasets (fixed splits and evaluation)
+
+```bash
+cdbench datasets prepare --protocol orbit_v1 --all && cdbench datasets audit --protocol orbit_v1 --all
+cdbench train --model bit_cd --dataset dsifn --protocol orbit_v1 --epochs 200
+cdbench train --model bit_cd --dataset levir_plus --protocol orbit_v1 --epochs 200   # no test partition: reports VALIDATION results
+cdbench benchmark --config configs/experiments/orbit_v1.yaml --dry-run
+```
+`--dataset whu` is BLOCKED under `orbit_v1` until the original WHU-CD folder is readable (exit code 3 with the reason).

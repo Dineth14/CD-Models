@@ -16,6 +16,18 @@ IMAGENET_STD = (0.229, 0.224, 0.225)
 _MASK_ENCODINGS = {"0_255": (0, 255), "0_1": (0, 1)}
 
 
+# Documented preprocessing of the shared loader (recorded in run configs / docs/ORBIT_DATASET_PROTOCOL.md).
+PREPROCESSING = {
+    "resize": "direct resize of the whole image to input_size (no tiling, no cropping, no reconstruction)",
+    "image_interpolation": "PIL BILINEAR",
+    "mask_interpolation": "PIL NEAREST",
+    "normalization": "ImageNet mean/std on [0,1] pixels (standardized choice; not specified by any protocol)",
+    "train_augmentation": "synchronized horizontal flip p=0.5, vertical flip p=0.5, rot90 k~U{0..3} on T1/T2/mask "
+                          "(standardized choice; probabilities are NOT taken from any published recipe)",
+    "val_test_augmentation": "none (deterministic)",
+}
+
+
 def read_rgb(path: Path) -> np.ndarray:
     with Image.open(path) as im:
         return np.asarray(im.convert("RGB"), dtype=np.uint8)
@@ -61,6 +73,9 @@ class ChangeDetectionDataset(Dataset):
     def __init__(self, manifest: ManifestSet, split: str, *, input_size=(256, 256),
                  mask_encoding: str = "0_255", train: bool | None = None,
                  mean=IMAGENET_MEAN, std=IMAGENET_STD, seed: int = 0, edge_spec=None):
+        if split == "test" and not manifest.has_test:
+            raise ValueError(f"protocol '{manifest.protocol_id}' has no independent test partition; its selected "
+                             "validation result is the reported result (never relabel validation data as test)")
         self.manifest = manifest
         self.split = split
         self.rows = manifest.rows(split)

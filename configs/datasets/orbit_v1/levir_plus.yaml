@@ -1,0 +1,32 @@
+# orbit_v1 / LEVIR-CD+.  Spec: 637 train source pairs (10192 patches) / 348 VALIDATION source pairs (5568 patches), 256x256
+# nonoverlapping patches (16 per source), NO independent test partition.  The 348 pairs select checkpoints and thresholds and
+# are the reported result: every reported number is labelled VALIDATION.  No 80/20 re-split, nothing moved between partitions.
+name: levir_plus
+display_name: LEVIR-CD+ (orbit_v1, validation-only)
+protocol_set: orbit_v1
+protocol_id: orbit_v1_levir_plus_637_348_val_only
+root: ${CDBENCH_DATA_LEVIR:-/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val}
+input_size: [256, 256]
+known_leakage: false
+expected:
+  counts: {train: 10192, val: 5568, test: 0}
+  native_size_WxH: {train: [256, 256], val: [256, 256]}
+  source_pairs: {train: 637, val: 348}
+  patches_per_source: 16
+patch_extraction: {size: 256, stride: 256, overlap: false, patches_per_source: 16, source_size: 1024, coordinates: "origin_y/origin_x in the manifest (from the _yYYYY_xXXXX file-name suffix)"}
+builder:
+  kind: list_files
+  has_test: false
+  split_dirs: {train: train, val: val, test: test}   # test dir exists on disk (a copy of the 348 val pairs) but is never used
+  t1_dir: A
+  t2_dir: B
+  mask_dir: Mask      # `label` is a symlink into an unreadable home; Mask/ is the readable real directory
+  mask_exts: [png]
+  source_regex: '^(?P<source>.+)_y(?P<y>\d+)_x(?P<x>\d+)\.'
+  known_issues:
+    - "VALIDATION-ONLY protocol: the 348 validation pairs also select the checkpoint and threshold, so reported numbers are selection-split numbers, not independent test results. The on-disk test/ directory (a copy of the same 348 pairs) is intentionally unused."
+  protocol_notes: >
+    Train = the 637 source pairs (10192 patches), val = the 348 source pairs (5568 patches) of the prepared folder
+    LEVIR-CD-plus-256-test-as-val (its own list/train.txt and list/val.txt). Patches are nonoverlapping 256x256 crops, 16 per
+    1024x1024 source pair, coordinates recorded. No independent test partition exists in this protocol and none is created;
+    final evaluation reports the best-checkpoint VALIDATION result (result_split = validation).

@@ -1,0 +1,93 @@
+{
+  "protocol_id": "orbit_v1_levir_plus_637_348_val_only",
+  "manifest_hash": "443f5174e210ccdee5a8e6919b6a2600540b60d1a0f5cab6f48961f9e3aeb4ad",
+  "root": "/marc-projects/hsi/Datasets/LEVIR-CD-plus-256-test-as-val",
+  "splits": {
+    "train": {
+      "count": 10192,
+      "scanned": 10192,
+      "image_sizes_WxH": {
+        "256x256": 10192
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 4538,
+      "error_examples": []
+    },
+    "val": {
+      "count": 5568,
+      "scanned": 5568,
+      "image_sizes_WxH": {
+        "256x256": 5568
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 2052,
+      "error_examples": []
+    },
+    "test": {
+      "count": 0,
+      "scanned": 0,
+      "image_sizes_WxH": {},
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 0,
+      "error_examples": []
+    }
+  },
+  "problems": [],
+  "warnings": [
+    "documented: VALIDATION-ONLY protocol: the 348 validation pairs also select the checkpoint and threshold, so reported numbers are selection-split numbers, not independent test results. The on-disk test/ directory (a copy of the same 348 pairs) is intentionally unused."
+  ],
+  "full_scan": true,
+  "has_independent_test": false,
+  "accepted_leakage": [],
+  "leakage": [],
+  "expected_check": {
+    "checks": {
+      "counts": {
+        "ok": true,
+        "detail": "expected {'train': 10192, 'val': 5568, 'test': 0}, found {'train': 10192, 'val': 5568, 'test': 0}"
+      },
+      "independent_test_declared": {
+        "ok": true,
+        "detail": "manifest has_independent_test=False"
+      },
+      "native_size_WxH[train]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 10192}"
+      },
+      "native_size_WxH[val]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 5568}"
+      },
+      "source_pairs[train]": {
+        "ok": true,
+        "detail": "expected 637, found 637"
+      },
+      "patches_per_source[train]": {
+        "ok": true,
+        "detail": "expected 16 everywhere; deviating sources: {} (0)"
+      },
+      "nonoverlapping_grid[train]": {
+        "ok": true,
+        "detail": "patch origins must be distinct multiples of stride 256 inside a 1024px source; violating sources: [] (0)"
+      },
+      "source_pairs[val]": {
+        "ok": true,
+        "detail": "expected 348, found 348"
+      },
+      "patches_per_source[val]": {
+        "ok": true,
+        "detail": "expected 16 everywhere; deviating sources: {} (0)"
+      },
+      "nonoverlapping_grid[val]": {
+        "ok": true,
+        "detail": "patch origins must be distinct multiples of stride 256 inside a 1024px source; violating sources: [] (0)"
+      }
+    },
+    "mismatches": []
+  },
+  "status": "WARN",
+  "seconds": 2084.5
+}

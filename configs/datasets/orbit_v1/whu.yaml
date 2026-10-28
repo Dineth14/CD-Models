@@ -1,0 +1,31 @@
+# orbit_v1 / WHU-CD.  Spec: 6096 / 762 / 762 nonoverlapping 256x256 patches, the ORIGINAL train/val/test assignment preserved,
+# never re-drawn.  The only holder of that assignment (and its patch pixels) is the legacy folder below, which this account
+# cannot read; nothing is fabricated from other sources (the official 1260/690-tile archive has a different split and count).
+name: whu
+display_name: WHU-CD (orbit_v1)
+protocol_set: orbit_v1
+protocol_id: orbit_v1_whu_6096_762_762
+root: ${CDBENCH_DATA_WHU:-/marc-projects/hsi/Datasets/WHU-CD}
+input_size: [256, 256]
+known_leakage: false
+blocked_unless_readable: ${CDBENCH_DATA_WHU:-/marc-projects/hsi/Datasets/WHU-CD}/train/A
+blocked_reason: >
+  The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by
+  this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be
+  inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count).
+  Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below.
+expected:
+  counts: {train: 6096, val: 762, test: 762}
+  native_size_WxH: {train: [256, 256], val: [256, 256], test: [256, 256]}
+patch_extraction: {size: 256, stride: 256, overlap: false, source: "very-high-resolution aerial imagery of Christchurch, New Zealand", coordinates: "not recoverable without the pixels; scripts/locate_whu_patches.py recovers them once readable"}
+builder:
+  kind: dir_scan
+  split_dirs: {train: train, val: val, test: test}
+  t1_dir: A
+  t2_dir: B
+  mask_dir: label
+  mask_exts: [png]
+  known_issues:
+    - "Name-level evidence only (listing of generated_dataset_views/whu_cd/legacy_list): 6096 train, 762 val, 762 test patch names per A/B/label. Image content, masks and coordinates unverified."
+  protocol_notes: >
+    Original assignment preserved by reading the dataset's own split directories; no random re-partition.

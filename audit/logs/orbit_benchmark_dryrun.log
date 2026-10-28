@@ -1,0 +1,206 @@
+plan: 90 run(s) to execute, 114 skipped
+  RUN   bifa                    dsifn       seed=42 epochs=200 env=cdbench
+  RUN   bifa                    sysu        seed=42 epochs=200 env=cdbench
+  RUN   bifa                    levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   bit_cd                  dsifn       seed=42 epochs=200 env=cdbench
+  RUN   bit_cd                  sysu        seed=42 epochs=200 env=cdbench
+  RUN   bit_cd                  levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   cd_lamba                dsifn       seed=42 epochs=200 env=cdbench-mamba
+  RUN   cd_lamba                sysu        seed=42 epochs=200 env=cdbench-mamba
+  RUN   cd_lamba                levir_plus  seed=42 epochs=200 env=cdbench-mamba
+  RUN   cdmamba                 dsifn       seed=42 epochs=200 env=cdbench-mamba
+  RUN   cdmamba                 sysu        seed=42 epochs=200 env=cdbench-mamba
+  RUN   cdmamba                 levir_plus  seed=42 epochs=200 env=cdbench-mamba
+  RUN   cgnet                   dsifn       seed=42 epochs=200 env=cdbench
+  RUN   cgnet                   sysu        seed=42 epochs=200 env=cdbench
+  RUN   cgnet                   levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   change3d                dsifn       seed=42 epochs=200 env=cdbench
+  RUN   change3d                sysu        seed=42 epochs=200 env=cdbench
+  RUN   change3d                levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   changeformer            dsifn       seed=42 epochs=200 env=cdbench
+  RUN   changeformer            sysu        seed=42 epochs=200 env=cdbench
+  RUN   changeformer            levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   changemamba             dsifn       seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba             sysu        seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba             levir_plus  seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba_base        dsifn       seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba_base        sysu        seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba_base        levir_plus  seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba_small       dsifn       seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba_small       sysu        seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba_small       levir_plus  seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba_tiny        dsifn       seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba_tiny        sysu        seed=42 epochs=200 env=cdbench-mamba
+  RUN   changemamba_tiny        levir_plus  seed=42 epochs=200 env=cdbench-mamba
+  RUN   dsamnet                 dsifn       seed=42 epochs=200 env=cdbench
+  RUN   dsamnet                 sysu        seed=42 epochs=200 env=cdbench
+  RUN   dsamnet                 levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   dsifn                   dsifn       seed=42 epochs=200 env=cdbench
+  RUN   dsifn                   sysu        seed=42 epochs=200 env=cdbench
+  RUN   dsifn                   levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   edgerefnet              dsifn       seed=42 epochs=200 env=cdbench
+  RUN   edgerefnet              sysu        seed=42 epochs=200 env=cdbench
+  RUN   edgerefnet              levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   egafnet                 dsifn       seed=42 epochs=200 env=cdbench
+  RUN   egafnet                 sysu        seed=42 epochs=200 env=cdbench
+  RUN   egafnet                 levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   egenet                  dsifn       seed=42 epochs=200 env=cdbench
+  RUN   egenet                  sysu        seed=42 epochs=200 env=cdbench
+  RUN   egenet                  levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   egpnet                  dsifn       seed=42 epochs=200 env=cdbench
+  RUN   egpnet                  sysu        seed=42 epochs=200 env=cdbench
+  RUN   egpnet                  levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   egrcnn                  dsifn       seed=42 epochs=200 env=cdbench
+  RUN   egrcnn                  sysu        seed=42 epochs=200 env=cdbench
+  RUN   egrcnn                  levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   elgcnet                 dsifn       seed=42 epochs=200 env=cdbench
+  RUN   elgcnet                 sysu        seed=42 epochs=200 env=cdbench
+  RUN   elgcnet                 levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   fc_ef                   dsifn       seed=42 epochs=200 env=cdbench
+  RUN   fc_ef                   sysu        seed=42 epochs=200 env=cdbench
+  RUN   fc_ef                   levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   fc_siam_conc            dsifn       seed=42 epochs=200 env=cdbench
+  RUN   fc_siam_conc            sysu        seed=42 epochs=200 env=cdbench
+  RUN   fc_siam_conc            levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   fc_siam_diff            dsifn       seed=42 epochs=200 env=cdbench
+  RUN   fc_siam_diff            sysu        seed=42 epochs=200 env=cdbench
+  RUN   fc_siam_diff            levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   hanet                   dsifn       seed=42 epochs=200 env=cdbench
+  RUN   hanet                   sysu        seed=42 epochs=200 env=cdbench
+  RUN   hanet                   levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   ifnet                   dsifn       seed=42 epochs=200 env=cdbench
+  RUN   ifnet                   sysu        seed=42 epochs=200 env=cdbench
+  RUN   ifnet                   levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   rsm_cd                  dsifn       seed=42 epochs=200 env=cdbench-mamba
+  RUN   rsm_cd                  sysu        seed=42 epochs=200 env=cdbench-mamba
+  RUN   rsm_cd                  levir_plus  seed=42 epochs=200 env=cdbench-mamba
+  RUN   sam_mamba_hiera_base    dsifn       seed=42 epochs=200 env=cdbench-mamba
+  RUN   sam_mamba_hiera_base    sysu        seed=42 epochs=200 env=cdbench-mamba
+  RUN   sam_mamba_hiera_base    levir_plus  seed=42 epochs=200 env=cdbench-mamba
+  RUN   schanger                dsifn       seed=42 epochs=200 env=cdbench
+  RUN   schanger                sysu        seed=42 epochs=200 env=cdbench
+  RUN   schanger                levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   siam_nestedunet         dsifn       seed=42 epochs=200 env=cdbench
+  RUN   siam_nestedunet         sysu        seed=42 epochs=200 env=cdbench
+  RUN   siam_nestedunet         levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   stanet                  dsifn       seed=42 epochs=200 env=cdbench
+  RUN   stanet                  sysu        seed=42 epochs=200 env=cdbench
+  RUN   stanet                  levir_plus  seed=42 epochs=200 env=cdbench
+  RUN   tinycd                  dsifn       seed=42 epochs=200 env=cdbench
+  RUN   tinycd                  sysu        seed=42 epochs=200 env=cdbench
+  RUN   tinycd                  levir_plus  seed=42 epochs=200 env=cdbench
+  SKIP  bcnet                   dsifn       seed=42  model status SOURCE_UNVERIFIED
+  SKIP  bcnet                   sysu        seed=42  model status SOURCE_UNVERIFIED
+  SKIP  bcnet                   whu         seed=42  model status SOURCE_UNVERIFIED
+  SKIP  bcnet                   levir_plus  seed=42  model status SOURCE_UNVERIFIED
+  SKIP  bifa                    whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  bit_cd                  whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  cd_lamba                whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  cd_stmamba              dsifn       seed=42  model status SOURCE_UNVERIFIED
+  SKIP  cd_stmamba              sysu        seed=42  model status SOURCE_UNVERIFIED
+  SKIP  cd_stmamba              whu         seed=42  model status SOURCE_UNVERIFIED
+  SKIP  cd_stmamba              levir_plus  seed=42  model status SOURCE_UNVERIFIED
+  SKIP  cdmamba                 whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  cgnet                   whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  change3d                whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  changeformer            whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  changeformer_t3recipe   dsifn       seed=42  model status ENV_BLOCKED
+  SKIP  changeformer_t3recipe   sysu        seed=42  model status ENV_BLOCKED
+  SKIP  changeformer_t3recipe   whu         seed=42  model status ENV_BLOCKED
+  SKIP  changeformer_t3recipe   levir_plus  seed=42  model status ENV_BLOCKED
+  SKIP  changemamba             whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  changemamba_base        whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  changemamba_small       whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  changemamba_tiny        whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  changer                 dsifn       seed=42  model status ENV_BLOCKED
+  SKIP  changer                 sysu        seed=42  model status ENV_BLOCKED
+  SKIP  changer                 whu         seed=42  model status ENV_BLOCKED
+  SKIP  changer                 levir_plus  seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full           dsifn       seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full           sysu        seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full           whu         seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full           levir_plus  seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full_seed1     dsifn       seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full_seed1     sysu        seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full_seed1     whu         seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full_seed1     levir_plus  seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full_seed2     dsifn       seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full_seed2     sysu        seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full_seed2     whu         seed=42  model status ENV_BLOCKED
+  SKIP  changet3_full_seed2     levir_plus  seed=42  model status ENV_BLOCKED
+  SKIP  changet3_global         dsifn       seed=42  model status ENV_BLOCKED
+  SKIP  changet3_global         sysu        seed=42  model status ENV_BLOCKED
+  SKIP  changet3_global         whu         seed=42  model status ENV_BLOCKED
+  SKIP  changet3_global         levir_plus  seed=42  model status ENV_BLOCKED
+  SKIP  changet3_local          dsifn       seed=42  model status ENV_BLOCKED
+  SKIP  changet3_local          sysu        seed=42  model status ENV_BLOCKED
+  SKIP  changet3_local          whu         seed=42  model status ENV_BLOCKED
+  SKIP  changet3_local          levir_plus  seed=42  model status ENV_BLOCKED
+  SKIP  changet3_noupd          dsifn       seed=42  model status ENV_BLOCKED
+  SKIP  changet3_noupd          sysu        seed=42  model status ENV_BLOCKED
+  SKIP  changet3_noupd          whu         seed=42  model status ENV_BLOCKED
+  SKIP  changet3_noupd          levir_plus  seed=42  model status ENV_BLOCKED
+  SKIP  changet3_pre            dsifn       seed=42  model status ENV_BLOCKED
+  SKIP  changet3_pre            sysu        seed=42  model status ENV_BLOCKED
+  SKIP  changet3_pre            whu         seed=42  model status ENV_BLOCKED
+  SKIP  changet3_pre            levir_plus  seed=42  model status ENV_BLOCKED
+  SKIP  changet3_pre_ld         dsifn       seed=42  model status ENV_BLOCKED
+  SKIP  changet3_pre_ld         sysu        seed=42  model status ENV_BLOCKED
+  SKIP  changet3_pre_ld         whu         seed=42  model status ENV_BLOCKED
+  SKIP  changet3_pre_ld         levir_plus  seed=42  model status ENV_BLOCKED
+  SKIP  dsamnet                 whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  dsifn                   whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  easm                    dsifn       seed=42  model status SOURCE_UNVERIFIED
+  SKIP  easm                    sysu        seed=42  model status SOURCE_UNVERIFIED
+  SKIP  easm                    whu         seed=42  model status SOURCE_UNVERIFIED
+  SKIP  easm                    levir_plus  seed=42  model status SOURCE_UNVERIFIED
+  SKIP  edgerefnet              whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  eg_sfenet               dsifn       seed=42  model status SOURCE_UNVERIFIED
+  SKIP  eg_sfenet               sysu        seed=42  model status SOURCE_UNVERIFIED
+  SKIP  eg_sfenet               whu         seed=42  model status SOURCE_UNVERIFIED
+  SKIP  eg_sfenet               levir_plus  seed=42  model status SOURCE_UNVERIFIED
+  SKIP  egafnet                 whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  egctnet                 dsifn       seed=42  model status NOT_IMPLEMENTED
+  SKIP  egctnet                 sysu        seed=42  model status NOT_IMPLEMENTED
+  SKIP  egctnet                 whu         seed=42  model status NOT_IMPLEMENTED
+  SKIP  egctnet                 levir_plus  seed=42  model status NOT_IMPLEMENTED
+  SKIP  egenet                  whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  egpnet                  whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  egrcnn                  whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  elgcnet                 whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  fc_ef                   whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  fc_siam_conc            whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  fc_siam_diff            whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  hanet                   whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  ifnet                   whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  lrnet                   dsifn       seed=42  model status NOT_IMPLEMENTED
+  SKIP  lrnet                   sysu        seed=42  model status NOT_IMPLEMENTED
+  SKIP  lrnet                   whu         seed=42  model status NOT_IMPLEMENTED
+  SKIP  lrnet                   levir_plus  seed=42  model status NOT_IMPLEMENTED
+  SKIP  mamba_cd                dsifn       seed=42  model status SOURCE_UNVERIFIED
+  SKIP  mamba_cd                sysu        seed=42  model status SOURCE_UNVERIFIED
+  SKIP  mamba_cd                whu         seed=42  model status SOURCE_UNVERIFIED
+  SKIP  mamba_cd                levir_plus  seed=42  model status SOURCE_UNVERIFIED
+  SKIP  peftcd_dinov3           dsifn       seed=42  model status SOURCE_UNVERIFIED
+  SKIP  peftcd_dinov3           sysu        seed=42  model status SOURCE_UNVERIFIED
+  SKIP  peftcd_dinov3           whu         seed=42  model status SOURCE_UNVERIFIED
+  SKIP  peftcd_dinov3           levir_plus  seed=42  model status SOURCE_UNVERIFIED
+  SKIP  peftcd_sam2             dsifn       seed=42  model status SOURCE_UNVERIFIED
+  SKIP  peftcd_sam2             sysu        seed=42  model status SOURCE_UNVERIFIED
+  SKIP  peftcd_sam2             whu         seed=42  model status SOURCE_UNVERIFIED
+  SKIP  peftcd_sam2             levir_plus  seed=42  model status SOURCE_UNVERIFIED
+  SKIP  rsm_cd                  whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  sam_mamba_hiera_base    whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  schanger                whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  siam_nestedunet         whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  stanet                  whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+  SKIP  tiny_edge_siamese       dsifn       seed=42  TEST_ONLY fixture
+  SKIP  tiny_edge_siamese       sysu        seed=42  TEST_ONLY fixture
+  SKIP  tiny_edge_siamese       whu         seed=42  TEST_ONLY fixture
+  SKIP  tiny_edge_siamese       levir_plus  seed=42  TEST_ONLY fixture
+  SKIP  tiny_siamese            dsifn       seed=42  TEST_ONLY fixture
+  SKIP  tiny_siamese            sysu        seed=42  TEST_ONLY fixture
+  SKIP  tiny_siamese            whu         seed=42  TEST_ONLY fixture
+  SKIP  tiny_siamese            levir_plus  seed=42  TEST_ONLY fixture
+  SKIP  tinycd                  whu         seed=42  dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+dry run: nothing executed.

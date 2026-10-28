@@ -54,6 +54,17 @@ class ManifestSet:
     def root(self) -> Path:
         return Path(self.meta["root"])
 
+    @property
+    def has_test(self) -> bool:
+        """False for protocols without an independent test partition (e.g. orbit_v1 LEVIR-CD+): ``test.csv`` is then
+        header-only, no test stage runs, and the selected *validation* result is what gets reported."""
+        return bool(self.meta.get("has_independent_test", True))
+
+    @property
+    def reported_split(self) -> str:
+        """Split the final reported metrics come from: 'test' when an independent test exists, else 'val'."""
+        return "test" if self.has_test else "val"
+
     def rows(self, split: str) -> list[dict]:
         return read_split_csv(self.directory / f"{split}.csv")
 
@@ -72,8 +83,11 @@ class ManifestSet:
 
 def write_manifest_set(directory: Path, root: Path, protocol_id: str, split_rows: dict[str, list[dict]],
                        *, split_source: str, seed: int | None, notes: str = "",
-                       known_issues: list[str] | None = None, extra: dict | None = None) -> ManifestSet:
+                       known_issues: list[str] | None = None, extra: dict | None = None,
+                       has_independent_test: bool = True) -> ManifestSet:
     directory = Path(directory)
+    if not has_independent_test and split_rows["test"]:
+        raise ValueError("a protocol declared without an independent test partition must not carry test rows")
     for s in SPLITS:
         write_split_csv(directory / f"{s}.csv", split_rows[s])
     meta = {
@@ -82,6 +96,8 @@ def write_manifest_set(directory: Path, root: Path, protocol_id: str, split_rows
         "split_source": split_source,
         "split_seed": seed,
         "counts": {s: len(split_rows[s]) for s in SPLITS},
+        "has_independent_test": has_independent_test,
+        "reported_split": "test" if has_independent_test else "val",
         "notes": notes,
         "known_issues": known_issues or [],
         **(extra or {}),

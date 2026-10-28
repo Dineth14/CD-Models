@@ -1,0 +1,80 @@
+{
+  "created": "2026-10-28T17:09:20",
+  "protocol_set": "orbit_v1",
+  "args": {
+    "datasets": [
+      "whu"
+    ],
+    "sample_per_split": 256,
+    "skip_rebuild": false,
+    "skip_models": false,
+    "models": [
+      "fc_siam_diff"
+    ],
+    "mamba_models": [
+      "cd_lamba"
+    ],
+    "out": "results/reports/_orbit_parts/whu"
+  },
+  "datasets": {
+    "whu": {
+      "dataset": "whu",
+      "protocol_id": "orbit_v1_whu_6096_762_762",
+      "checks": {
+        "config_and_manifest": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "sample_counts": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "dimensions_and_masks": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "temporal_pairing": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "source_disjointness": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "patch_geometry": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "manifest_reproducibility": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "deterministic_loading": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "loader_smoke": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "model_compat": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        }
+      },
+      "status": "BLOCKED",
+      "blocked_reason": "The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]"
+    }
+  },
+  "seconds": 0.4
+}

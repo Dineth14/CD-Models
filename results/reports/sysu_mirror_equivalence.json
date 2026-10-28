@@ -1,0 +1,50 @@
+{
+  "original": "/marc-projects/hsi/Datasets/SYSU-CD",
+  "mirror": "/marc-projects/hsi/Datasets/SYSU-CD-hf",
+  "splits": {
+    "train": {
+      "mirror_count": 12000,
+      "mirror_unique_pairs": 12000,
+      "mirror_unreadable": 0,
+      "original_list_entries": 12000,
+      "original_pairs_readable": 7646,
+      "original_pairs_unreadable": 4354,
+      "match_of_readable": {
+        "same_split": 7646
+      },
+      "label_compare_for_same_split_matches": {
+        "original_unreadable": 7646
+      },
+      "verified_all": false,
+      "verified_readable_subset_consistent": true
+    },
+    "val": {
+      "mirror_count": 4000,
+      "mirror_unique_pairs": 4000,
+      "mirror_unreadable": 0,
+      "original_list_entries": 4000,
+      "original_pairs_readable": 0,
+      "original_pairs_unreadable": 4000,
+      "match_of_readable": {},
+      "label_compare_for_same_split_matches": {},
+      "verified_all": false,
+      "verified_readable_subset_consistent": false
+    },
+    "test": {
+      "mirror_count": 4000,
+      "mirror_unique_pairs": 4000,
+      "mirror_unreadable": 0,
+      "original_list_entries": 4000,
+      "original_pairs_readable": 4000,
+      "original_pairs_unreadable": 0,
+      "match_of_readable": {
+        "same_split": 4000
+      },
+      "label_compare_for_same_split_matches": {
+        "identical": 4000
+      },
+      "verified_all": true,
+      "verified_readable_subset_consistent": true
+    }
+  }
+}

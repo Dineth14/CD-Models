@@ -89,28 +89,34 @@ def cmd_models(a):
 
 
 def cmd_datasets(a):
-    from cdbench.configuration.loader import load_dataset_config
+    from cdbench.configuration.loader import dataset_block_reason, load_dataset_config, protocol_set_members
     from cdbench.data.audit import audit_manifest
     from cdbench.data.manifest import ManifestSet
     from cdbench.data.prepare import prepare_dataset
     from cdbench.engine.pipeline import manifest_dir_for
     from cdbench.utils.paths import repo_root
-    names = sorted(p.stem for p in (repo_root() / "configs" / "datasets").glob("*.yaml"))
+    pset = getattr(a, "protocol", None)
+    names = (protocol_set_members(pset) if pset
+             else sorted(p.stem for p in (repo_root() / "configs" / "datasets").glob("*.yaml")))
     if a.datasets_cmd == "list":
         for n in names:
-            d = load_dataset_config(n)
+            d = load_dataset_config(n, protocol_set=pset)
             md = manifest_dir_for({"dataset": d})
             state = "manifest ready" if (md / "split_manifest.json").exists() else "not prepared"
             audit = md / "audit.json"
             st = json.loads(audit.read_text())["status"] if audit.exists() else "not audited"
-            print(f"{n:<16}{d['protocol_id']:<34}{state:<16}audit: {st}")
+            print(f"{n:<16}{d['protocol_id']:<40}{state:<16}audit: {st}" + ("   [BLOCKED]" if dataset_block_reason(d) else ""))
         return
     targets = names if getattr(a, "all", False) else [a.dataset]
     for n in targets:
         if n is None:
             _die("give --dataset NAME or --all")
-        d = load_dataset_config(n)
+        d = load_dataset_config(n, protocol_set=pset)
         cfg = {"dataset": d}
+        why = dataset_block_reason(d)
+        if why:
+            print(f"{n}: BLOCKED under {pset or 'this config'} - {why}")
+            continue
         if a.datasets_cmd == "prepare":
             try:
                 ms = prepare_dataset(cfg, force=a.force)
@@ -135,7 +141,11 @@ def _build(a, protocol_default="standardized"):
         _die(f"model '{a.model}' is {spec.status}: {spec.notes}", 3)
     if spec.datasets and a.dataset not in spec.datasets:
         _die(f"model '{a.model}' does not support dataset '{a.dataset}' (supported: {spec.datasets})")
-    cfg = resolve_run_config(a.model, a.dataset, protocol=getattr(a, "protocol", protocol_default), overrides=_overrides(a))
+    from cdbench.configuration.loader import DatasetBlockedError
+    try:
+        cfg = resolve_run_config(a.model, a.dataset, protocol=getattr(a, "protocol", protocol_default), overrides=_overrides(a))
+    except DatasetBlockedError as e:
+        _die(str(e), 3)
     return spec, cfg, build_adapter(cfg)
 
 
@@ -207,14 +217,16 @@ def cmd_runs(a):
     from cdbench.utils.io import read_json
     from cdbench.utils.paths import experiments_root
     if a.runs_cmd == "list":
-        print(f"{'run_id':<64}{'status':<14}{'ep':<5}{'F1(test)':<10}")
+        print(f"{'run_id':<64}{'status':<14}{'ep':<5}{'F1':<10}{'reported split'}")
         for d in sorted(experiments_root().glob("*/*/*/run_*")):
             if not (d / ".cdbench_run").exists():
                 continue
             m = read_json(d / "run_manifest.json") if (d / "run_manifest.json").exists() else {}
             s = read_json(d / "summary.json") if (d / "summary.json").exists() else {}
-            f1 = (s.get("test") or {}).get("f1")
-            print(f"{d.parents[1].name + '__' + d.parents[0].name + '__' + d.name:<64}{m.get('status', '?'):<14}{m.get('epochs_completed', ''):<5}{'' if f1 is None else format(f1, '.4f'):<10}")
+            res = s.get("test") or s.get("validation") or {}
+            f1 = res.get("f1")
+            split = "" if f1 is None else ("test" if s.get("test") else "VALIDATION (no independent test)")
+            print(f"{d.parents[1].name + '__' + d.parents[0].name + '__' + d.name:<64}{m.get('status', '?'):<14}{m.get('epochs_completed', ''):<5}{'' if f1 is None else format(f1, '.4f'):<10}{split}")
     else:
         r = find_run(a.run)
         print(json.dumps(r.read_manifest(), indent=2, default=str))
@@ -287,9 +299,11 @@ def main(argv=None):
 
     d = sub.add_parser("datasets", help="list / prepare manifests / audit integrity")
     ds = d.add_subparsers(dest="datasets_cmd", required=True)
-    ds.add_parser("list")
+    dl = ds.add_parser("list"); dl.add_argument("--protocol", choices=["orbit_v1"], help="list the dataset configs of this protocol set")
     dp = ds.add_parser("prepare"); dp.add_argument("--dataset"); dp.add_argument("--all", action="store_true"); dp.add_argument("--force", action="store_true")
+    dp.add_argument("--protocol", choices=["orbit_v1"], help="use the dataset configs of this protocol set")
     da = ds.add_parser("audit"); da.add_argument("--dataset"); da.add_argument("--all", action="store_true")
+    da.add_argument("--protocol", choices=["orbit_v1"], help="use the dataset configs of this protocol set")
     da.add_argument("--sample", type=int, default=None, help="audit only the first N samples per split (result is PASS_PARTIAL, not accepted for training)")
     d.set_defaults(f=cmd_datasets)
 
@@ -304,7 +318,8 @@ def main(argv=None):
 
     t = sub.add_parser("train", help="train, validate every epoch, then run the final test once")
     t.add_argument("--model", required=True); t.add_argument("--dataset", required=True)
-    t.add_argument("--protocol", choices=["standardized", "native"], default="standardized")
+    t.add_argument("--protocol", choices=["standardized", "native", "orbit_v1"], default="standardized",
+                   help="standardized | native (the model's own recipe) | orbit_v1 (versioned dataset protocol: fixed splits/preprocessing + the standardized 200-epoch recipe)")
     t.add_argument("--allow-known-leakage", action="store_true", help="permit datasets whose audit found documented leakage (run is flagged)")
     t.add_argument("--allow-unready", action="store_true"); t.add_argument("--save-predictions", action="store_true")
     t.add_argument("--smoke-batches", type=int, help="limit every loop to N batches; marks the run as smoke (never ranked)")

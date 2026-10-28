@@ -22,8 +22,15 @@ from .trainer import resolve_amp
 @torch.no_grad()
 def run_test(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: ManifestSet, *,
              device="cuda:0", checkpoint: Path | None = None, save_predictions: bool = False,
-             max_batches: int | None = None, threshold_override: float | None = None) -> dict:
-    """Reload best.pth, apply its stored threshold, evaluate the test split once, write result files."""
+             max_batches: int | None = None, threshold_override: float | None = None, split: str | None = None) -> dict:
+    """Reload best.pth, apply its stored threshold, evaluate the reported split once, write result files.
+
+    The reported split is the independent ``test`` split when the protocol has one.  For protocols WITHOUT an independent
+    test partition (orbit_v1 LEVIR-CD+) it is ``val``: the result is written to ``final_validation.json``, labelled
+    ``result_split: validation`` / ``independent_test: false`` and is never stored under a test name."""
+    split = split or manifest.reported_split
+    if split == "test" and not manifest.has_test:
+        raise RuntimeError(f"protocol '{manifest.protocol_id}' has no independent test partition")
     t = cfg["training"]
     device = torch.device(device)
     ck_path = Path(checkpoint) if checkpoint else run.best
@@ -33,7 +40,7 @@ def run_test(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manifes
     model = adapter.build_model(cfg).to(device)
     model.load_state_dict(ck["model"])
     model.eval()
-    ds = ChangeDetectionDataset(manifest, "test", input_size=t["input_size"], mask_encoding=cfg["dataset"].get("mask_encoding", "0_255"),
+    ds = ChangeDetectionDataset(manifest, split, input_size=t["input_size"], mask_encoding=cfg["dataset"].get("mask_encoding", "0_255"),
                                 train=False)
     loader = DataLoader(ds, batch_size=t.get("eval_batch_size", t["batch_size"]), shuffle=False,
                         num_workers=t.get("workers", 4), pin_memory=True)
@@ -58,12 +65,16 @@ def run_test(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manifes
                 out_png.parent.mkdir(parents=True, exist_ok=True)
                 Image.fromarray(((prob[i, 0] >= threshold) * 255).astype(np.uint8)).save(out_png)
     res = acc.compute()
-    res.update({"split": "test", "n_samples": len(acc.per_image), "checkpoint": str(ck_path),
+    is_test = split == "test"
+    res.update({"split": split, "result_split": "test" if is_test else "validation", "independent_test": is_test,
+                "selection_split": "validation",
+                "note": None if is_test else "validation split: also used for checkpoint and threshold selection; NOT an independent held-out test",
+                "n_samples": len(acc.per_image), "checkpoint": str(ck_path),
                 "checkpoint_epoch": meta["epoch"], "threshold_source": meta.get("threshold_source", "validation"),
                 "protocol": cfg.get("protocol", {}), "manifest_hash": manifest.manifest_hash(),
                 "eval_seconds": time.time() - t0, "truncated": bool(max_batches)})
-    write_json(run.metrics / "final_test.json", res)
+    write_json(run.metrics / ("final_test.json" if is_test else "final_validation.json"), res)
     write_json(run.metrics / "confusion_matrix.json",
                {"labels": ["unchanged", "changed"], "matrix_rows_true_cols_pred": [[res["tn"], res["fp"]], [res["fn"], res["tp"]]]})
-    acc.write_per_image_csv(run.metrics / "per_image_test.csv")
+    acc.write_per_image_csv(run.metrics / ("per_image_test.csv" if is_test else "per_image_val.csv"))
     return res

@@ -1,0 +1,4 @@
+2026-10-28 17:52:47,221 INFO epoch 001/1 loss 1.2585 val_f1 0.3746 val_iou 0.2305 val_bf1 0.1778 thr 0.534 lr 1.00e-03 *best*
+2026-10-28 17:52:57,059 INFO run finalised; removed ['/tmp/tmpa8oy7yv4/test/tiny_siamese/dsifn/run_20261028_175103/checkpoints/latest.pth']
+dsifn ran {'config_and_manifest': True, 'sample_counts': True, 'dimensions_and_masks': True, 'temporal_pairing': True, 'source_disjointness': True, 'patch_geometry': None, 'manifest_reproducibility': True, 'deterministic_loading': True, 'loader_smoke': True, 'dsifn_direct_resize': True, 'model_compat': False}
+wrote results/reports/_orbit_parts/dsifn/orbit_dataset_verification.json

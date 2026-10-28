@@ -1,0 +1,25 @@
+# orbit_v1 / SYSU-CD.  Spec: 12000 / 4000 / 4000 pairs, 256x256, the existing standard split (not regenerated).
+name: sysu
+display_name: SYSU-CD (orbit_v1)
+protocol_set: orbit_v1
+protocol_id: orbit_v1_sysu_12000_4000_4000
+root: ${CDBENCH_DATA_SYSU:-/marc-projects/hsi/Datasets/SYSU-CD-hf}
+input_size: [256, 256]
+known_leakage: false
+expected:
+  counts: {train: 12000, val: 4000, test: 4000}
+  native_size_WxH: {train: [256, 256], val: [256, 256], test: [256, 256]}
+patch_extraction: {applies: false, note: "SYSU-CD is distributed as 256x256 pairs; no extraction performed"}
+builder:
+  kind: list_files
+  split_dirs: {train: train, val: val, test: test}
+  t1_dir: A
+  t2_dir: B
+  mask_dir: label
+  mask_exts: [png]
+  known_issues:
+    - "Data come from the Hugging Face mirror ericyu/SYSU_CD, not from the original folder (there val/ and all train labels are permission-restricted). Decoded-pixel comparison with the original (results/reports/sysu_mirror_equivalence.json): test 4000/4000 pairs and labels identical; train 7646 of 12000 original T1/T2 pairs readable and all identical to the same mirror partition (train labels and the other 4354 pairs not comparable); val not comparable (0/4000). Equivalence to the original standard split is therefore UNVERIFIED for val and for the train labels."
+  protocol_notes: >
+    Existing standard 12000 / 4000 / 4000 partition as laid out by the mirror (train/ 00000-11999, val/ 12000-15999, test/
+    00000-03999) via list files; never re-drawn. No source-image provenance exists in the file names (source-level leakage
+    cannot be checked, only exact-duplicate content).

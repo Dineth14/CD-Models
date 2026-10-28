@@ -1,0 +1,683 @@
+{
+  "created": "2026-10-28T17:09:20",
+  "protocol_set": "orbit_v1",
+  "args": {
+    "note": "merged from 4 per-dataset runs (results/reports/_orbit_parts/<dataset>/)",
+    "per_dataset_args": [
+      {
+        "datasets": [
+          "dsifn"
+        ],
+        "sample_per_split": 256,
+        "skip_rebuild": false,
+        "skip_models": false,
+        "models": [
+          "fc_siam_diff"
+        ],
+        "mamba_models": [
+          "cd_lamba"
+        ],
+        "out": "results/reports/_orbit_parts/dsifn"
+      },
+      {
+        "datasets": [
+          "levir_plus"
+        ],
+        "sample_per_split": 256,
+        "skip_rebuild": false,
+        "skip_models": false,
+        "models": [
+          "fc_siam_diff"
+        ],
+        "mamba_models": [
+          "cd_lamba"
+        ],
+        "out": "results/reports/_orbit_parts/levir_plus"
+      },
+      {
+        "datasets": [
+          "sysu"
+        ],
+        "sample_per_split": 256,
+        "skip_rebuild": false,
+        "skip_models": false,
+        "models": [
+          "fc_siam_diff"
+        ],
+        "mamba_models": [
+          "cd_lamba"
+        ],
+        "out": "results/reports/_orbit_parts/sysu"
+      },
+      {
+        "datasets": [
+          "whu"
+        ],
+        "sample_per_split": 256,
+        "skip_rebuild": false,
+        "skip_models": false,
+        "models": [
+          "fc_siam_diff"
+        ],
+        "mamba_models": [
+          "cd_lamba"
+        ],
+        "out": "results/reports/_orbit_parts/whu"
+      }
+    ],
+    "sysu_rerun": "sysu re-verified after the manifest metadata refresh (results/reports/_orbit_parts/sysu_rerun/)"
+  },
+  "datasets": {
+    "dsifn": {
+      "dataset": "dsifn",
+      "protocol_id": "orbit_v1_dsifn_3600_340_48_direct256",
+      "checks": {
+        "config_and_manifest": {
+          "ran": true,
+          "ok": true,
+          "detail": "audit WARN; bound to manifest hash and full scan: True",
+          "manifest_hash": "020c68978ed237abefe8b722c14116d8eafdd888de7875a43e2ccf0a27cb5d04",
+          "counts": {
+            "train": 3600,
+            "val": 340,
+            "test": 48
+          },
+          "has_independent_test": true,
+          "audit_status": "WARN",
+          "audit_problems": [],
+          "warnings": [
+            "ACCEPTED known leakage by protocol: train/val 65 x exact_duplicate_t2_sha (established partition preserved)",
+            "documented: 65 of 340 validation samples have a T2 image and mask byte-identical to a training sample (T1 differs; sha256 verified). The test split has no duplicates. The established 3600/340/48 partition is preserved unchanged by instruction; train with --allow-known-leakage. Validation F1 and the validation-selected threshold are mildly optimistic.",
+            "documented: dataset mixes mask encodings 0_1 and 0_255 across files; encoding is recorded per row in the manifest"
+          ]
+        },
+        "sample_counts": {
+          "ran": true,
+          "ok": true,
+          "detail": "expected {'train': 3600, 'val': 340, 'test': 48}, found {'train': 3600, 'val': 340, 'test': 48}",
+          "reference": {
+            "train": 3600,
+            "val": 340,
+            "test": 48
+          }
+        },
+        "dimensions_and_masks": {
+          "ran": true,
+          "ok": true,
+          "detail": "image sizes {split: sizes} = {'train': {'512x512': 3600}, 'val': {'512x512': 340}, 'test': {'512x512': 48}}; file/mask/alignment errors: 0",
+          "mask_encoding_by_split": {
+            "train": {
+              "0_255": 1,
+              "0_1": 3430,
+              "EMPTY": 169
+            },
+            "val": {
+              "0_1": 323,
+              "EMPTY": 17
+            },
+            "test": {
+              "0_1": 48
+            }
+          },
+          "samples_with_change": {
+            "train": 3431,
+            "val": 323,
+            "test": 48
+          }
+        },
+        "temporal_pairing": {
+          "ran": true,
+          "ok": true,
+          "detail": "0 rows whose T1/T2/mask stems differ (full scan: T1/T2/mask sizes agree)",
+          "examples": []
+        },
+        "source_disjointness": {
+          "ran": true,
+          "ok": true,
+          "detail": "unaccepted leakage: []; accepted by protocol: [{'pair': 'train/val', 'kind': 'exact_duplicate_t2_sha', 'count': 65}]",
+          "source_level_note": "source ids come from file names; none available",
+          "accepted_leakage": [
+            {
+              "pair": "train/val",
+              "kind": "exact_duplicate_t2_sha",
+              "count": 65
+            }
+          ]
+        },
+        "patch_geometry": {
+          "ran": false,
+          "ok": null,
+          "reason": "not a patch-extracted dataset"
+        },
+        "manifest_reproducibility": {
+          "ran": true,
+          "ok": true,
+          "detail": "rebuilt csv hashes equal stored: True",
+          "stored": "020c68978ed237ab",
+          "rebuilt": "020c68978ed237ab"
+        },
+        "deterministic_loading": {
+          "ran": true,
+          "ok": true,
+          "detail": "val/test identical across independent loaders; train augmentation reproducible per (seed, epoch)",
+          "detail_by_split": {
+            "train": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            },
+            "train_augmentation": {
+              "same_seed_epoch_reproducible": true,
+              "changes_with_epoch": true,
+              "note": "training augmentation is seeded per (seed, epoch, index); validation/test never augmented"
+            },
+            "val": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            },
+            "test": {
+              "two_independent_loaders_identical_on": 48,
+              "identical": true
+            }
+          }
+        },
+        "loader_smoke": {
+          "ran": true,
+          "ok": true,
+          "detail": "subset of every split loaded and shape/value-checked (the full audit scan covers existence, sizes, mask values of ALL samples)",
+          "by_split": {
+            "train": {
+              "loaded": 256,
+              "of": 3600,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            },
+            "val": {
+              "loaded": 256,
+              "of": 340,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            },
+            "test": {
+              "loaded": 48,
+              "of": 48,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            }
+          }
+        },
+        "dsifn_direct_resize": {
+          "ran": true,
+          "ok": true,
+          "detail": "48 native 512x512 test pairs -> direct 256x256 (images bilinear, masks nearest, independently recomputed) -> 48 predictions; the model only saw 3x256x256 inputs (no four-tile inference, no reconstruction)",
+          "n_test_pairs": 48,
+          "native_sizes": {
+            "512x512": 48
+          },
+          "mask_nearest_mismatch": [],
+          "image_bilinear_mismatch": [],
+          "n_predictions": 48,
+          "prediction_sizes": [
+            [
+              256,
+              256
+            ]
+          ],
+          "final_test_n_samples": 48,
+          "model_input_shapes": [
+            [
+              3,
+              256,
+              256
+            ]
+          ],
+          "result_split": "test",
+          "independent_test": true
+        },
+        "model_compat": {
+          "ran": true,
+          "ok": true,
+          "detail": "real CLI: 1 epoch, 2 batches per loop (plumbing only; metrics not results); expected result_split=test",
+          "runs": {
+            "fc_siam_diff": {
+              "exit": 0,
+              "seconds": 209.8,
+              "result_split": "test",
+              "independent_test": true,
+              "status": "completed",
+              "dataset_protocol": "orbit_v1_dsifn_3600_340_48_direct256"
+            },
+            "cd_lamba": {
+              "exit": 0,
+              "seconds": 382.2,
+              "result_split": "test",
+              "independent_test": true,
+              "status": "completed",
+              "dataset_protocol": "orbit_v1_dsifn_3600_340_48_direct256"
+            }
+          },
+          "rerun_at": "2026-10-28T18:24:57"
+        }
+      },
+      "all_required_checks_ran": true,
+      "all_ran_checks_ok": true,
+      "computed_status": "READY"
+    },
+    "levir_plus": {
+      "dataset": "levir_plus",
+      "protocol_id": "orbit_v1_levir_plus_637_348_val_only",
+      "checks": {
+        "config_and_manifest": {
+          "ran": true,
+          "ok": true,
+          "detail": "audit WARN; bound to manifest hash and full scan: True",
+          "manifest_hash": "443f5174e210ccdee5a8e6919b6a2600540b60d1a0f5cab6f48961f9e3aeb4ad",
+          "counts": {
+            "train": 10192,
+            "val": 5568,
+            "test": 0
+          },
+          "has_independent_test": false,
+          "audit_status": "WARN",
+          "audit_problems": [],
+          "warnings": [
+            "documented: VALIDATION-ONLY protocol: the 348 validation pairs also select the checkpoint and threshold, so reported numbers are selection-split numbers, not independent test results. The on-disk test/ directory (a copy of the same 348 pairs) is intentionally unused."
+          ]
+        },
+        "sample_counts": {
+          "ran": true,
+          "ok": true,
+          "detail": "expected {'train': 10192, 'val': 5568, 'test': 0}, found {'train': 10192, 'val': 5568, 'test': 0}",
+          "reference": {
+            "train": 10192,
+            "val": 5568,
+            "test": 0
+          }
+        },
+        "dimensions_and_masks": {
+          "ran": true,
+          "ok": true,
+          "detail": "image sizes {split: sizes} = {'train': {'256x256': 10192}, 'val': {'256x256': 5568}, 'test': {}}; file/mask/alignment errors: 0",
+          "mask_encoding_by_split": {
+            "train": {
+              "0_255": 4538,
+              "EMPTY": 5654
+            },
+            "val": {
+              "EMPTY": 3516,
+              "0_255": 2052
+            },
+            "test": {}
+          },
+          "samples_with_change": {
+            "train": 4538,
+            "val": 2052,
+            "test": 0
+          }
+        },
+        "temporal_pairing": {
+          "ran": true,
+          "ok": true,
+          "detail": "0 rows whose T1/T2/mask stems differ (full scan: T1/T2/mask sizes agree)",
+          "examples": []
+        },
+        "source_disjointness": {
+          "ran": true,
+          "ok": true,
+          "detail": "unaccepted leakage: []; accepted by protocol: []",
+          "source_level_note": "source ids from the _y/_x file-name pattern; names alone cannot prove disjointness, exact-duplicate patch hashes were checked too",
+          "accepted_leakage": []
+        },
+        "patch_geometry": {
+          "ran": true,
+          "ok": true,
+          "detail": "source_pairs[train]: expected 637, found 637; patches_per_source[train]: expected 16 everywhere; deviating sources: {} (0); nonoverlapping_grid[train]: patch origins must be distinct multiples of stride 256 inside a 1024px source; violating sources: [] (0); source_pairs[val]: expected 348, found 348; patches_per_source[val]: expected 16 everywhere; deviating sources: {} (0); nonoverlapping_grid[val]: patch origins must be distinct multiples of stride 256 inside a 1024px source; violating sources: [] (0)",
+          "checks": {
+            "source_pairs[train]": {
+              "ok": true,
+              "detail": "expected 637, found 637"
+            },
+            "patches_per_source[train]": {
+              "ok": true,
+              "detail": "expected 16 everywhere; deviating sources: {} (0)"
+            },
+            "nonoverlapping_grid[train]": {
+              "ok": true,
+              "detail": "patch origins must be distinct multiples of stride 256 inside a 1024px source; violating sources: [] (0)"
+            },
+            "source_pairs[val]": {
+              "ok": true,
+              "detail": "expected 348, found 348"
+            },
+            "patches_per_source[val]": {
+              "ok": true,
+              "detail": "expected 16 everywhere; deviating sources: {} (0)"
+            },
+            "nonoverlapping_grid[val]": {
+              "ok": true,
+              "detail": "patch origins must be distinct multiples of stride 256 inside a 1024px source; violating sources: [] (0)"
+            }
+          }
+        },
+        "manifest_reproducibility": {
+          "ran": true,
+          "ok": true,
+          "detail": "rebuilt csv hashes equal stored: True",
+          "stored": "443f5174e210ccde",
+          "rebuilt": "443f5174e210ccde"
+        },
+        "deterministic_loading": {
+          "ran": true,
+          "ok": true,
+          "detail": "val/test identical across independent loaders; train augmentation reproducible per (seed, epoch)",
+          "detail_by_split": {
+            "train": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            },
+            "train_augmentation": {
+              "same_seed_epoch_reproducible": true,
+              "changes_with_epoch": true,
+              "note": "training augmentation is seeded per (seed, epoch, index); validation/test never augmented"
+            },
+            "val": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            },
+            "test": "n/a"
+          }
+        },
+        "loader_smoke": {
+          "ran": true,
+          "ok": true,
+          "detail": "subset of every split loaded and shape/value-checked (the full audit scan covers existence, sizes, mask values of ALL samples)",
+          "by_split": {
+            "train": {
+              "loaded": 256,
+              "of": 10192,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            },
+            "val": {
+              "loaded": 256,
+              "of": 5568,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            },
+            "test": "no independent test partition (nothing to load; none created)"
+          }
+        },
+        "model_compat": {
+          "ran": true,
+          "ok": true,
+          "detail": "real CLI: 1 epoch, 2 batches per loop (plumbing only; metrics not results); expected result_split=validation",
+          "runs": {
+            "fc_siam_diff": {
+              "exit": 0,
+              "seconds": 148.9,
+              "result_split": "validation",
+              "independent_test": false,
+              "status": "completed",
+              "dataset_protocol": "orbit_v1_levir_plus_637_348_val_only"
+            },
+            "cd_lamba": {
+              "exit": 0,
+              "seconds": 325.0,
+              "result_split": "validation",
+              "independent_test": false,
+              "status": "completed",
+              "dataset_protocol": "orbit_v1_levir_plus_637_348_val_only"
+            }
+          },
+          "rerun_at": "2026-10-28T18:15:05"
+        }
+      },
+      "all_required_checks_ran": true,
+      "all_ran_checks_ok": true,
+      "computed_status": "READY"
+    },
+    "sysu": {
+      "dataset": "sysu",
+      "protocol_id": "orbit_v1_sysu_12000_4000_4000",
+      "checks": {
+        "config_and_manifest": {
+          "ran": true,
+          "ok": true,
+          "detail": "audit WARN; bound to manifest hash and full scan: True",
+          "manifest_hash": "d0a192f5efdef0ad23aa3c8e33d804c0820b380e0f38d2f0a5560edd4ad88b08",
+          "counts": {
+            "train": 12000,
+            "val": 4000,
+            "test": 4000
+          },
+          "has_independent_test": true,
+          "audit_status": "WARN",
+          "audit_problems": [],
+          "warnings": [
+            "documented: Data come from the Hugging Face mirror ericyu/SYSU_CD, not from the original folder (there val/ and all train labels are permission-restricted). Decoded-pixel comparison with the original (results/reports/sysu_mirror_equivalence.json): test 4000/4000 pairs and labels identical; train 7646 of 12000 original T1/T2 pairs readable and all identical to the same mirror partition (train labels and the other 4354 pairs not comparable); val not comparable (0/4000). Equivalence to the original standard split is therefore UNVERIFIED for val and for the train labels."
+          ]
+        },
+        "sample_counts": {
+          "ran": true,
+          "ok": true,
+          "detail": "expected {'train': 12000, 'val': 4000, 'test': 4000}, found {'train': 12000, 'val': 4000, 'test': 4000}",
+          "reference": {
+            "train": 12000,
+            "val": 4000,
+            "test": 4000
+          }
+        },
+        "dimensions_and_masks": {
+          "ran": true,
+          "ok": true,
+          "detail": "image sizes {split: sizes} = {'train': {'256x256': 12000}, 'val': {'256x256': 4000}, 'test': {'256x256': 4000}}; file/mask/alignment errors: 0",
+          "mask_encoding_by_split": {
+            "train": {
+              "0_255": 12000
+            },
+            "val": {
+              "0_255": 4000
+            },
+            "test": {
+              "0_255": 4000
+            }
+          },
+          "samples_with_change": {
+            "train": 12000,
+            "val": 4000,
+            "test": 4000
+          }
+        },
+        "temporal_pairing": {
+          "ran": true,
+          "ok": true,
+          "detail": "0 rows whose T1/T2/mask stems differ (full scan: T1/T2/mask sizes agree)",
+          "examples": []
+        },
+        "source_disjointness": {
+          "ran": true,
+          "ok": true,
+          "detail": "unaccepted leakage: []; accepted by protocol: []",
+          "source_level_note": "source ids come from file names; none available",
+          "accepted_leakage": []
+        },
+        "patch_geometry": {
+          "ran": false,
+          "ok": null,
+          "reason": "not a patch-extracted dataset"
+        },
+        "manifest_reproducibility": {
+          "ran": true,
+          "ok": true,
+          "detail": "rebuilt csv hashes equal stored: True",
+          "stored": "d0a192f5efdef0ad",
+          "rebuilt": "d0a192f5efdef0ad"
+        },
+        "deterministic_loading": {
+          "ran": true,
+          "ok": true,
+          "detail": "val/test identical across independent loaders; train augmentation reproducible per (seed, epoch)",
+          "detail_by_split": {
+            "train": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            },
+            "train_augmentation": {
+              "same_seed_epoch_reproducible": true,
+              "changes_with_epoch": true,
+              "note": "training augmentation is seeded per (seed, epoch, index); validation/test never augmented"
+            },
+            "val": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            },
+            "test": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            }
+          }
+        },
+        "loader_smoke": {
+          "ran": true,
+          "ok": true,
+          "detail": "subset of every split loaded and shape/value-checked (the full audit scan covers existence, sizes, mask values of ALL samples)",
+          "by_split": {
+            "train": {
+              "loaded": 256,
+              "of": 12000,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            },
+            "val": {
+              "loaded": 256,
+              "of": 4000,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            },
+            "test": {
+              "loaded": 256,
+              "of": 4000,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            }
+          }
+        },
+        "model_compat": {
+          "ran": true,
+          "ok": true,
+          "detail": "real CLI: 1 epoch, 2 batches per loop (plumbing only; metrics not results); expected result_split=test",
+          "runs": {
+            "fc_siam_diff": {
+              "exit": 0,
+              "seconds": 220.8,
+              "result_split": "test",
+              "independent_test": true,
+              "status": "completed",
+              "dataset_protocol": "orbit_v1_sysu_12000_4000_4000"
+            },
+            "cd_lamba": {
+              "exit": 0,
+              "seconds": 369.9,
+              "result_split": "test",
+              "independent_test": true,
+              "status": "completed",
+              "dataset_protocol": "orbit_v1_sysu_12000_4000_4000"
+            }
+          }
+        }
+      },
+      "all_required_checks_ran": true,
+      "all_ran_checks_ok": true,
+      "computed_status": "READY"
+    },
+    "whu": {
+      "dataset": "whu",
+      "protocol_id": "orbit_v1_whu_6096_762_762",
+      "checks": {
+        "config_and_manifest": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "sample_counts": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "dimensions_and_masks": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "temporal_pairing": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "source_disjointness": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "patch_geometry": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "manifest_reproducibility": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "deterministic_loading": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "loader_smoke": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        },
+        "model_compat": {
+          "ran": false,
+          "ok": null,
+          "reason": "dataset BLOCKED: The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account"
+        }
+      },
+      "status": "BLOCKED",
+      "blocked_reason": "The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]"
+    }
+  },
+  "seconds": [
+    3068.2,
+    3067.8,
+    3071.2,
+    0.4
+  ],
+  "readiness": {
+    "dsifn": {
+      "status": "READY",
+      "reason": "all checks passed; the pre-existing protocol already matched the specification (orbit_v1 adds enforcement and tests)"
+    },
+    "sysu": {
+      "status": "UNVERIFIED",
+      "reason": "all structural checks pass (trainable), but equivalence of the Hugging Face mirror to the original standard split is proven only for test (4000/4000 pairs+labels) and part of train T1/T2 (7646/12000); val and train labels are unreadable in the original"
+    },
+    "whu": {
+      "status": "BLOCKED",
+      "reason": "The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]"
+    },
+    "levir_plus": {
+      "status": "MISMATCH_FIXED",
+      "reason": "pre-orbit_v1 protocols deviated from the specification: levir_plus/levir_plus_legacy_test_as_val: counts {'train': 10192, 'val': 5568, 'test': 5568}; levir_plus_v2/levir_plus_source_split_v1_val20_dedup: counts {'train': 8176, 'val': 2016, 'test': 5568}"
+    }
+  }
+}

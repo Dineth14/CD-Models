@@ -1,0 +1,6 @@
+protocol: standardized
+seeds: [42]
+datasets: [dsifn]
+models: [fc_ef, bit_cd]
+include_unverified: true
+overrides: {epochs: 1}

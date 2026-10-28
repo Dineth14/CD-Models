@@ -1,0 +1,176 @@
+{
+  "created": "2026-10-28T17:09:20",
+  "protocol_set": "orbit_v1",
+  "args": {
+    "datasets": [
+      "sysu"
+    ],
+    "sample_per_split": 256,
+    "skip_rebuild": false,
+    "skip_models": false,
+    "models": [
+      "fc_siam_diff"
+    ],
+    "mamba_models": [
+      "cd_lamba"
+    ],
+    "out": "results/reports/_orbit_parts/sysu"
+  },
+  "datasets": {
+    "sysu": {
+      "dataset": "sysu",
+      "protocol_id": "orbit_v1_sysu_12000_4000_4000",
+      "checks": {
+        "config_and_manifest": {
+          "ran": true,
+          "ok": true,
+          "detail": "audit WARN; bound to manifest hash and full scan: True",
+          "manifest_hash": "d0a192f5efdef0ad23aa3c8e33d804c0820b380e0f38d2f0a5560edd4ad88b08",
+          "counts": {
+            "train": 12000,
+            "val": 4000,
+            "test": 4000
+          },
+          "has_independent_test": true,
+          "audit_status": "WARN",
+          "audit_problems": [],
+          "warnings": [
+            "documented: Data come from the Hugging Face mirror ericyu/SYSU_CD (the original folder's val/ is group-restricted and its train/ holds stray extra files). Train and test were compared to the original by content hash and val only by disjointness; see results/reports/sysu_mirror_equivalence.json and docs/ORBIT_DATASET_AUDIT.md."
+          ]
+        },
+        "sample_counts": {
+          "ran": true,
+          "ok": true,
+          "detail": "expected {'train': 12000, 'val': 4000, 'test': 4000}, found {'train': 12000, 'val': 4000, 'test': 4000}",
+          "reference": {
+            "train": 12000,
+            "val": 4000,
+            "test": 4000
+          }
+        },
+        "dimensions_and_masks": {
+          "ran": true,
+          "ok": true,
+          "detail": "image sizes {split: sizes} = {'train': {'256x256': 12000}, 'val': {'256x256': 4000}, 'test': {'256x256': 4000}}; file/mask/alignment errors: 0",
+          "mask_encoding_by_split": {
+            "train": {
+              "0_255": 12000
+            },
+            "val": {
+              "0_255": 4000
+            },
+            "test": {
+              "0_255": 4000
+            }
+          },
+          "samples_with_change": {
+            "train": 12000,
+            "val": 4000,
+            "test": 4000
+          }
+        },
+        "temporal_pairing": {
+          "ran": true,
+          "ok": true,
+          "detail": "0 rows whose T1/T2/mask stems differ (full scan: T1/T2/mask sizes agree)",
+          "examples": []
+        },
+        "source_disjointness": {
+          "ran": true,
+          "ok": true,
+          "detail": "unaccepted leakage: []; accepted by protocol: []",
+          "source_level_note": "source ids come from file names; none available",
+          "accepted_leakage": []
+        },
+        "patch_geometry": {
+          "ran": false,
+          "ok": null,
+          "reason": "not a patch-extracted dataset"
+        },
+        "manifest_reproducibility": {
+          "ran": true,
+          "ok": true,
+          "detail": "rebuilt csv hashes equal stored: True",
+          "stored": "d0a192f5efdef0ad",
+          "rebuilt": "d0a192f5efdef0ad"
+        },
+        "deterministic_loading": {
+          "ran": true,
+          "ok": true,
+          "detail": "val/test identical across independent loaders; train augmentation reproducible per (seed, epoch)",
+          "detail_by_split": {
+            "train": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            },
+            "train_augmentation": {
+              "same_seed_epoch_reproducible": true,
+              "changes_with_epoch": true,
+              "note": "training augmentation is seeded per (seed, epoch, index); validation/test never augmented"
+            },
+            "val": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            },
+            "test": {
+              "two_independent_loaders_identical_on": 64,
+              "identical": true
+            }
+          }
+        },
+        "loader_smoke": {
+          "ran": true,
+          "ok": true,
+          "detail": "subset of every split loaded and shape/value-checked (the full audit scan covers existence, sizes, mask values of ALL samples)",
+          "by_split": {
+            "train": {
+              "loaded": 256,
+              "of": 12000,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            },
+            "val": {
+              "loaded": 256,
+              "of": 4000,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            },
+            "test": {
+              "loaded": 256,
+              "of": 4000,
+              "failures": [],
+              "n_failures": 0,
+              "selection": "evenly spaced indices (deterministic)"
+            }
+          }
+        },
+        "model_compat": {
+          "ran": true,
+          "ok": false,
+          "detail": "real CLI: 1 epoch, 2 batches per loop (plumbing only; metrics not results); expected result_split=test",
+          "runs": {
+            "fc_siam_diff": {
+              "exit": 0,
+              "seconds": 123.2,
+              "result_split": "test",
+              "independent_test": true,
+              "status": "completed",
+              "dataset_protocol": "orbit_v1_sysu_12000_4000_4000"
+            },
+            "cd_lamba": {
+              "exit": 1,
+              "seconds": 307.8,
+              "stderr_tail": " Process 1540920 has 4.04 GiB memory in use. Of the allocated memory 3.51 GiB is allocated by PyTorch, and 34.89 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n"
+            }
+          }
+        }
+      },
+      "all_required_checks_ran": true,
+      "all_ran_checks_ok": false,
+      "computed_status": "UNVERIFIED"
+    }
+  },
+  "seconds": 3071.2
+}

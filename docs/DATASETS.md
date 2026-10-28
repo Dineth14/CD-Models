@@ -23,6 +23,23 @@ dates and the mask get the same flips / 90-degree rotations (train only; val/tes
 Historical CD-Models results use the legacy protocols above (and also `levir_val_as_test`, a swapped variant).
 They are never merged with results from other protocols.
 
+## `orbit_v1` (versioned protocol; use `--protocol orbit_v1`)
+
+`orbit_v1` fixes the dataset side of a benchmark run (partitions, patch geometry, evaluation resolution, reporting split) for all
+four datasets; training uses the standardized 200-epoch recipe. Full specification: [ORBIT_DATASET_PROTOCOL.md](ORBIT_DATASET_PROTOCOL.md);
+audit and verification evidence: [ORBIT_DATASET_AUDIT.md](ORBIT_DATASET_AUDIT.md), [ORBIT_DATASET_VERIFICATION.md](ORBIT_DATASET_VERIFICATION.md).
+
+| dataset | orbit_v1 protocol id | train / val / test | reported on |
+|---|---|---|---|
+| DSIFN-CD | `orbit_v1_dsifn_3600_340_48_direct256` | 3600 / 340 / 48 (native 512 -> direct 256, no tiling) | test |
+| SYSU-CD | `orbit_v1_sysu_12000_4000_4000` | 12000 / 4000 / 4000 | test |
+| WHU-CD | `orbit_v1_whu_6096_762_762` | 6096 / 762 / 762 (**BLOCKED**: original folder unreadable) | test |
+| LEVIR-CD+ | `orbit_v1_levir_plus_637_348_val_only` | 10192 / 5568 / **none** | **validation** (never labelled test) |
+
+The protocols listed above in the table (`dsifn_3600_340_48_resize256`, `sysu_hf_mirror_...`, `whu_official_1260_val20_...`,
+`levir_plus_*`) remain available and unchanged for historical comparison; they are not `orbit_v1` and their results are never
+ranked together with `orbit_v1` results.
+
 ## Integrity checks (`cdbench datasets audit`)
 
 Missing files; repeated sample ids; T1/T2/mask size alignment; mask value validity; exact-duplicate image content

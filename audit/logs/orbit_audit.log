@@ -1,0 +1,5 @@
+dsifn: FAIL  counts={'train': 3600, 'val': 340, 'test': 48}  problems=['leakage train/val: 65 x exact_duplicate_t2_sha'] leakage=[{'pair': 'train/val', 'kind': 'exact_duplicate_t2_sha', 'count': 65}]
+levir_plus: WARN  counts={'train': 10192, 'val': 5568, 'test': 0}  problems=[] leakage=[]
+sysu: WARN  counts={'train': 12000, 'val': 4000, 'test': 4000}  problems=[] leakage=[]
+whu: BLOCKED under orbit_v1 - The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count). Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below. [PermissionError listing /marc-projects/hsi/Datasets/WHU-CD/train/A]
+CHAIN6-DONE

@@ -14,12 +14,13 @@ the (non-comparable) protocol they were produced under.
 | Training | 200 epochs by default; an epoch is a full pass over the train loader; validation on the *full* val split every epoch |
 | Selection | best checkpoint by validation F1 (ties: validation BF1, then the earlier epoch); threshold chosen on validation only and stored in the checkpoint |
 | Test | run exactly once, automatically, after training, with the stored threshold; never used for selection |
+| `orbit_v1` | versioned dataset protocol (`--protocol orbit_v1`): fixed 3600/340/48 DSIFN-CD (direct 512->256, no tiling), 12000/4000/4000 SYSU-CD, 6096/762/762 WHU-CD (**BLOCKED**, source unreadable), 637/348 LEVIR-CD+ **without a test partition** (reports VALIDATION results, labelled as such); see [ORBIT_DATASET_PROTOCOL](docs/ORBIT_DATASET_PROTOCOL.md) |
 | Metrics | dataset-level confusion counts (never batch averages); P/R/F1/IoU/OA for the changed class; BF1 on the final binary mask, Euclidean tolerance 2 px |
 | Checkpoints | `best.pth` + `latest.pth`, written atomically. `latest.pth` of a **new** run is deleted only after best/final-test/manifest are verified; kept on any failure |
 | Historical data | never deleted, overwritten or re-ranked; see `docs/MIGRATION_REPORT.md` |
 
 Details: [METRICS](docs/METRICS.md), [TRAINING](docs/TRAINING.md), [EVALUATION](docs/EVALUATION.md),
-[DATASETS](docs/DATASETS.md), [MODELS](docs/MODELS.md), [REPRODUCIBILITY](docs/REPRODUCIBILITY.md),
+[DATASETS](docs/DATASETS.md) ([orbit_v1 protocol](docs/ORBIT_DATASET_PROTOCOL.md), [audit](docs/ORBIT_DATASET_AUDIT.md), [verification](docs/ORBIT_DATASET_VERIFICATION.md)), [MODELS](docs/MODELS.md), [REPRODUCIBILITY](docs/REPRODUCIBILITY.md),
 [ENVIRONMENTS](docs/ENVIRONMENTS.md), [MIGRATION_REPORT](docs/MIGRATION_REPORT.md).
 
 ## Quick start

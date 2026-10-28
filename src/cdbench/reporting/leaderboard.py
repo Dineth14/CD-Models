@@ -1,8 +1,10 @@
 """Aggregate completed runs into leaderboards.
 
-Only runs that are ``completed`` (final test executed) and not ``smoke`` appear.
-Rows are grouped by (dataset, dataset protocol, training protocol, BF1 protocol):
-runs from different splits / protocols / BF1 definitions are never mixed.
+Only runs that are ``completed`` (final evaluation executed) and not ``smoke`` appear.
+Rows are grouped by (dataset, dataset protocol, training protocol, BF1 protocol, result split):
+runs from different splits / protocols / BF1 definitions are never mixed, and results on an independent ``test`` split are
+never ranked together with ``validation`` results (protocols without an independent test partition, e.g. orbit_v1 LEVIR-CD+:
+the validation split also selected the checkpoint and threshold, so those numbers are labelled VALIDATION everywhere).
 Single-seed rows carry n_seeds=1 and no std; no superiority claim is implied.
 """
 from __future__ import annotations
@@ -33,7 +35,9 @@ def collect_runs(root: Path | None = None) -> list[dict]:
             man = read_json(run_dir / "run_manifest.json")
         except Exception:
             continue
-        if s.get("status") != "completed" or s.get("smoke") or not s.get("test"):
+        res = s.get("test") or s.get("validation")
+        result_split = "test" if s.get("test") else "validation"
+        if s.get("status") != "completed" or s.get("smoke") or not res:
             continue
         eff = {}
         if (run_dir / "metrics" / "efficiency.json").exists():
@@ -61,7 +65,7 @@ def collect_runs(root: Path | None = None) -> list[dict]:
             "dataset_protocol": s["dataset_protocol"], "training_protocol": s["training_protocol"],
             "bf1_protocol": man.get("training_protocol", {}).get("bf1_protocol", "BF1_EUCLID_TOL2_GLOBAL_V1"),
             "seed": s["seed"], "epochs": s["epochs"], "best_epoch": s.get("best_epoch"),
-            **{k: s["test"][k] for k in METRICS}, "params": s.get("params") or NA,
+            "result_split": result_split, **{k: res[k] for k in METRICS}, "params": s.get("params") or NA,
             "gflops": eff.get("gflops", NA), "fps": eff.get("fps", NA),
             "peak_mem_mb": hist_peak if hist_peak is not None else NA,
             "train_seconds": man.get("train_seconds", NA), "known_leakage": s.get("known_leakage", False),
@@ -73,7 +77,7 @@ def aggregate(rows: list[dict]) -> list[dict]:
     """Collapse repeated seeds of the same (model, group) into mean/std rows."""
     groups = defaultdict(list)
     for r in rows:
-        groups[(r["dataset"], r["dataset_protocol"], r["training_protocol"], r["bf1_protocol"], r["model"])].append(r)
+        groups[(r["dataset"], r["dataset_protocol"], r["training_protocol"], r["bf1_protocol"], r.get("result_split", "test"), r["model"])].append(r)
     out = []
     for key, rs in groups.items():
         base = dict(rs[0])
@@ -88,7 +92,7 @@ def aggregate(rows: list[dict]) -> list[dict]:
 
 
 def build_leaderboard(rows: list[dict], *, dataset: str | None = None, sort: str = "f1", category: str | None = None) -> dict[tuple, list[dict]]:
-    """-> {(dataset, dataset_protocol, training_protocol, bf1_protocol): ranked rows}"""
+    """-> {(dataset, dataset_protocol, training_protocol, bf1_protocol, result_split): ranked rows}"""
     if sort not in SORT_KEYS:
         raise ValueError(f"--sort must be one of {sorted(SORT_KEYS)}")
     key, desc = SORT_KEYS[sort]
@@ -96,7 +100,7 @@ def build_leaderboard(rows: list[dict], *, dataset: str | None = None, sort: str
            and (category is None or category in str(r.get("categories", r["family"])).split(","))]
     tables = defaultdict(list)
     for r in agg:
-        tables[(r["dataset"], r["dataset_protocol"], r["training_protocol"], r["bf1_protocol"])].append(r)
+        tables[(r["dataset"], r["dataset_protocol"], r["training_protocol"], r["bf1_protocol"], r.get("result_split", "test"))].append(r)
     for t in tables.values():
         t.sort(key=lambda r: (not isinstance(r[key], (int, float)), -(r[key] if isinstance(r[key], (int, float)) else 0) if desc
                               else (r[key] if isinstance(r[key], (int, float)) else 0)))
@@ -112,9 +116,10 @@ def render_text(tables: dict[tuple, list[dict]]) -> str:
         return "No completed (non-smoke) runs found.\n"
     out = []
     cols = ["#", "model", "family", "seed(s)", "ep", "best", "prec", "rec", "F1", "IoU", "OA", "BF1", "params", "GFLOPs", "FPS", "mem MB"]
-    for (ds, dproto, tproto, bproto), rows in tables.items():
+    for (ds, dproto, tproto, bproto, rsplit), rows in tables.items():
         leak = any(r["known_leakage"] for r in rows)
-        out.append(f"\n== {ds} | dataset protocol: {dproto} | training: {tproto} | BF1: {bproto}"
+        out.append(f"\n== {ds} | dataset protocol: {dproto} | training: {tproto} | BF1: {bproto} | results: {rsplit.upper()}"
+                   + ("  [VALIDATION RESULTS: this split also selected checkpoint and threshold; not an independent test]" if rsplit == "validation" else "")
                    + ("  [KNOWN VAL/TEST LEAKAGE - not an unbiased protocol]" if leak else ""))
         body = []
         for i, r in enumerate(rows, 1):
@@ -145,8 +150,8 @@ def export_csv(rows: list[dict], path: Path) -> None:
 
 def export_latex(tables: dict[tuple, list[dict]]) -> str:
     out = []
-    for (ds, dproto, tproto, bproto), rows in tables.items():
-        out.append(f"% {ds} | {dproto} | {tproto} | {bproto}")
+    for (ds, dproto, tproto, bproto, rsplit), rows in tables.items():
+        out.append(f"% {ds} | {dproto} | {tproto} | {bproto} | results: {rsplit}")
         out.append("\\begin{tabular}{llrrrrrr}\n\\hline\nModel & Family & P & R & F1 & IoU & OA & BF1 \\\\\n\\hline")
         for r in rows:
             vals = " & ".join(_fmt(r[m]) if isinstance(r[m], float) else NA for m in METRICS)
@@ -155,7 +160,7 @@ def export_latex(tables: dict[tuple, list[dict]]) -> str:
     return "\n".join(out)
 
 
-EDGE_COLUMNS = ["model", "year", "family", "edge_mechanism", "dataset", "dataset_protocol", "training_protocol", "bf1_protocol",
+EDGE_COLUMNS = ["model", "year", "family", "edge_mechanism", "dataset", "dataset_protocol", "training_protocol", "bf1_protocol", "result_split",
                 "f1", "iou", "precision", "recall", "oa", "bf1", "params", "gflops", "fps", "n_seeds", "seeds", "checkpoint", "model_status"]
 
 
@@ -176,8 +181,9 @@ def export_category(rows: list[dict], category: str, out_csv: Path, out_tex: Pat
           "Single-seed rows carry no variance estimate: differences between them are not evidence that one model is better.", ""]
     if not tables:
         md.append(f"_No completed {category} runs yet._")
-    for (ds, dproto, tproto, bproto), rs in tables.items():
-        md += [f"## {ds} — `{dproto}` / {tproto} / {bproto}", "",
+    for (ds, dproto, tproto, bproto, rsplit), rs in tables.items():
+        md += [f"## {ds} — `{dproto}` / {tproto} / {bproto} / {rsplit.upper()} results"
+               + (" (selection split = reporting split; not an independent test)" if rsplit == "validation" else ""), "",
                "| # | model | year | edge mechanism | seeds | F1 | IoU | P | R | OA | BF1 | params | GFLOPs | FPS |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for i, r in enumerate(rs, 1):
             def pm(k):

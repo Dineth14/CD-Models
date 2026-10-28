@@ -1,0 +1,9 @@
+# Benchmark matrix. Dry-run first:  cdbench benchmark --config configs/experiments/main.yaml --dry-run
+# Models whose status is not READY (or SOURCE_UNVERIFIED / ENV_BLOCKED) are skipped with the reason printed;
+# no result rows are ever fabricated for skipped combinations.
+protocol: standardized
+seeds: [42]
+datasets: [whu, dsifn, sysu, levir_plus_v2]      # levir_plus (legacy test-as-val) is deliberately NOT in the default matrix
+models: all
+include_unverified: false
+device: cuda:0

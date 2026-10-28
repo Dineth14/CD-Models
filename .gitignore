@@ -12,6 +12,7 @@ environments/.setup_state.json
 *.safetensors
 *.bundle
 experiments/
+!configs/experiments/
 third_party/sources/
 pretrained/cache/
 datasets/*/

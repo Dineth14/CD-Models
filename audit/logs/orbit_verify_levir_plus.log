@@ -1,0 +1,2 @@
+levir_plus ran {'config_and_manifest': True, 'sample_counts': True, 'dimensions_and_masks': True, 'temporal_pairing': True, 'source_disjointness': True, 'patch_geometry': True, 'manifest_reproducibility': True, 'deterministic_loading': True, 'loader_smoke': True, 'model_compat': False}
+wrote results/reports/_orbit_parts/levir_plus/orbit_dataset_verification.json

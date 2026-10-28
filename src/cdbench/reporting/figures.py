@@ -112,7 +112,7 @@ def predict_run(run_ref: str, device: str = "cuda:0", max_batches: int | None = 
     model.load_state_dict(load_checkpoint(run.best)["model"])
     model.eval()
     t = cfg["training"]
-    ds = ChangeDetectionDataset(ms, "test", input_size=t["input_size"], mask_encoding=cfg["dataset"]["mask_encoding"], train=False)
+    ds = ChangeDetectionDataset(ms, ms.reported_split, input_size=t["input_size"], mask_encoding=cfg["dataset"].get("mask_encoding", "0_255"), train=False)
     loader = DataLoader(ds, batch_size=t.get("eval_batch_size", t["batch_size"]), shuffle=False, num_workers=t.get("workers", 0))
     enabled, dtype, _ = resolve_amp(t.get("mixed_precision", "auto"), dev)
     mean, std = np.asarray(IMAGENET_MEAN, np.float32).reshape(3, 1, 1), np.asarray(IMAGENET_STD, np.float32).reshape(3, 1, 1)
@@ -128,7 +128,7 @@ def predict_run(run_ref: str, device: str = "cuda:0", max_batches: int | None = 
             img = lambda x: (np.clip((x.numpy() * std + mean), 0, 1).transpose(1, 2, 0) * 255).astype(np.uint8)
             out[sid] = {"pred": prob[i, 0] >= meta["threshold"], "ref": batch["mask"][i, 0].numpy() > 0.5,
                         "t1": img(batch["image_t1"][i]), "t2": img(batch["image_t2"][i])}
-    return {"model": cfg["model"]["name"], "run": run.run_id, "threshold": meta["threshold"], "samples": out}
+    return {"model": cfg["model"]["name"], "run": run.run_id, "threshold": meta["threshold"], "samples": out, "split": ms.reported_split}
 
 
 def _stats(samples: dict) -> dict:
