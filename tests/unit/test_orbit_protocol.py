@@ -270,3 +270,14 @@ def test_benchmark_plan_orbit_v1_skips_blocked_and_unimplemented(tmp_path, monke
     reasons = {(e["model"], e["dataset"]): e["reason"] for e in skip}
     assert "BLOCKED" in reasons[("fc_siam_diff", "whu")]
     assert "NOT_IMPLEMENTED" in reasons[("egctnet", "levir_plus")] and "NOT_IMPLEMENTED" in reasons[("lrnet", "whu")]
+
+
+def test_data_root_env_override(tmp_path, monkeypatch):
+    d = tmp_path / "manifests" / "levir_plus" / "p"
+    d.mkdir(parents=True)
+    (d / "split_manifest.json").write_text(json.dumps({"protocol_id": "p", "root": "/slow/nfs/levir"}))
+    ms = ManifestSet.load(d)
+    monkeypatch.delenv("CDBENCH_DATA_LEVIR_PLUS", raising=False)
+    assert ms.root == Path("/slow/nfs/levir")
+    monkeypatch.setenv("CDBENCH_DATA_LEVIR_PLUS", "/local/nvme/levir")
+    assert ms.root == Path("/local/nvme/levir")

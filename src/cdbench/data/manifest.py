@@ -9,6 +9,7 @@ the same manifest works wherever the dataset is mounted (override with the
 from __future__ import annotations
 
 import csv
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -52,7 +53,8 @@ class ManifestSet:
 
     @property
     def root(self) -> Path:
-        return Path(self.meta["root"])
+        override = os.environ.get(f"CDBENCH_DATA_{self.directory.parent.name.upper()}")
+        return Path(override) if override else Path(self.meta["root"])
 
     @property
     def has_test(self) -> bool:

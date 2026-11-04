@@ -275,8 +275,33 @@ def cmd_setup(a):
 
 
 def cmd_benchmark(a):
-    from cdbench.engine.benchmark import run_benchmark
-    run_benchmark(Path(a.config), dry_run=a.dry_run, device=a.device)
+    if a.config:       # model x dataset x seed TRAINING matrix (unchanged)
+        from cdbench.engine.benchmark import run_benchmark
+        run_benchmark(Path(a.config), dry_run=a.dry_run, device=a.device)
+        return
+    _cmd_inference_benchmark(a)
+
+
+def _csv_ints(text) -> list[int]:
+    return [int(x) for x in str(text).split(",") if x.strip()]
+
+
+def _cmd_inference_benchmark(a):
+    """Fair, GPU-isolated inference speed / memory benchmark (never starts on a busy GPU)."""
+    from cdbench.inference_benchmark.runner import BenchConfig, run_inference_benchmark
+    models = [m for x in (a.model or []) for m in x.split(",") if m]
+    cfg = BenchConfig(
+        models=models or None, all_ready=a.all_ready, gpu=str(a.gpu),
+        batch_sizes=_csv_ints(a.batch_sizes) if a.batch_sizes else [a.batch_size],
+        precisions=[p for x in a.precision for p in x.split(",") if p], warmup=a.warmup, iterations=a.iterations, trials=a.trials,
+        seed=a.seed, wait_for_idle=a.wait_for_idle, idle_stability=a.idle_stability, poll_interval=a.poll_interval,
+        max_wait_minutes=a.max_wait_minutes, profile_memory=a.profile_memory, profile_flops=a.profile_flops, end_to_end=a.end_to_end,
+        output_dir=a.output_dir, dry_run=a.dry_run, resume=a.resume, dataset=a.dataset, inputs=a.inputs, checkpoint=a.checkpoint,
+        cooldown_s=a.cooldown, smoke=a.smoke)
+    res = run_inference_benchmark(cfg)
+    if res.get("session_dir"):
+        print(f"session: {res['session_dir']}  status: {res['status']}")
+    sys.exit(res["exit_code"])
 
 
 def cmd_reproduce(a):
@@ -351,8 +376,29 @@ def main(argv=None):
     ex = res.add_parser("export"); ex.add_argument("--format", choices=["csv", "latex"], required=True); ex.add_argument("--output")
     re_.set_defaults(f=cmd_results)
 
-    bm = sub.add_parser("benchmark", help="model x dataset x seed matrix (use --dry-run first)")
-    bm.add_argument("--config", required=True); bm.add_argument("--dry-run", action="store_true"); bm.add_argument("--device", default="cuda:0")
+    bm = sub.add_parser("benchmark", help="with --config: model x dataset x seed training matrix (use --dry-run first); "
+                                          "without it: fair GPU-isolated INFERENCE speed/memory benchmark (--model/--all-ready)")
+    bm.add_argument("--config", help="training-matrix config (legacy mode); omit for the inference benchmark")
+    bm.add_argument("--dry-run", action="store_true", help="print the plan and the GPU eligibility verdict; start nothing")
+    bm.add_argument("--device", default="cuda:0", help="training-matrix mode only; the inference benchmark selects its GPU with --gpu")
+    g = bm.add_argument_group("inference benchmark")
+    g.add_argument("--model", nargs="+", help="one or more model names (or comma lists)"); g.add_argument("--all-ready", action="store_true")
+    g.add_argument("--gpu", default="auto", help="'auto' or a CUDA device index (as seen under CUDA_VISIBLE_DEVICES)")
+    g.add_argument("--batch-size", dest="batch_size", type=int, default=1); g.add_argument("--batch-sizes", help="comma list, e.g. 1,2,4,8")
+    g.add_argument("--precision", nargs="+", default=["fp32"], help="fp32 (primary), fp16, bf16; may be a comma list")
+    g.add_argument("--warmup", type=int, default=50); g.add_argument("--iterations", type=int, default=200)
+    g.add_argument("--trials", type=int, default=3); g.add_argument("--seed", type=int, default=0)
+    g.add_argument("--wait-for-idle", action="store_true", help="poll until the GPU is idle instead of exiting with GPU_BUSY")
+    g.add_argument("--idle-stability", type=float, default=60.0, help="seconds the GPU must stay idle before measuring")
+    g.add_argument("--poll-interval", type=float, default=30.0); g.add_argument("--max-wait-minutes", type=float, default=120.0)
+    g.add_argument("--profile-memory", action=argparse.BooleanOptionalAction, default=True)
+    g.add_argument("--profile-flops", action="store_true"); g.add_argument("--end-to-end", action="store_true")
+    g.add_argument("--output-dir", help="default: results/inference_benchmarks"); g.add_argument("--resume", metavar="SESSION_ID")
+    g.add_argument("--dataset", default="levir_plus", help="only selects the model config / checkpoint lookup (input is always 256x256)")
+    g.add_argument("--inputs", choices=["synthetic", "real"], default="synthetic")
+    g.add_argument("--checkpoint", default="auto", help="auto (newest completed run), none (untrained), or a path (single model)")
+    g.add_argument("--cooldown", type=float, default=5.0, help="seconds between workers")
+    g.add_argument("--smoke", action="store_true", help="allow fewer warm-ups/iterations/trials; the session is labelled and never ranked")
     bm.set_defaults(f=cmd_benchmark)
 
     rp = sub.add_parser("reproduce", help="rebuild the command / config of a finished run")
