@@ -50,7 +50,6 @@ def execute_run(cfg: dict, adapter, *, family: str, device: str = "cuda:0", resu
                 experiments: Path | None = None, save_predictions: bool = False) -> dict:
     """Run (or resume) one experiment.  Returns the summary dict.  Never deletes anything but the run's own latest.pth."""
     from .tester import run_test
-    from .trainer import train_run
 
     ms = ManifestSet.load(manifest_dir_for(cfg))
     ok, why = training_allowed(load_audit(ms), ms.manifest_hash(), allow_known_leakage=allow_known_leakage)
@@ -71,10 +70,19 @@ def execute_run(cfg: dict, adapter, *, family: str, device: str = "cuda:0", resu
             reported_split=ms.reported_split, independent_test=ms.has_test)
         write_json(run.path / "environment.json", environment_info())
         write_json(run.path / "model_info.json", adapter.get_model_metadata())
+    train_guarded(cfg, adapter, run, ms, resume=resuming, device=device,
+                  max_train_batches=max_train_batches, max_val_batches=max_val_batches)
+    return finish_run(cfg, adapter, run, ms, device=device, max_test_batches=max_test_batches,
+                      save_predictions=save_predictions)
+
+
+def train_guarded(cfg, adapter, run: RunDir, ms: ManifestSet, *, resume: bool, device, max_train_batches=None, max_val_batches=None) -> dict:
+    """``train_run`` with the run-status bookkeeping for interruption and failure (used by both ``train`` and ``resume``)."""
+    from .trainer import train_run
     log = run.logger()
     try:
-        train_run(cfg, adapter, run, ms, resume=resuming, device=device,
-                  max_train_batches=max_train_batches, max_val_batches=max_val_batches)
+        return train_run(cfg, adapter, run, ms, resume=resume, device=device,
+                         max_train_batches=max_train_batches, max_val_batches=max_val_batches)
     except KeyboardInterrupt:
         run.set_status("interrupted")
         log.error("interrupted; latest.pth preserved for 'cdbench resume'")
@@ -83,8 +91,6 @@ def execute_run(cfg: dict, adapter, *, family: str, device: str = "cuda:0", resu
         run.set_status("failed", error=f"{type(e).__name__}: {e}", traceback=traceback.format_exc())
         log.error("training failed: %s; latest.pth preserved", e)
         raise
-    return finish_run(cfg, adapter, run, ms, device=device, max_test_batches=max_test_batches,
-                      save_predictions=save_predictions)
 
 
 def finish_run(cfg, adapter, run: RunDir, ms: ManifestSet, *, device="cuda:0", max_test_batches=None,

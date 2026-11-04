@@ -171,10 +171,9 @@ def cmd_train(a):
 
 
 def cmd_resume(a):
-    from cdbench.engine.pipeline import manifest_dir_for, finish_run
+    from cdbench.engine.pipeline import manifest_dir_for, finish_run, train_guarded
     from cdbench.engine.run import find_run
     from cdbench.data.manifest import ManifestSet
-    from cdbench.engine.trainer import train_run
     from cdbench.registry import build_adapter
     run = find_run(a.run)
     cfg = run.read_config()
@@ -182,7 +181,7 @@ def cmd_resume(a):
     _maybe_dispatch(get_spec(cfg["model"]["name"]), sys.argv[1:])
     adapter = build_adapter(cfg)
     ms = ManifestSet.load(manifest_dir_for(cfg))
-    train_run(cfg, adapter, run, ms, resume=True, device=a.device)
+    train_guarded(cfg, adapter, run, ms, resume=True, device=a.device)
     print(json.dumps(finish_run(cfg, adapter, run, ms, device=a.device), indent=2))
 
 

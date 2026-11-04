@@ -20,7 +20,9 @@ def test_resolved_config_defaults_are_the_200_epoch_protocol():
     cfg = resolve_run_config("tiny_siamese", "sysu")
     t = cfg["training"]
     assert t["epochs"] == 200 and t["checkpoint_metric"] == "val_f1" and t["threshold_source"] == "validation"
-    assert t["early_stopping"]["enabled"] is False and t["keep_latest_after_success"] is False
+    # main benchmark: full 200-epoch budget, best validation-F1 checkpoint; early stopping is configurable but OFF by default
+    assert t["early_stopping"] == {"enabled": False, "patience": 10, "min_delta": 0.0, "monitor": "val_f1", "mode": "max"}
+    assert t["keep_latest_after_success"] is False
     assert cfg["protocol"]["training_protocol"] == "standardized"
 
 

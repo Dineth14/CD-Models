@@ -18,7 +18,7 @@ final_test: true
 save_best: true
 save_latest: true
 keep_latest_after_success: false
-early_stopping: {enabled: false, patience: 20}
+early_stopping: {enabled: false, patience: 10, min_delta: 0.0, monitor: val_f1, mode: max}   # OFF for the main benchmark (200-epoch budget, best val-F1 checkpoint); opt in for exploratory runs: training.early_stopping.enabled=true
 deterministic: false
 tensorboard: true
 val_bf1: true

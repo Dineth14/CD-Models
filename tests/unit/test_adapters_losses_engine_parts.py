@@ -63,3 +63,22 @@ def test_scheduler_warmup_then_cosine_to_zero():
 
 def test_amp_off_on_cpu():
     assert resolve_amp("auto", torch.device("cpu")) == (False, None, False)
+
+
+def test_amp_accepts_yaml_boolean_false():
+    # an unquoted `mixed_precision: off` in YAML 1.1 loads as False; it must mean "off", not crash a run after setup
+    assert resolve_amp(False, torch.device("cuda:0")) == (False, None, False)
+
+
+def test_every_model_config_has_a_valid_mixed_precision_string():
+    from cdbench.configuration.loader import resolve_run_config
+    from cdbench.registry import load_specs
+    bad = {}
+    for name in load_specs():
+        try:
+            mp = resolve_run_config(name, "levir_plus", protocol="orbit_v1")["training"].get("mixed_precision", "auto")
+        except Exception:
+            continue                                   # configs that cannot resolve for other reasons are covered elsewhere
+        if mp not in ("auto", "bf16", "fp16", "off"):
+            bad[name] = mp
+    assert not bad, f"mixed_precision must be a quoted string (YAML turns bare off/none into booleans/None): {bad}"

@@ -13,7 +13,7 @@ from cdbench.utils.paths import experiments_root
 
 from .checkpoint import MARKER
 
-STATUSES = ("created", "training", "trained", "testing", "completed", "failed", "interrupted", "test_failed")
+STATUSES = ("created", "training", "trained", "testing", "completed", "failed", "interrupted", "test_failed", "early_stopped")
 
 HISTORY_BASE = ["epoch", "global_step", "train_loss", "val_loss", "lr", "val_precision", "val_recall",
                 "val_f1", "val_iou", "val_oa", "val_bf1", "val_threshold", "epoch_seconds", "peak_gpu_mem_mb"]

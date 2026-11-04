@@ -29,6 +29,11 @@ loss_config:                         # configs/cdlamba.py loss_config (myLoss)
   loss_weight: [0.5, 0.5]
   FocalLoss: {gamma: 0, alpha: null}
   dice_loss: {eps: 1.0e-07}
+training:
+  mixed_precision: "off"             # upstream trains fp32. bf16 autocast + the shared AdamW 1e-4 collapsed to "all change" (val F1 0.4902 /
+                                     # IoU 0.3247 constant for 32 epochs, loss stuck at 0.58).  Overfit test on 24 fixed DSIFN batches, 6 passes:
+                                     # bf16+AdamW stuck (0.583->0.581); fp32+AdamW learns (0.531->0.191); fp32+SGD and bf16+SGD both learn.
+                                     # So the failure is the bf16 x AdamW combination; the op inside the Mamba path was not isolated.
 datasets: []
 native_protocol:
   available: true

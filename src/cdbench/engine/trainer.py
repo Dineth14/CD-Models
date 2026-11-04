@@ -20,6 +20,8 @@ from cdbench.metrics import ValidationAccumulator
 from cdbench.utils.io import write_json
 
 from .checkpoint import load_checkpoint, save_checkpoint
+from .early_stopping import (REASON_MAX_EPOCHS, REASON_PATIENCE, REASON_STOP_REQUEST, EarlyStopping, honour_stop_request,
+                             read_history, stop_requested)
 from .run import HISTORY_BASE, RunDir
 
 
@@ -120,6 +122,8 @@ def lr_lambda(sched: dict, total_steps: int, steps_per_epoch: int):
 
 def resolve_amp(mode: str, device: torch.device) -> tuple[bool, torch.dtype | None, bool]:
     """-> (enabled, dtype, use_grad_scaler)"""
+    if mode is False:               # YAML 1.1 reads an unquoted ``off`` as boolean False
+        mode = "off"
     if device.type != "cuda" or mode == "off":
         return False, None, False
     if mode == "auto":
@@ -228,6 +232,7 @@ def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manife
     amp_cfg = resolve_amp(t.get("mixed_precision", "auto"), device)
     scaler = torch.amp.GradScaler(device.type, enabled=amp_cfg[2])
     chash = cfg_hash(cfg)
+    es = EarlyStopping.from_config(t.get("early_stopping"))      # patience counter; persisted in every checkpoint (see early_stopping.py)
 
     start_epoch, global_step, best = 0, 0, None
     if resume:
@@ -240,6 +245,10 @@ def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manife
         if ck.get("scaler"):
             scaler.load_state_dict(ck["scaler"])
         start_epoch, global_step, best = ck["meta"]["epoch"], ck["meta"]["global_step"], ck["meta"].get("best")
+        if ck["meta"].get("early_stopping"):                      # resume WITHOUT resetting the patience counter
+            es.load_state_dict(ck["meta"]["early_stopping"])
+        else:                                                      # checkpoint written before early stopping existed: rebuild from history
+            es.replay(read_history(run.history_csv, start_epoch))
         torch.set_rng_state(ck["rng"]["torch"])
         run.truncate_history(start_epoch)
         log.info("resumed from epoch %d (global step %d)", start_epoch, global_step)
@@ -259,6 +268,7 @@ def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manife
     t_train0 = time.time()
     extra_cols: list[str] = []
     clip = t.get("grad_clip_norm")
+    log_every = int(t.get("log_interval", 50))      # batches between progress lines (0 = only the per-epoch line); not part of the config hash
     for epoch in range(start_epoch + 1, epochs + 1):
         t_ep = time.time()
         if device.type == "cuda":
@@ -295,6 +305,13 @@ def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manife
                 optimizer.zero_grad(set_to_none=True)
                 scheduler.step()
                 global_step += 1
+            if main and log_every and ((bi + 1) % log_every == 0):
+                el = time.time() - t_ep
+                total_b = min(max_train_batches, len(train_loader)) if max_train_batches else len(train_loader)
+                rate = (bi + 1) / max(el, 1e-9)
+                log.info("epoch %03d/%d batch %d/%d loss %.4f %.2f it/s elapsed %s eta_epoch_train %s", epoch, epochs, bi + 1, total_b,
+                         loss_sum / max(n_seen, 1), rate, time.strftime("%H:%M:%S", time.gmtime(el)),
+                         time.strftime("%H:%M:%S", time.gmtime(max(total_b - bi - 1, 0) / max(rate, 1e-9))))
         lr_now = optimizer.param_groups[0]["lr"]
         # ---- validation (rank 0 evaluates the full split) ----
         if main:
@@ -314,13 +331,14 @@ def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manife
                 if f"train_{k}" not in extra_cols:
                     extra_cols.append(f"train_{k}")
             improved = is_better(row, best)
+            es.update(epoch, row[es.monitor])
             if improved:
                 best = {k: row[k] for k in ("epoch", "val_f1", "val_bf1", "val_iou", "val_threshold")}
                 best.update(vm_full={k: vm[k] for k in ("precision", "recall", "f1", "iou", "oa", "tp", "fp", "fn", "tn")})
             meta = {"epoch": epoch, "global_step": global_step, "val_f1": row["val_f1"], "val_bf1": row["val_bf1"],
                     "threshold": row["val_threshold"], "threshold_source": vm.get("threshold_source"),
                     "config_hash": chash, "best": best, "manifest_hash": manifest.manifest_hash(),
-                    "protocol": cfg.get("protocol", {})}
+                    "protocol": cfg.get("protocol", {}), "early_stopping": es.state_dict()}
             base = {"model": base_model.state_dict(), "config": cfg}
             if improved:
                 save_checkpoint(run.best, {**base, "meta": {**meta, "epoch": epoch, "val_f1": row["val_f1"],
@@ -342,10 +360,29 @@ def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manife
         if dist:
             import torch.distributed as D
             D.barrier()
-        es = t.get("early_stopping") or {}
-        if es.get("enabled") and best and epoch - best["epoch"] >= es.get("patience", 20):
-            log.info("early stopping (explicitly enabled): no val F1 improvement for %d epochs", es.get("patience", 20))
+        stop = 0                                                   # 0 = continue, 1 = patience exhausted, 2 = cooperative stop request
+        if main:                                                   # decided on rank 0 (the only rank that validates), after the checkpoint is saved
+            if es.should_stop():
+                stop = 1
+            elif stop_requested(run.path):
+                stop = 2
+        if dist:
+            flag = torch.tensor([stop], device=device)
+            D.broadcast(flag, src=0)
+            stop = int(flag.item())
+        if stop == 1:
+            es.stopping_reason = REASON_PATIENCE
+            log.info("early stopping: no validation %s improvement for %d epochs (best %s at epoch %d); best.pth kept",
+                     es.monitor, es.epochs_without_improvement, es.best_value, es.best_epoch)
             break
+        if stop == 2:
+            es.stopping_reason = REASON_STOP_REQUEST
+            if main:
+                honour_stop_request(run.path, epoch)
+            log.info("stop requested via %s after completed epoch %d; best.pth and latest.pth kept", "STOP_REQUEST", epoch)
+            break
+    if es.stopping_reason is None:
+        es.stopping_reason = REASON_MAX_EPOCHS
     seconds = time.time() - t_train0
     if tb:
         tb.close()
@@ -355,5 +392,7 @@ def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manife
     if main:
         write_json(run.metrics / "best_validation.json", best)
         run.set_status("trained", **{k: result[k] for k in ("epochs_completed", "optimizer_steps")},
-                       best_epoch=best["epoch"] if best else None)
+                       best_epoch=best["epoch"] if best else None, stopping_reason=es.stopping_reason,
+                       early_stopping=es.state_dict())
+    result["stopping_reason"] = es.stopping_reason
     return result

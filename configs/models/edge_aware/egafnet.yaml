@@ -40,7 +40,7 @@ loss:
   w_deep_focal: 0.5
   w_edge: 1.0
 training:
-  mixed_precision: off           # upstream trains fp32; Haar DWT / focal**4 not validated under bf16/fp16
+  mixed_precision: "off"         # upstream trains fp32; Haar DWT / focal**4 not validated under bf16/fp16
 native_protocol:
   available: true
   source: option.py + trainval_edge.py + model/create_model_edge.py (EGAFNet @ 40fdbd5)

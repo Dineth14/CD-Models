@@ -25,4 +25,9 @@ audit/logs/*.json
 !audit/reports/
 third_party/src_edge/
 third_party/src_mamba/
+# external clones (PeftCD), pinned in third_party/sources.lock.yaml
+third_party/src_foundation/
+# downloaded Hugging Face model-card files; provenance is in results/reports/orbit_release/
+third_party/ORBIT-Mamba_release_meta/
 third_party/build/**/build/
+results/reports/.checkpoint_sha256_cache.json
