@@ -1,0 +1,13 @@
+timestamp_utc,model,dataset,run,pid,epochs_completed_at_request,best_epoch,best_val_f1,epochs_without_improvement,action,note
+2026-11-04T07:54:37Z,sam_mamba_hiera_base,levir_plus,run_20261029_145352,3170634,121,30,0.8539,91,SIGINT_REQUESTED,patience>=10; best.pth verified before request; main PID only
+2026-11-04T07:54:37Z,sam_mamba_hiera_base,sysu,run_20261103_063018,1814604,46,24,0.8127,22,SIGINT_REQUESTED,patience>=10; best.pth verified before request; main PID only
+2026-11-04T07:54:37Z,egenet,levir_plus,run_20261103_071303,2027172,155,63,0.7972,92,SIGINT_REQUESTED,patience>=10; best.pth verified before request; main PID only
+2026-11-04T07:54:37Z,edgerefnet,levir_plus,run_20261029_183429,1930917,179,109,0.821,70,SIGINT_REQUESTED,patience>=10; best.pth verified before request; main PID only
+2026-11-04T08:19:47Z,cd_lamba,dsifn,run_20261103_112111,3366892,7,7,0.9258,0,LAUNCH_REVERTED,resume launched onto GPU1 (already 2 own jobs) due to a launcher process-detection bug; SIGINT before first batch; status restored to interrupted; checkpoints untouched
+2026-11-04T08:10:00Z,sam_mamba_hiera_base,levir_plus,run_20261029_145352,,121,30,0.8539,91,MARKED_EARLY_STOPPED_AND_EVALUATED,status early_stopped (scripts/mark_early_stopped.py); final_validation.json written by cdbench test; best.pth and latest.pth kept
+2026-11-04T08:10:00Z,sam_mamba_hiera_base,sysu,run_20261103_063018,,46,24,0.8127,22,MARKED_EARLY_STOPPED_AND_EVALUATED,status early_stopped; final_test.json written (F1 0.8414 on the 4000-image test split); checkpoints kept
+2026-11-04T08:10:00Z,egenet,levir_plus,run_20261103_071303,,155,63,0.7972,92,MARKED_EARLY_STOPPED_AND_EVALUATED,status early_stopped; final_validation.json written; checkpoints kept
+2026-11-04T08:10:00Z,edgerefnet,levir_plus,run_20261029_183429,,179,109,0.8210,70,MARKED_EARLY_STOPPED_AND_EVALUATED,status early_stopped; final_validation.json written; checkpoints kept
+2026-11-04T07:55:00Z,egpnet,levir_plus,run_20261102_185606,3761062,199,92,0.7992,107,NOT_STOPPED_COMPLETING,eligible but 1 epoch from the 200 cap; finished normally and ran its own final evaluation (completed)
+2026-11-04T07:55:00Z,edgerefnet,dsifn,run_20261103_161749,2105214,191,158,0.8207,33,NOT_STOPPED_NEAR_CAP,eligible but 9 epochs from the cap; left to finish (its normal finish runs the final test)
+2026-11-04T07:55:00Z,egenet,dsifn,run_20261103_184658,,139,72,0.8139,66,NOT_CONTROLLABLE_FROM_ADA,eligible; run belongs to host 'ampere' (environment.json) and no process on ada holds its log; not touched

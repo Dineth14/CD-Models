@@ -1,0 +1,57 @@
+{
+ "status": "BLOCKED_SOURCE_CODE_UNAVAILABLE",
+ "reason": "No verifiable ORBIT-Mamba code repository: the Hugging Face model card has no GitHub link; the checkpoints' training project (mamba-cd, /new-home/buddhiw/) and /marc-projects/hsi/ORBIT-Mamba are owned by 'buddhiw' and unreadable by this account; /marc-projects/hsi/orbit-mamba is empty. Released weights share no keys with the registry ChangeMamba models, so they cannot be loaded without the original model code.",
+ "tolerances_px": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "reference_tau_px": 2,
+ "huggingface": {
+  "repo": "dineth18/ORBIT-Mamba",
+  "revision": "36c37e5d6ddb7d2d674a4307a5d28ad6343faa0f",
+  "checkpoints": {
+   "dsifn-cd": {
+    "file": "models/dsifn-cd/model.pth",
+    "sha256": "4c45a01e9347b291fed7e24e290eaa21b269867a98c846b0d4daca07ffd230f9",
+    "hub_lfs_sha256_matches": true
+   },
+   "levir-cd-plus": {
+    "file": "models/levir-cd-plus/model.pth",
+    "sha256": "f7eeea9c7c3e632dbbd8961fa10c06ca26467b34593aac757eccff92f117f2ec",
+    "hub_lfs_sha256_matches": true
+   },
+   "sysu-cd": {
+    "file": "models/sysu-cd/model.pth",
+    "sha256": "67cc8bf7a8e2d7478e19a854c8f604bb983aa6239b017911a3ace1e3a9a7c622",
+    "hub_lfs_sha256_matches": true
+   },
+   "whu-cd": {
+    "file": "models/whu-cd/model.pth",
+    "sha256": "2c34d021aa5de928fc1f3f9909cc24bac459ef213c5197f094d60c737dd5fc98",
+    "hub_lfs_sha256_matches": true
+   }
+  }
+ },
+ "published_metrics_as_reported_by_release_not_reproduced_here": {
+  "note": "From the release's metrics.json (its own evaluator, boundary_tolerance 2 in config.yaml). NOT measured by this task and not interchangeable with cdbench BF1.",
+  "DSIFN-CD": {
+   "bf1": 0.3705,
+   "f1": 0.7127
+  },
+  "LEVIR-CD+": {
+   "bf1": 0.8321,
+   "f1": 0.8728
+  },
+  "SYSU-CD": {
+   "bf1": 0.46,
+   "f1": 0.8457
+  },
+  "WHU-CD": {
+   "bf1": 0.9321,
+   "f1": 0.9617
+  }
+ },
+ "results": []
+}

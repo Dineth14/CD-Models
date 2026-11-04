@@ -426,7 +426,11 @@ sources:
 not_yet_pinned_candidates:
   PeftCD:
     url: https://github.com/dyzy41/PeftCD
-    status: 'CANDIDATE: user-supplied URL (SAM2 / DINOv3 variants); not yet cloned/verified'
+    commit: 2c889c6e96d73b64dec8203c88922566c0efe396
+    license: 'README shows an MIT badge; no LICENSE file in the checkout (file-level license UNVERIFIED)'
+    clone_dir: third_party/src_foundation/PeftCD
+    used_by: [peftcd_sam2, peftcd_dinov3]
+    status: 'SOURCE LOCATED AND COMMIT RECORDED (2026-11-04): remote HEAD equals the registry candidate_head. NOT integrated: needs a torch 2.4/cu118 + mmcv 2.2.0 environment, sam2_hiera_large.pt and gated DINOv3 ViT-L/16 weights, and an adapter (docs/FOUNDATION_MODEL_ENVIRONMENTS.md)'
   Mamba-CD:
     url: null
     status: 'SOURCE_UNVERIFIED: no author-authorised repository located yet'

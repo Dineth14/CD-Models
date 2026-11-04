@@ -35,6 +35,11 @@ cdbench leaderboard --dataset sysu
 ```
 See [QUICKSTART](docs/QUICKSTART.md). The GPUs on `ada` are shared: check `nvidia-smi` first.
 
+Inference speed and GPU memory are measured by a separate, GPU-isolated benchmark that refuses to run on a busy GPU
+(`cdbench benchmark --all-ready --gpu auto --dry-run`; see [INFERENCE_BENCHMARK_PROTOCOL](docs/INFERENCE_BENCHMARK_PROTOCOL.md),
+[GPU_IDLE_DETECTION](docs/GPU_IDLE_DETECTION.md), [INFERENCE_MEMORY_PROFILING](docs/INFERENCE_MEMORY_PROFILING.md),
+[INFERENCE_BENCHMARK_FAIRNESS](docs/INFERENCE_BENCHMARK_FAIRNESS.md)).
+
 ## Model status vocabulary
 
 `READY` only after the full smoke suite passed (synthetic data; says nothing about accuracy) ·

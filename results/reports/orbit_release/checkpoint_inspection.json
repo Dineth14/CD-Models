@@ -1,0 +1,142 @@
+{
+ "dsifn-cd": {
+  "weights_only_load": true,
+  "state_dict_under": "model_state",
+  "n_tensors": 708,
+  "n_params_M": 57.2,
+  "compared_with": "changemamba_small",
+  "registry_params_M": 54.0,
+  "missing_in_ckpt": 712,
+  "unexpected_in_ckpt": 708,
+  "shape_mismatch": 0,
+  "strict_load_possible": false,
+  "unexpected_by_prefix": {
+   "encoder.backbone": 402,
+   "decoder.feat_transform": 72,
+   "drbi.0": 36,
+   "drbi.1": 36,
+   "drbi.2": 36,
+   "drbi.3": 36,
+   "decoder.proj": 24,
+   "decoder.smooth": 24
+  },
+  "missing_by_prefix": {
+   "encoder.layers": 390,
+   "decoder.stage_blocks": 240,
+   "decoder.smooth_layers": 36,
+   "decoder.fuse_layers": 28,
+   "encoder.patch_embed": 8,
+   "encoder.outnorm0": 2,
+   "encoder.outnorm1": 2,
+   "encoder.outnorm2": 2
+  },
+  "ckpt_best_f1": 0.9329863154922744,
+  "ckpt_best_thr": 0.55,
+  "ckpt_iteration": 60000
+ },
+ "levir-cd-plus": {
+  "weights_only_load": true,
+  "state_dict_under": "model_state",
+  "n_tensors": 708,
+  "n_params_M": 95.98,
+  "compared_with": "changemamba_base",
+  "registry_params_M": 92.4,
+  "missing_in_ckpt": 712,
+  "unexpected_in_ckpt": 708,
+  "shape_mismatch": 0,
+  "strict_load_possible": false,
+  "unexpected_by_prefix": {
+   "encoder.backbone": 402,
+   "decoder.feat_transform": 72,
+   "drbi.0": 36,
+   "drbi.1": 36,
+   "drbi.2": 36,
+   "drbi.3": 36,
+   "decoder.proj": 24,
+   "decoder.smooth": 24
+  },
+  "missing_by_prefix": {
+   "encoder.layers": 390,
+   "decoder.stage_blocks": 240,
+   "decoder.smooth_layers": 36,
+   "decoder.fuse_layers": 28,
+   "encoder.patch_embed": 8,
+   "encoder.outnorm0": 2,
+   "encoder.outnorm1": 2,
+   "encoder.outnorm2": 2
+  },
+  "ckpt_best_f1": 0.8727663069887339,
+  "ckpt_best_thr": 0.4,
+  "ckpt_iteration": 45000
+ },
+ "sysu-cd": {
+  "weights_only_load": true,
+  "state_dict_under": "model_state",
+  "n_tensors": 708,
+  "n_params_M": 95.98,
+  "compared_with": "changemamba_base",
+  "registry_params_M": 92.4,
+  "missing_in_ckpt": 712,
+  "unexpected_in_ckpt": 708,
+  "shape_mismatch": 0,
+  "strict_load_possible": false,
+  "unexpected_by_prefix": {
+   "encoder.backbone": 402,
+   "decoder.feat_transform": 72,
+   "drbi.0": 36,
+   "drbi.1": 36,
+   "drbi.2": 36,
+   "drbi.3": 36,
+   "decoder.proj": 24,
+   "decoder.smooth": 24
+  },
+  "missing_by_prefix": {
+   "encoder.layers": 390,
+   "decoder.stage_blocks": 240,
+   "decoder.smooth_layers": 36,
+   "decoder.fuse_layers": 28,
+   "encoder.patch_embed": 8,
+   "encoder.outnorm0": 2,
+   "encoder.outnorm1": 2,
+   "encoder.outnorm2": 2
+  },
+  "ckpt_best_f1": 0.82975295946645,
+  "ckpt_best_thr": 0.1,
+  "ckpt_iteration": 45000
+ },
+ "whu-cd": {
+  "weights_only_load": true,
+  "state_dict_under": "model_state",
+  "n_tensors": 708,
+  "n_params_M": 95.98,
+  "compared_with": "changemamba_base",
+  "registry_params_M": 92.4,
+  "missing_in_ckpt": 712,
+  "unexpected_in_ckpt": 708,
+  "shape_mismatch": 0,
+  "strict_load_possible": false,
+  "unexpected_by_prefix": {
+   "encoder.backbone": 402,
+   "decoder.feat_transform": 72,
+   "drbi.0": 36,
+   "drbi.1": 36,
+   "drbi.2": 36,
+   "drbi.3": 36,
+   "decoder.proj": 24,
+   "decoder.smooth": 24
+  },
+  "missing_by_prefix": {
+   "encoder.layers": 390,
+   "decoder.stage_blocks": 240,
+   "decoder.smooth_layers": 36,
+   "decoder.fuse_layers": 28,
+   "encoder.patch_embed": 8,
+   "encoder.outnorm0": 2,
+   "encoder.outnorm1": 2,
+   "encoder.outnorm2": 2
+  },
+  "ckpt_best_f1": 0.9633538487373271,
+  "ckpt_best_thr": 0.55,
+  "ckpt_iteration": 40000
+ }
+}

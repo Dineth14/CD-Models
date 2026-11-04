@@ -1,0 +1,34 @@
+{
+  "repo": "dineth18/ORBIT-Mamba",
+  "revision": "36c37e5d6ddb7d2d674a4307a5d28ad6343faa0f",
+  "files": {
+    "dsifn-cd": {
+      "file": "models/dsifn-cd/model.pth",
+      "path": "/var/tmp/hsi/orbit_mamba/models/dsifn-cd/model.pth",
+      "sha256": "4c45a01e9347b291fed7e24e290eaa21b269867a98c846b0d4daca07ffd230f9",
+      "hub_lfs_sha256": "4c45a01e9347b291fed7e24e290eaa21b269867a98c846b0d4daca07ffd230f9",
+      "match": true
+    },
+    "levir-cd-plus": {
+      "file": "models/levir-cd-plus/model.pth",
+      "path": "/var/tmp/hsi/orbit_mamba/models/levir-cd-plus/model.pth",
+      "sha256": "f7eeea9c7c3e632dbbd8961fa10c06ca26467b34593aac757eccff92f117f2ec",
+      "hub_lfs_sha256": "f7eeea9c7c3e632dbbd8961fa10c06ca26467b34593aac757eccff92f117f2ec",
+      "match": true
+    },
+    "sysu-cd": {
+      "file": "models/sysu-cd/model.pth",
+      "path": "/var/tmp/hsi/orbit_mamba/models/sysu-cd/model.pth",
+      "sha256": "67cc8bf7a8e2d7478e19a854c8f604bb983aa6239b017911a3ace1e3a9a7c622",
+      "hub_lfs_sha256": "67cc8bf7a8e2d7478e19a854c8f604bb983aa6239b017911a3ace1e3a9a7c622",
+      "match": true
+    },
+    "whu-cd": {
+      "file": "models/whu-cd/model.pth",
+      "path": "/var/tmp/hsi/orbit_mamba/models/whu-cd/model.pth",
+      "sha256": "2c34d021aa5de928fc1f3f9909cc24bac459ef213c5197f094d60c737dd5fc98",
+      "hub_lfs_sha256": "2c34d021aa5de928fc1f3f9909cc24bac459ef213c5197f094d60c737dd5fc98",
+      "match": true
+    }
+  }
+}

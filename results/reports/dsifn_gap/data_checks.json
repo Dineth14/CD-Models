@@ -1,0 +1,217 @@
+{
+ "manifest_dir": "/marc-projects/hsi/cd-models/datasets/manifests/dsifn/orbit_v1_dsifn_3600_340_48_direct256",
+ "manifest_hash": "020c68978ed237abefe8b722c14116d8eafdd888de7875a43e2ccf0a27cb5d04",
+ "protocol_id": "orbit_v1_dsifn_3600_340_48_direct256",
+ "root": "/var/tmp/hsi/datasets/dsifn",
+ "protocol_expected_counts": {
+  "train": 3600,
+  "val": 340,
+  "test": 48
+ },
+ "input_size": [
+  256,
+  256
+ ],
+ "splits": {
+  "train": {
+   "n": 3600,
+   "encodings": {
+    "0_255": 170,
+    "0_1": 3430
+   },
+   "native_sizes": {
+    "512x512": 3600
+   },
+   "processed_sizes": {
+    "256x256": 3600
+   },
+   "image_modes": {
+    "RGB/.jpg": 3600
+   },
+   "mask_modes": {
+    "L/.png": 3600
+   },
+   "change_ratio_native": 0.35273478402031794,
+   "change_ratio_resized256": 0.35274258931477864,
+   "empty_mask_images": 169,
+   "per_image_change_ratio_resized": {
+    "mean": 0.35274258931477864,
+    "median": 0.31899261474609375,
+    "p10": 0.043243408203125,
+    "p90": 0.73822021484375,
+    "max": 1.0
+   },
+   "normalised_input_per_channel": {
+    "mean": [
+     -0.3970000147819519,
+     -0.25130000710487366,
+     -0.11599999666213989
+    ],
+    "std": [
+     0.8014000058174133,
+     0.7702000141143799,
+     0.7598000168800354
+    ],
+    "n_images": 400
+   }
+  },
+  "val": {
+   "n": 340,
+   "encodings": {
+    "0_1": 323,
+    "0_255": 17
+   },
+   "native_sizes": {
+    "512x512": 340
+   },
+   "processed_sizes": {
+    "256x256": 340
+   },
+   "image_modes": {
+    "RGB/.jpg": 340
+   },
+   "mask_modes": {
+    "L/.png": 340
+   },
+   "change_ratio_native": 0.32466235441320085,
+   "change_ratio_resized256": 0.3246535806094899,
+   "empty_mask_images": 17,
+   "per_image_change_ratio_resized": {
+    "mean": 0.3246535806094899,
+    "median": 0.26784515380859375,
+    "p10": 0.03448486328125,
+    "p90": 0.7196380615234378,
+    "max": 1.0
+   },
+   "normalised_input_per_channel": {
+    "mean": [
+     -0.41519999504089355,
+     -0.2809999883174896,
+     -0.14139999449253082
+    ],
+    "std": [
+     0.8133000135421753,
+     0.7815999984741211,
+     0.767799973487854
+    ],
+    "n_images": 400
+   }
+  },
+  "test": {
+   "n": 48,
+   "encodings": {
+    "0_1": 48
+   },
+   "native_sizes": {
+    "512x512": 48
+   },
+   "processed_sizes": {
+    "256x256": 48
+   },
+   "image_modes": {
+    "RGB/.jpg": 48
+   },
+   "mask_modes": {
+    "F/.tif": 48
+   },
+   "change_ratio_native": 0.1699217160542806,
+   "change_ratio_resized256": 0.16994539896647134,
+   "empty_mask_images": 0,
+   "per_image_change_ratio_resized": {
+    "mean": 0.16994539896647134,
+    "median": 0.141357421875,
+    "p10": 0.06215057373046875,
+    "p90": 0.31138458251953127,
+    "max": 0.6175994873046875
+   },
+   "normalised_input_per_channel": {
+    "mean": [
+     -0.27230000495910645,
+     -0.15850000083446503,
+     -0.023600000888109207
+    ],
+    "std": [
+     0.5552999973297119,
+     0.5029000043869019,
+     0.5005999803543091
+    ],
+    "n_images": 96
+   }
+  }
+ },
+ "overlap": {
+  "val_vs_train_identical_T2": 65,
+  "val_vs_train_identical_mask": 137,
+  "test_vs_train_identical_T2": 0,
+  "test_vs_val_identical_T2": 0,
+  "test_vs_train_identical_mask": 0
+ },
+ "val_duplicate_sample_ids": [
+  "val/1016",
+  "val/1034",
+  "val/1086",
+  "val/1104",
+  "val/114",
+  "val/1286",
+  "val/1306",
+  "val/1424",
+  "val/1466",
+  "val/1516",
+  "val/1684",
+  "val/1724",
+  "val/176",
+  "val/1924",
+  "val/1964",
+  "val/1984",
+  "val/2094",
+  "val/2134",
+  "val/2194",
+  "val/2224",
+  "val/2276",
+  "val/2336",
+  "val/2374",
+  "val/2424",
+  "val/2456",
+  "val/2634",
+  "val/2684",
+  "val/2726",
+  "val/274",
+  "val/2754",
+  "val/2766",
+  "val/2914",
+  "val/2976",
+  "val/2984",
+  "val/2994",
+  "val/3036",
+  "val/304",
+  "val/3084",
+  "val/3144",
+  "val/3186",
+  "val/3204",
+  "val/3264",
+  "val/3506",
+  "val/3534",
+  "val/3576",
+  "val/3724",
+  "val/374",
+  "val/3866",
+  "val/3934",
+  "val/506",
+  "val/536",
+  "val/544",
+  "val/56",
+  "val/594",
+  "val/654",
+  "val/684",
+  "val/716",
+  "val/736",
+  "val/776",
+  "val/794",
+  "val/836",
+  "val/894",
+  "val/916",
+  "val/964",
+  "val/984"
+ ],
+ "val_duplicates_with_identical_T2_and_mask": 65
+}
