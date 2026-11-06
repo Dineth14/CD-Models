@@ -423,6 +423,21 @@ sources:
     patches: []
     dependencies: hydra-core, omegaconf (see Sam-Mamba); imported privately, not pip-installed
     notes: "Imported through a sys.modules namespace stub; upstream sam2/__init__.py (global Hydra init) is not executed."
+  M-CD:
+    url: https://github.com/JayParanjape/M-CD
+    commit: 436657b797677e6ae82cd8826bb6463d47dd35a6
+    commit_note: full hash (git ls-remote master == clone HEAD, 2026-11-04); detached HEAD, clean tree
+    license: UNVERIFIED (no LICENSE file in the repository at the pinned commit; README says it is adapted from Sigma)
+    paper_as_stated_in_upstream_readme: A Mamba-based Siamese Network for Remote Sensing Change Detection (arXiv 2407.06839)
+    paper_verified: title and authors match the arXiv API record (2026-11-04); venue not stated by arXiv, so not verified
+    local_clone: third_party/src_mamba/M-CD
+    used_by:
+    - m_cd
+    integration_status: UNVERIFIED (adapter written, CPU-level tests only; GPU smoke test pending)
+    patches: []
+    dependencies: "env cdbench-mamba (mamba_ssm 2.2.4 / selective_scan_cuda_core, timm, fvcore, einops); no easydict or deepspeed needed (adapter builds its own config object and stubs the unused FlopsProfiler import); VMamba ImageNet weights vssm{tiny,small,base}_*_ckpt_*.pth (small: sha256 c540366e366d81acf69251810e7ea7268e0ca8bcb6843f3b773c1f0105bd30cb, ChangeMamba README copy)"
+    notes: Upstream untouched. Upstream silently trains from random weights if the encoder file cannot be loaded; the adapter verifies the load.
+
 not_yet_pinned_candidates:
   PeftCD:
     url: https://github.com/dyzy41/PeftCD

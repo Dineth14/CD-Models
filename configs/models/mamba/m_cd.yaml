@@ -1,0 +1,41 @@
+name: m_cd
+display_name: M-CD
+family: mamba
+category: [mamba]
+status: UNVERIFIED     # adapter written; becomes READY only via scripts/apply_smoke_status.py from a passing smoke JSON (needs a free GPU: scripts/smoke_model.py --model m_cd)
+adapter: cdbench.adapters.m_cd:MCDAdapter
+environment: cdbench-mamba
+source:
+  url: https://github.com/JayParanjape/M-CD
+  commit: 436657b797677e6ae82cd8826bb6463d47dd35a6
+  clone_dir: third_party/src_mamba/M-CD          # untouched clone, detached HEAD
+  license: UNVERIFIED (no LICENSE file in the repository at the pinned commit; README says the code is adapted from Sigma, https://github.com/zifuwan/Sigma)
+  upstream_files: [models/builder.py, models/encoders/dual_vmamba.py, models/encoders/vmamba.py, models/decoders/MambaDecoder.py, models/net_utils.py, utils/init_func.py, utils/load_utils.py, utils/pyt_utils.py, engine/logger.py, train.py, configs/config_dsifn.py]
+paper:
+  title: "A Mamba-based Siamese Network for Remote Sensing Change Detection"
+  authors: [Jay N. Paranjape, Celso de Melo, Vishal M. Patel]
+  arxiv: 2407.06839
+  title_note: title and authors confirmed against the arXiv API record (2026-11-04); arXiv lists no journal/venue reference, so the venue (the project notes say WACV 2025) is NOT verified
+  verified: false
+# VMamba v0 ImageNet-1K classification weights for the backbone in `arch.backbone` (state size 16, gated in_proj: the variant M-CD's backbone is built for).
+# Source: official VMamba release tag `#v0cls` (https://github.com/MzeroMiko/VMamba/releases/tag/%23v0cls), asset vssmsmall_dp03_ckpt_epoch_238.pth, 177,830,070 bytes
+# (the download size equals the release API's asset size), sha256 8a9b3d3954bd28265405bd9a86768599d11491ba414ce04011db837d6c319e14.
+# NOT the same-named file in the legacy ChangeMamba folder (200,732,814 bytes): that is a different VMamba variant (state size 1, no gate) and only 189 of 398
+# tensors fit M-CD's backbone.  The M-CD README's own link (tag %2320240218) returns 404.  Upstream hard-codes a relative path and silently trains from random
+# weights if loading fails; the adapter verifies the load.  Set null for an explicit random initialisation.
+encoder_pretrained: pretrained/cache/m_cd/vssmsmall_dp03_ckpt_epoch_238.pth
+arch:
+  backbone: sigma_small                # configs/config_{levir,whu,cdd,dsifn}.py all use sigma_small + MambaDecoder
+  decoder_embed_dim: 512
+training:
+  mixed_precision: "off"               # upstream train.py has no autocast; bf16 + AdamW collapsed another Mamba model here (CD-Lamba)
+datasets: []
+native_protocol:
+  available: false
+  note: >
+    not transcribed. Upstream: AdamW lr 6e-5, weight decay 0.01 with decay/no-decay parameter groups, warm-up poly schedule (power 0.9),
+    batch 8, 150 epochs (LEVIR) / 500 (WHU, CDD, DSIFN), random horizontal flip, 256x256, CrossEntropy; its DSIFN split (14,400/1,360 tiles) differs from orbit_v1.
+notes: >
+  Upstream MCD (Sigma-derived dual VMamba encoder + MambaDecoder). Needs env cdbench-mamba (mamba_ssm 2.2.4 or selective_scan_cuda_core, timm, fvcore, einops); the
+  adapter supplies inert stand-ins for deepspeed's FlopsProfiler (module-level import only) and builds its own config object (no easydict). Smoke test not yet run: no GPU
+  was free under the one-job-per-GPU rule when it was added.
