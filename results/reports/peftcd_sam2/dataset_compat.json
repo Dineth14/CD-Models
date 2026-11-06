@@ -1,0 +1,111 @@
+{
+ "dsifn": {
+  "status": "OK",
+  "manifest": "/marc-projects/hsi/cd-models/datasets/manifests/dsifn/orbit_v1_dsifn_3600_340_48_direct256",
+  "counts": {
+   "train": 3600,
+   "val": 340,
+   "test": 48
+  },
+  "input_size": [
+   256,
+   256
+  ],
+  "mask_encoding": null,
+  "batch_size": 8,
+  "train_sample": {
+   "len": 3600,
+   "id": "train/1",
+   "mask_positive_fraction": 0.418701171875
+  },
+  "val_sample": {
+   "len": 340,
+   "id": "val/1016",
+   "mask_positive_fraction": 0.0692596435546875
+  },
+  "cpu_forward": {
+   "logits_shape": [
+    1,
+    1,
+    256,
+    256
+   ],
+   "loss": 1.5456326007843018,
+   "seconds": 0.5
+  }
+ },
+ "sysu": {
+  "status": "OK",
+  "manifest": "/marc-projects/hsi/cd-models/datasets/manifests/sysu/orbit_v1_sysu_12000_4000_4000",
+  "counts": {
+   "train": 12000,
+   "val": 4000,
+   "test": 4000
+  },
+  "input_size": [
+   256,
+   256
+  ],
+  "mask_encoding": null,
+  "batch_size": 8,
+  "train_sample": {
+   "len": 12000,
+   "id": "train/00000",
+   "mask_positive_fraction": 0.0621795654296875
+  },
+  "val_sample": {
+   "len": 4000,
+   "id": "val/12000",
+   "mask_positive_fraction": 0.018463134765625
+  },
+  "cpu_forward": {
+   "logits_shape": [
+    1,
+    1,
+    256,
+    256
+   ],
+   "loss": 1.5698447227478027,
+   "seconds": 0.5
+  }
+ },
+ "whu": {
+  "status": "BLOCKED",
+  "detail": "dataset 'whu' is BLOCKED under protocol 'orbit_v1': The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different"
+ },
+ "levir_plus": {
+  "status": "OK",
+  "manifest": "/marc-projects/hsi/cd-models/datasets/manifests/levir_plus/orbit_v1_levir_plus_637_348_val_only",
+  "counts": {
+   "train": 10192,
+   "val": 5568,
+   "test": 0
+  },
+  "input_size": [
+   256,
+   256
+  ],
+  "mask_encoding": null,
+  "batch_size": 8,
+  "train_sample": {
+   "len": 10192,
+   "id": "train/train_100_y0000_x0000",
+   "mask_positive_fraction": 0.3073577880859375
+  },
+  "val_sample": {
+   "len": 5568,
+   "id": "val/train_638_y0000_x0000",
+   "mask_positive_fraction": 0.0
+  },
+  "cpu_forward": {
+   "logits_shape": [
+    1,
+    1,
+    256,
+    256
+   ],
+   "loss": 0.9799795150756836,
+   "seconds": 0.6
+  }
+ }
+}

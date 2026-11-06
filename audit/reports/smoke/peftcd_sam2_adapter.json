@@ -1,0 +1,90 @@
+{
+ "model": "peftcd_sam2_adapter",
+ "device": "cuda:0",
+ "steps": {
+  "instantiate": {
+   "ok": true,
+   "s": 170.8
+  },
+  "forward_256": {
+   "ok": true,
+   "s": 0.9
+  },
+  "output_shape": {
+   "ok": true,
+   "s": 0.0,
+   "value": [
+    2,
+    1,
+    256,
+    256
+   ]
+  },
+  "logits_finite": {
+   "ok": true,
+   "s": 0.0
+  },
+  "backward": {
+   "ok": true,
+   "s": 0.6,
+   "value": {
+    "loss": 0.637852668762207
+   }
+  },
+  "nonzero_grads": {
+   "ok": true,
+   "s": 0.7,
+   "value": {
+    "params_with_nonzero_grad": 286,
+    "trainable_tensors": 286
+   }
+  },
+  "train_step": {
+   "ok": true,
+   "s": 0.7,
+   "value": {
+    "loss_after": 0.5801525712013245
+   }
+  },
+  "checkpoint_roundtrip": {
+   "ok": true,
+   "s": 58.6,
+   "value": {
+    "max_abs_diff": 0.0
+   }
+  },
+  "params": {
+   "ok": true,
+   "s": 0.0,
+   "value": 223148578
+  },
+  "engine_run": {
+   "ok": true,
+   "s": 110.7,
+   "value": {
+    "final_test_f1": 0.05300072032452516
+   }
+  }
+ },
+ "gpu": "NVIDIA RTX A6000",
+ "engine_summary": {
+  "status": "completed",
+  "test": {
+   "precision": 0.03499023877459078,
+   "recall": 0.10921875,
+   "f1": 0.05300072032452516,
+   "iou": 0.027221746241919153,
+   "oa": 0.9047126770019531,
+   "bf1": 0.018012485927745365,
+   "threshold": 0.442
+  },
+  "latest_removed": true,
+  "best_exists": true
+ },
+ "engine_checks": {
+  "epochs": 2,
+  "best_is_max_val_f1": true,
+  "bf1_recomputed_from_saved_predictions": 0.018012485927745365
+ },
+ "all_ok": true
+}

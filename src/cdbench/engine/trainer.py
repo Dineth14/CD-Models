@@ -101,15 +101,18 @@ def lr_lambda(sched: dict, total_steps: int, steps_per_epoch: int):
     warm = int(sched.get("warmup_epochs", 0) * steps_per_epoch)
     min_ratio = sched.get("min_lr_ratio", 0.0)
     power = sched.get("power", 0.9)
+    floor = bool(sched.get("floor", False))     # PeftCD form: factor = max(raw, min_lr_ratio) with raw = step/warm, then (1-progress)**power; off for every shared schedule
 
     def f(step: int) -> float:
         if warm and step < warm:
-            return (step + 1) / warm
+            return max(step / warm, min_ratio) if floor else (step + 1) / warm
         prog = (step - warm) / max(1, total_steps - warm)
         prog = min(max(prog, 0.0), 1.0)
         if kind == "cosine":
             return min_ratio + (1 - min_ratio) * 0.5 * (1 + math.cos(math.pi * prog))
         if kind == "poly":
+            if floor:
+                return max((1 - prog) ** power, min_ratio)
             return min_ratio + (1 - min_ratio) * (1 - prog) ** power
         if kind == "step":
             every = sched.get("step_epochs", 50) * steps_per_epoch

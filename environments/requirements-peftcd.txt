@@ -1,0 +1,28 @@
+# cdbench-peftcd: packages installed AFTER torch (see scripts/build_peftcd_env.sh).  Versions are the first working combination; the exact resolved set is
+# recorded in environments/locks/cdbench-peftcd.freeze.txt.
+#
+# mmseg/mmcv: upstream PeftCD documents an assertion failure (mmsegmentation requires mmcv < 2.2.0, upstream installs mmcv 2.2.0 and edits the assertion).
+# Resolved with NO code modification: mmcv 2.1.0 compiled from source with CPU-only ops by scripts/build_peftcd_env.sh (not listed here; mmcv-lite 2.1.0 was
+# tried first and fails because mmseg imports mmcv.ops -> mmcv._ext at package import).
+mmengine==0.10.7
+mmsegmentation==1.2.2
+lightning==2.4.0
+# peft imports transformers; transformers 5.x refuses torch<2.6 ('PyTorch >= 2.6 is required', then NameError in peft import), so the torch-2.4-era set is pinned.
+peft==0.13.2
+transformers==4.46.3
+accelerate==0.34.2
+huggingface_hub<1.0
+safetensors<0.6
+ftfy               # imported by mmseg.utils.tokenizer at package import
+hydra-core
+iopath
+timm
+einops
+albumentations
+scipy
+numpy<2          # mmcv/mmseg and torch 2.4 builds target numpy 1.x; upstream's "pip install -U numpy" would pull numpy 2
+opencv-python-headless
+pillow
+tqdm
+fvcore
+pytest

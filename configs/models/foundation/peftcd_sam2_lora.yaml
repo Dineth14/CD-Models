@@ -1,0 +1,35 @@
+name: peftcd_sam2_lora
+display_name: "PeftCD (SAM2 Hiera-L, LoRA)"
+family: foundation
+category: [foundation]
+status: READY      # adapter written and CPU-verified; READY only via scripts/apply_smoke_status.py from a passing GPU smoke JSON (scripts/smoke_model.py --model peftcd_sam2_lora)
+adapter: cdbench.adapters.peftcd_sam2:PeftCDSAM2LoraVariant
+environment: cdbench-peftcd
+source:
+  url: https://github.com/dyzy41/PeftCD
+  commit: 2c889c6e96d73b64dec8203c88922566c0efe396
+  clone_dir: third_party/src_foundation/PeftCD    # untouched clone, detached HEAD
+  license: "README shows an MIT badge; no LICENSE file in the checkout (file-level license UNVERIFIED)"
+  upstream_files: [SAM2CD.py, ModelFactory.py, main.py, VFMDecoder.py, utils/exchange.py, utils/decode_block.py, sam2/, sam2_configs/sam2_hiera_l.yaml, install_env.sh]
+paper:
+  title: "PeftCD: Leveraging Vision Foundation Models With Parameter-Efficient Fine-Tuning for Remote Sensing Change Detection"
+  authors: [Sijun Dong, Yuxuan Hu, Libo Wang, Geng Chen, Xiaoliang Meng]
+  venue: IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (JSTARS), 2026
+  doi: 10.1109/JSTARS.2026.3679260
+  verified: true
+  verification_note: title, authors, venue and year match the Crossref record for the DOI (2026-11-04)
+# SAM2 Hiera-LARGE (not Base+), official Meta release.  See pretrained/cache/peftcd/sam2/sam2_hiera_large.pt.metadata.json for size, sha256 and loading results.
+encoder_pretrained: pretrained/cache/peftcd/sam2/sam2_hiera_large.pt
+peft_method: lora          # peft LoraConfig(r=8, lora_alpha=32, target_modules=[qkv], lora_dropout=0.1) on the Hiera trunk; base weights frozen by peft (upstream SAM2CD.get_encoder_peft; unchanged)
+loss_weights: [1.0, 1.0] # upstream --loss_weights default: loss = (w1*CE(outA) + w2*CE(outB)) / 2
+training:
+  mixed_precision: fp16  # upstream main.py --precision 16 (Lightning 16-mixed; GradScaler)
+  grad_clip_norm: 1.0    # upstream Trainer(gradient_clip_val=1.0): global-norm clipping, kept for both variants (optimiser/lr/schedule stay the shared recipe)
+datasets: []
+native_protocol:
+  available: true
+  config: configs/training/original_protocols/peftcd_sam2_lora.yaml
+  note: step-based upstream recipe translated to epochs; see docs/PEFTCD_SAM2_INTEGRATION.md
+notes: >
+  PeftCD SAM2CD with peft_method=lora, pinned PeftCD commit. Needs env cdbench-peftcd (scripts/build_peftcd_env.sh). GPU smoke test pending: no GPU passed the one-job-per-GPU rule
+  when this entry was added. NOT the SAM-Mamba model (different decoder, SAM2 Hiera-Base+); do not compare their parameter counts or wiring.

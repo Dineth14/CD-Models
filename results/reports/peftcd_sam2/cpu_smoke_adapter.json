@@ -1,0 +1,90 @@
+{
+ "model": "peftcd_sam2_adapter",
+ "device": "cpu",
+ "steps": {
+  "instantiate": {
+   "ok": true,
+   "s": 5.5
+  },
+  "forward_256": {
+   "ok": true,
+   "s": 1.7
+  },
+  "output_shape": {
+   "ok": true,
+   "s": 0.0,
+   "value": [
+    2,
+    1,
+    256,
+    256
+   ]
+  },
+  "logits_finite": {
+   "ok": true,
+   "s": 0.0
+  },
+  "backward": {
+   "ok": true,
+   "s": 4.2,
+   "value": {
+    "loss": 0.7037694454193115
+   }
+  },
+  "nonzero_grads": {
+   "ok": true,
+   "s": 0.0,
+   "value": {
+    "params_with_nonzero_grad": 286,
+    "trainable_tensors": 286
+   }
+  },
+  "train_step": {
+   "ok": true,
+   "s": 5.4,
+   "value": {
+    "loss_after": 0.6107214093208313
+   }
+  },
+  "checkpoint_roundtrip": {
+   "ok": true,
+   "s": 10.2,
+   "value": {
+    "max_abs_diff": 0.0
+   }
+  },
+  "params": {
+   "ok": true,
+   "s": 0.0,
+   "value": 223148578
+  },
+  "engine_run": {
+   "ok": true,
+   "s": 79.7,
+   "value": {
+    "final_test_f1": 0.05237938476169575
+   }
+  }
+ },
+ "gpu": null,
+ "engine_summary": {
+  "status": "completed",
+  "test": {
+   "precision": 0.03419456516548068,
+   "recall": 0.111875,
+   "f1": 0.05237938476169575,
+   "iou": 0.02689403898884423,
+   "oa": 0.9011726379394531,
+   "bf1": 0.016308064600978483,
+   "threshold": 0.439
+  },
+  "latest_removed": true,
+  "best_exists": true
+ },
+ "engine_checks": {
+  "epochs": 2,
+  "best_is_max_val_f1": true,
+  "bf1_recomputed_from_saved_predictions": 0.016308064600978483
+ },
+ "all_ok": true
+}

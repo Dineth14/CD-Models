@@ -1,0 +1,36 @@
+# PeftCD-SAM2 (LoRA variant: identical recipe) NATIVE recipe, transcribed from PeftCD @ 2c889c6: ModelFactory.py:SEED_PEFT.configure_optimizers, main.py defaults and run.sh (SAM2CD lines).
+# Used with --protocol native or as `--set` overrides on the orbit_v1 datasets (docs/PEFTCD_SAM2_INTEGRATION.md has the exact commands).
+#   * optimizer   AdamW over the TRAINABLE parameters only, lr 3e-4, weight_decay 1e-4, default betas                       REPRODUCED
+#   * schedule    step-based: linear warm-up 3,000 steps, then max((1-progress)^3, min_lr/lr) with min_lr 3e-5 (floor 0.1)  REPRODUCED by scheduler.floor=true;
+#                 the engine counts optimizer steps like Lightning does, but upstream fixes `max_steps` (15,000 in run.sh), the engine fixes EPOCHS.  The
+#                 mapping epochs = ceil(max_steps / steps_per_epoch) and warmup_epochs = warm_steps / steps_per_epoch depends on the dataset: this file holds the
+#                 SYSU-CD reference (750 steps/epoch at batch 16: 20 epochs, 4 warm-up epochs); scripts/peftcd_native_overrides.py prints the other datasets.
+#   * batch       16 (main.py default and run.sh); run.sh uses 2 GPUs (DDP), i.e. an effective 32 per step; a single-GPU run is effective 16 unless accumulation_steps: 2
+#   * precision   16-bit mixed precision (fp16 autocast + GradScaler); gradient clipping by global norm 1.0
+#   * loss        (CE(outA) + CE(outB)) / 2 ; prediction = argmax of the averaged logits                                    REPRODUCED (adapter)
+#   * model selection / stopping  upstream monitors validation IoU (best 3 kept) with early-stopping patience 80; cdbench selects by validation F1 and keeps early
+#                 stopping off.  Upstream validates every 1,000 iterations; cdbench validates every epoch.
+#   * augmentation upstream: albumentations pipeline; cdbench's shared augmentation is used instead.   * seed: upstream sets none.
+seed: 42
+epochs: 20
+batch_size: 16
+accumulation_steps: 1
+input_size: [256, 256]
+workers: 4
+optimizer: {name: adamw, lr: 3.0e-4, weight_decay: 1.0e-4, betas: [0.9, 0.999]}
+scheduler: {name: poly, power: 3.0, floor: true, warmup_epochs: 4, min_lr_ratio: 0.1}
+loss: native
+mixed_precision: fp16
+grad_clip_norm: 1.0
+validation_interval: 1
+checkpoint_metric: val_f1
+checkpoint_mode: max
+threshold_source: native
+final_test: true
+save_best: true
+save_latest: true
+keep_latest_after_success: false
+early_stopping: {enabled: false, patience: 80}
+deterministic: false
+tensorboard: true
+val_bf1: true
