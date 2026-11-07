@@ -1,0 +1,51 @@
+{
+  "session": "ib_20261107_113344_42c4",
+  "status": "INCOMPLETE_GPU_BUSY",
+  "started": 1794051224.5807796,
+  "config": {
+    "models": null,
+    "all_ready": false,
+    "gpu": "1",
+    "batch_sizes": [
+      1
+    ],
+    "precisions": [
+      "fp32"
+    ],
+    "warmup": 50,
+    "iterations": 200,
+    "trials": 3,
+    "seed": 0,
+    "wait_for_idle": true,
+    "idle_stability": 60.0,
+    "poll_interval": 30.0,
+    "max_wait_minutes": 90.0,
+    "profile_memory": true,
+    "profile_flops": false,
+    "end_to_end": false,
+    "output_dir": "/marc-projects/hsi/cd-models/results/inference_benchmarks/ada_gpu1",
+    "dry_run": false,
+    "resume": null,
+    "dataset": "levir_plus",
+    "inputs": "synthetic",
+    "checkpoint": "auto",
+    "cooldown_s": 5.0,
+    "worker_poll_s": 0.5,
+    "monitor_interval_s": 0.3,
+    "max_retries": 2,
+    "worker_timeout_min": 120.0,
+    "smoke": false,
+    "allow_test_model": false,
+    "allow_cpu_test": false,
+    "lock_dir": null,
+    "artifacts_file": "/marc-projects/hsi/cd-models/results/inference_benchmarks/ada_gpu1/plans/stageA_B1_representatives.json"
+  },
+  "meets_protocol": true,
+  "skipped_models": [],
+  "planned": 33,
+  "gpu_uuid": "GPU-9e037b54-3de6-c5c9-5e6c-4dc6475ae67f",
+  "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+  "waited_s": 60.09821254599956,
+  "finished": 1794057562.6610024,
+  "summary_rows": 11
+}

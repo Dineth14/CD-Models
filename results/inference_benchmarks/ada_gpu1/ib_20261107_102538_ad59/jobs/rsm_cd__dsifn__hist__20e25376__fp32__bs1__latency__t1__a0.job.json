@@ -1,0 +1,24 @@
+{
+  "mode": "latency",
+  "model": "rsm_cd",
+  "precision": "fp32",
+  "batch_size": 1,
+  "trial": 1,
+  "dataset": "levir_plus",
+  "device": "cuda:0",
+  "warmup": 20,
+  "iterations": 100,
+  "seed": 0,
+  "inputs": "synthetic",
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/rsm_cd/dsifn_cd/checkpoints/best_ckpt.pth",
+  "checkpoint_sha256": "20e2537618f617e5acd97946eb92abcad3160c234c3b04ea0418f8bb05f3b9a6",
+  "profile_memory": true,
+  "expected_uuid": "GPU-9e037b54-3de6-c5c9-5e6c-4dc6475ae67f",
+  "phase_file": "/tmp/cdbench_phase_ib_20261107_102538_ad59/rsm_cd__dsifn__hist__20e25376__fp32__bs1__latency__t1__a0.phase",
+  "allow_test_model": false,
+  "allow_cpu_test": false,
+  "input_size": [
+    256,
+    256
+  ]
+}

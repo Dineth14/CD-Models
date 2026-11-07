@@ -70,6 +70,7 @@ class BenchConfig:
     allow_test_model: bool = False           # tests only
     allow_cpu_test: bool = False             # tests only
     lock_dir: str | None = None
+    artifacts_file: str | None = None        # JSON list of per-artifact candidates (label, model_name, dataset, checkpoint, sha256, python); replaces model discovery
 
     def validate(self) -> list[str]:
         problems = []
@@ -234,20 +235,23 @@ def _env_for(S: Session) -> dict:
 
 def run_item(S: Session, cand: M.Candidate, it: dict, attempt: int) -> dict:
     cfg, name = S.cfg, f"{item_key(it)}__a{attempt}"
-    dataset = M.config_dataset(_spec_datasets(cand.name), cfg.dataset)
+    real_model = cand.model_name or cand.name
+    dataset = cand.dataset or M.config_dataset(_spec_datasets(real_model), cfg.dataset)
     ck, ck_hash = None, None
-    if cfg.checkpoint == "auto":
+    if cand.checkpoint:                                        # explicit trained artifact: never substituted, never searched for
+        ck, ck_hash = Path(cand.checkpoint), cand.checkpoint_sha256
+    elif cfg.checkpoint == "auto":
         if (cand.name, dataset) not in S.ck_paths:             # one directory scan per model, not per trial (NFS is slow)
             S.ck_paths[(cand.name, dataset)] = M.find_checkpoint(cand.name, dataset)
         ck = S.ck_paths[(cand.name, dataset)]
     elif cfg.checkpoint not in ("none", ""):
         ck = Path(cfg.checkpoint)
-    if ck is not None and Path(ck).exists():
+    if ck is not None and Path(ck).exists() and not ck_hash:
         ck_hash = M.checkpoint_sha256(Path(ck), S.ck_cache, S.dir / "checkpoint_hashes.json")
     phase_file = (S.phase_dir or S.dir) / f"{name}.phase"
     phase_file.parent.mkdir(parents=True, exist_ok=True)
     phase_file.write_text("loading")
-    job = {**it, "dataset": dataset, "device": "cpu" if cfg.allow_cpu_test else "cuda:0", "warmup": cfg.warmup,
+    job = {**it, "model": real_model, "dataset": dataset, "device": "cpu" if cfg.allow_cpu_test else "cuda:0", "warmup": cfg.warmup,
            "iterations": cfg.iterations, "seed": cfg.seed, "inputs": cfg.inputs,
            "checkpoint": None if ck is None else str(ck), "checkpoint_sha256": ck_hash, "profile_memory": cfg.profile_memory,
            "expected_uuid": S.gpu.uuid, "phase_file": str(phase_file), "allow_test_model": cfg.allow_test_model,
@@ -299,6 +303,10 @@ def run_item(S: Session, cand: M.Candidate, it: dict, attempt: int) -> dict:
         except OSError:
             pass
         rec = {"status": ERROR, "reason": f"worker exited (code {handle.poll()}) without writing a result", "log_tail": tail}
+    rec["model"] = it["model"]                                 # the unique label; the registry model is kept separately
+    rec["model_name"] = real_model
+    if cand.artifact:
+        rec["artifact"] = cand.artifact
     for k in ("model", "precision", "batch_size", "mode", "trial"):
         rec.setdefault(k, it[k])
     rec.update(trial_label=name, attempt=attempt, gpu_uuid=S.gpu.uuid, session=S.id, monitor=mon.summary(),
@@ -365,7 +373,10 @@ def run_inference_benchmark(cfg: BenchConfig, *, provider=None, spawn=None, cloc
     problems = cfg.validate()
     if problems:
         raise ValueError("; ".join(problems))
-    runnable, skipped = M.discover(cfg.models, cfg.all_ready, allow_test=cfg.allow_test_model)
+    if cfg.artifacts_file:
+        runnable, skipped = M.load_artifact_candidates(cfg.artifacts_file)
+    else:
+        runnable, skipped = M.discover(cfg.models, cfg.all_ready, allow_test=cfg.allow_test_model)
     provider = provider or get_provider()
     cands = gpu_candidates(provider, cfg.gpu, os.environ.get("CUDA_VISIBLE_DEVICES"))
     policy = policy_from(cfg)

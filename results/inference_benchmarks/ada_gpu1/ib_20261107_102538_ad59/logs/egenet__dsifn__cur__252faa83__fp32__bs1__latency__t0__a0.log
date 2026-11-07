@@ -1,0 +1,16 @@
+/marc-home/dinethp/miniforge3/envs/cdbench/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/marc-home/dinethp/miniforge3/envs/cdbench/lib/python3.10/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:388: UserWarning: Overwriting pvt_v2_b0 in registry with models.pvtv2.pvt_v2_b0. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  class pvt_v2_b0(PyramidVisionTransformerImpr):
+/marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:398: UserWarning: Overwriting pvt_v2_b1 in registry with models.pvtv2.pvt_v2_b1. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  class pvt_v2_b1(PyramidVisionTransformerImpr):
+/marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:406: UserWarning: Overwriting pvt_v2_b2 in registry with models.pvtv2.pvt_v2_b2. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  class pvt_v2_b2(PyramidVisionTransformerImpr):
+/marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:414: UserWarning: Overwriting pvt_v2_b3 in registry with models.pvtv2.pvt_v2_b3. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  class pvt_v2_b3(PyramidVisionTransformerImpr):
+/marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:422: UserWarning: Overwriting pvt_v2_b4 in registry with models.pvtv2.pvt_v2_b4. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  class pvt_v2_b4(PyramidVisionTransformerImpr):
+/marc-projects/hsi/cd-models/third_party/src_edge/EGENet-IG24/models/pvtv2.py:431: UserWarning: Overwriting pvt_v2_b5 in registry with models.pvtv2.pvt_v2_b5. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  class pvt_v2_b5(PyramidVisionTransformerImpr):

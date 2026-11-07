@@ -22,6 +22,12 @@ class Candidate:
     environment: str
     python: str | None
     skip_reason: str | None = None
+    # per-artifact benchmarking (scripts/benchmark_gpu2_all_models.py): name is then a unique artifact label
+    model_name: str | None = None          # registry model the label refers to
+    dataset: str | None = None
+    checkpoint: str | None = None
+    checkpoint_sha256: str | None = None
+    artifact: dict | None = None
 
 
 def env_python(environment: str) -> str | None:
@@ -104,3 +110,26 @@ def checkpoint_sha256(path: Path, cache: dict, cache_path: Path | None = None) -
             from cdbench.utils.io import write_json
             write_json(cache_path, cache)
     return cache[key]
+
+
+def load_artifact_candidates(path: str | Path) -> tuple[list[Candidate], list[Candidate]]:
+    """(runnable, skipped) from a JSON list written by the orchestration script.  Each entry: label, model_name, dataset, checkpoint,
+    checkpoint_sha256, optional skip_reason and artifact metadata.  The interpreter is the one of the model's registry environment."""
+    import json
+    specs = load_specs()
+    run, skip = [], []
+    for e in json.loads(Path(path).read_text()):
+        spec = specs.get(e["model_name"])
+        py = env_python(spec.environment) if spec else None
+        why = e.get("skip_reason")
+        if why is None and spec is None:
+            why = f"unknown registry model {e['model_name']}"
+        elif why is None and py is None:
+            why = f"conda environment '{spec.environment}' not found"
+        elif why is None and not Path(e["checkpoint"]).exists():
+            why = f"checkpoint not found: {e['checkpoint']}"
+        c = Candidate(e["label"], spec.family if spec else "unknown", spec.categories if spec else [], spec.status if spec else "UNKNOWN",
+                      spec.environment if spec else "?", py, why, model_name=e["model_name"], dataset=e.get("dataset"), checkpoint=e["checkpoint"],
+                      checkpoint_sha256=e.get("checkpoint_sha256"), artifact=e.get("artifact"))
+        (skip if why else run).append(c)
+    return run, skip

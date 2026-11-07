@@ -1,0 +1,46 @@
+{
+  "archive_sha256": "not recorded yet",
+  "archives_same_files_sizes_crcs": true,
+  "archive_file_count": 7860,
+  "pool": {
+    "n_patches": 7620,
+    "unique_ids": 7620,
+    "unique_positions": 7620,
+    "grid": [
+      127,
+      60
+    ],
+    "non_overlapping_grid_aligned": true,
+    "source_regions": {
+      "train": 4920,
+      "straddle": 60,
+      "test": 2640
+    },
+    "padded_patches": 186,
+    "empty_label_patches": 5695,
+    "duplicate_t1": 0,
+    "duplicate_t2": 0,
+    "duplicate_t1t2_pairs": 0,
+    "duplicate_label_hashes (legit: empty masks recur)": 5696,
+    "count_matches_7620": true,
+    "split_assigned": false
+  },
+  "legacy_names": {
+    "counts": {
+      "test": 762,
+      "train": 6096,
+      "val": 762
+    },
+    "A_B_label_same_names": true,
+    "indices_contiguous_per_split": {
+      "test": true,
+      "train": true,
+      "val": true
+    },
+    "encode_coordinates": false,
+    "note": "names are {split}__{index}.png; per-split sequential index only"
+  },
+  "legacy_folder_readable": false,
+  "verdict": "DATA_PREPARED_SPLIT_UNVERIFIED",
+  "verdict_reason": "pool of 7620 candidate patches prepared; the 6096/762/762 assignment cannot be established (legacy pixels unreadable, legacy names carry no coordinates)"
+}

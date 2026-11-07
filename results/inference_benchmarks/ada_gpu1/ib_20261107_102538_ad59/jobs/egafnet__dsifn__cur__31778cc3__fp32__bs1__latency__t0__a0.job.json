@@ -1,0 +1,24 @@
+{
+  "mode": "latency",
+  "model": "egafnet",
+  "precision": "fp32",
+  "batch_size": 1,
+  "trial": 0,
+  "dataset": "dsifn",
+  "device": "cuda:0",
+  "warmup": 20,
+  "iterations": 100,
+  "seed": 0,
+  "inputs": "synthetic",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/edge_aware/egafnet/dsifn/run_20261103_072523/checkpoints/best.pth",
+  "checkpoint_sha256": "31778cc30df678904b4e151cc54ab267bce76f7f5f3a0299441c030e5c5b4229",
+  "profile_memory": true,
+  "expected_uuid": "GPU-9e037b54-3de6-c5c9-5e6c-4dc6475ae67f",
+  "phase_file": "/tmp/cdbench_phase_ib_20261107_102538_ad59/egafnet__dsifn__cur__31778cc3__fp32__bs1__latency__t0__a0.phase",
+  "allow_test_model": false,
+  "allow_cpu_test": false,
+  "input_size": [
+    256,
+    256
+  ]
+}

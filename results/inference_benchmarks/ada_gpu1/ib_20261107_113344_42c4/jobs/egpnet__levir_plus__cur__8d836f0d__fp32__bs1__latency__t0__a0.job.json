@@ -1,0 +1,24 @@
+{
+  "mode": "latency",
+  "model": "egpnet",
+  "precision": "fp32",
+  "batch_size": 1,
+  "trial": 0,
+  "dataset": "levir_plus",
+  "device": "cuda:0",
+  "warmup": 50,
+  "iterations": 200,
+  "seed": 0,
+  "inputs": "synthetic",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/cnn/egpnet/levir_plus/run_20261102_185606/checkpoints/best.pth",
+  "checkpoint_sha256": "8d836f0d477957781f914b488604d327fc056f199426061685bc3e75d34ab51f",
+  "profile_memory": true,
+  "expected_uuid": "GPU-9e037b54-3de6-c5c9-5e6c-4dc6475ae67f",
+  "phase_file": "/tmp/cdbench_phase_ib_20261107_113344_42c4/egpnet__levir_plus__cur__8d836f0d__fp32__bs1__latency__t0__a0.phase",
+  "allow_test_model": false,
+  "allow_cpu_test": false,
+  "input_size": [
+    256,
+    256
+  ]
+}

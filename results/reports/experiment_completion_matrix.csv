@@ -24,7 +24,7 @@ easm,cnn,SOURCE_UNVERIFIED,cdbench,sysu,MODEL_UNVERIFIED,,registry status SOURCE
 easm,cnn,SOURCE_UNVERIFIED,cdbench,whu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 easm,cnn,SOURCE_UNVERIFIED,cdbench,levir_plus,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 edgerefnet,cnn,READY,cdbench,dsifn,COMPLETED_AND_VERIFIED,run_20261103_161749,"F1 0.5622 on test (n=48, ckpt epoch 158, best epoch 158)"
-edgerefnet,cnn,READY,cdbench,sysu,NOT_STARTED,,
+edgerefnet,cnn,READY,cdbench,sysu,COMPLETED_AND_VERIFIED,run_20261104_160445,"F1 0.7663 on test (n=4000, ckpt epoch 55, best epoch 55)"
 edgerefnet,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
 edgerefnet,cnn,READY,cdbench,levir_plus,COMPLETED_AND_VERIFIED,run_20261029_183429,"F1 0.8210 on validation (n=5568, ckpt epoch 109, best epoch 109)"
 eg_sfenet,cnn,SOURCE_UNVERIFIED,cdbench,dsifn,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
@@ -84,9 +84,9 @@ tinycd,cnn,READY,cdbench,sysu,NOT_STARTED,,
 tinycd,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
 tinycd,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
 egafnet,edge_aware,READY,cdbench,dsifn,COMPLETED_AND_VERIFIED,run_20261103_072523,"F1 0.6684 on test (n=48, ckpt epoch 146, best epoch 146)"
-egafnet,edge_aware,READY,cdbench,sysu,TRAINING,run_20261103_151355,"epoch 92, best 0.8132 at 87"
+egafnet,edge_aware,READY,cdbench,sysu,COMPLETED_AND_VERIFIED,run_20261103_151355,"F1 0.8337 on test (n=4000, ckpt epoch 87, best epoch 87)"
 egafnet,edge_aware,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-egafnet,edge_aware,READY,cdbench,levir_plus,TRAINING,run_20261104_080357,"epoch 3, best 0.7401 at 3"
+egafnet,edge_aware,READY,cdbench,levir_plus,COMPLETED_AND_VERIFIED,run_20261104_080357,"F1 0.8038 on validation (n=5568, ckpt epoch 13, best epoch 13)"
 bcnet,foundation,SOURCE_UNVERIFIED,cdbench,dsifn,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 bcnet,foundation,SOURCE_UNVERIFIED,cdbench,sysu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 bcnet,foundation,SOURCE_UNVERIFIED,cdbench,whu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
@@ -95,26 +95,30 @@ peftcd_dinov3,foundation,SOURCE_UNVERIFIED,cdbench-foundation,dsifn,MODEL_UNVERI
 peftcd_dinov3,foundation,SOURCE_UNVERIFIED,cdbench-foundation,sysu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 peftcd_dinov3,foundation,SOURCE_UNVERIFIED,cdbench-foundation,whu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 peftcd_dinov3,foundation,SOURCE_UNVERIFIED,cdbench-foundation,levir_plus,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
-peftcd_sam2,foundation,SOURCE_UNVERIFIED,cdbench-foundation,dsifn,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
-peftcd_sam2,foundation,SOURCE_UNVERIFIED,cdbench-foundation,sysu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
-peftcd_sam2,foundation,SOURCE_UNVERIFIED,cdbench-foundation,whu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
-peftcd_sam2,foundation,SOURCE_UNVERIFIED,cdbench-foundation,levir_plus,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
+peftcd_sam2_adapter,foundation,READY,cdbench-peftcd,dsifn,NOT_STARTED,,
+peftcd_sam2_adapter,foundation,READY,cdbench-peftcd,sysu,NOT_STARTED,,
+peftcd_sam2_adapter,foundation,READY,cdbench-peftcd,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+peftcd_sam2_adapter,foundation,READY,cdbench-peftcd,levir_plus,NOT_STARTED,,
+peftcd_sam2_lora,foundation,READY,cdbench-peftcd,dsifn,FAILED_RECOVERABLE,run_20261105_094951,"status training; latest.pth at epoch 173, resumable"
+peftcd_sam2_lora,foundation,READY,cdbench-peftcd,sysu,NOT_STARTED,,
+peftcd_sam2_lora,foundation,READY,cdbench-peftcd,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+peftcd_sam2_lora,foundation,READY,cdbench-peftcd,levir_plus,FAILED_RECOVERABLE,run_20261106_001046,"status failed; latest.pth at epoch 0, resumable"
 sam_mamba_hiera_base,foundation,READY,cdbench-mamba,dsifn,COMPLETED_AND_VERIFIED,run_20261029_033138,"F1 0.6865 on test (n=48, ckpt epoch 134, best epoch 134)"
 sam_mamba_hiera_base,foundation,READY,cdbench-mamba,sysu,COMPLETED_AND_VERIFIED,run_20261103_063018,"F1 0.8414 on test (n=4000, ckpt epoch 24, best epoch 24)"
 sam_mamba_hiera_base,foundation,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
 sam_mamba_hiera_base,foundation,READY,cdbench-mamba,levir_plus,COMPLETED_AND_VERIFIED,run_20261029_145352,"F1 0.8539 on validation (n=5568, ckpt epoch 30, best epoch 30)"
 cd_lamba,mamba,READY,cdbench-mamba,dsifn,FAILED_RECOVERABLE,run_20261103_112111,"status interrupted; latest.pth at epoch 7, resumable"
-cd_lamba,mamba,READY,cdbench-mamba,sysu,NOT_STARTED,,
+cd_lamba,mamba,READY,cdbench-mamba,sysu,FAILED_RECOVERABLE,run_20261105_033245,"status training; latest.pth at epoch 16, resumable"
 cd_lamba,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-cd_lamba,mamba,READY,cdbench-mamba,levir_plus,NOT_STARTED,,
+cd_lamba,mamba,READY,cdbench-mamba,levir_plus,FAILED_RECOVERABLE,run_20261104_154406,"status interrupted; latest.pth at epoch 8, resumable"
 cd_stmamba,mamba,SOURCE_UNVERIFIED,cdbench-mamba,dsifn,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 cd_stmamba,mamba,SOURCE_UNVERIFIED,cdbench-mamba,sysu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 cd_stmamba,mamba,SOURCE_UNVERIFIED,cdbench-mamba,whu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 cd_stmamba,mamba,SOURCE_UNVERIFIED,cdbench-mamba,levir_plus,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
-cdmamba,mamba,READY,cdbench-mamba,dsifn,TRAINING,run_20261104_083153,"epoch 4, best 0.7954 at 4"
-cdmamba,mamba,READY,cdbench-mamba,sysu,TRAINING,run_20261104_083347,"epoch 0, best None at None"
+cdmamba,mamba,READY,cdbench-mamba,dsifn,COMPLETED_AND_VERIFIED,run_20261104_083153,"F1 0.3933 on test (n=48, ckpt epoch 74, best epoch 74)"
+cdmamba,mamba,READY,cdbench-mamba,sysu,COMPLETED_AND_VERIFIED,run_20261104_083347,"F1 0.7577 on test (n=4000, ckpt epoch 13, best epoch 13)"
 cdmamba,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-cdmamba,mamba,READY,cdbench-mamba,levir_plus,NOT_STARTED,,
+cdmamba,mamba,READY,cdbench-mamba,levir_plus,FAILED_RECOVERABLE,run_20261104_085619,"status training; latest.pth at epoch 164, resumable"
 changemamba,mamba,READY,cdbench-mamba,dsifn,NOT_STARTED,,
 changemamba,mamba,READY,cdbench-mamba,sysu,NOT_STARTED,,
 changemamba,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
@@ -131,6 +135,10 @@ changemamba_tiny,mamba,READY,cdbench-mamba,dsifn,NOT_STARTED,,
 changemamba_tiny,mamba,READY,cdbench-mamba,sysu,NOT_STARTED,,
 changemamba_tiny,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
 changemamba_tiny,mamba,READY,cdbench-mamba,levir_plus,NOT_STARTED,,
+m_cd,mamba,UNVERIFIED,cdbench-mamba,dsifn,MODEL_UNVERIFIED,,registry status UNVERIFIED
+m_cd,mamba,UNVERIFIED,cdbench-mamba,sysu,MODEL_UNVERIFIED,,registry status UNVERIFIED
+m_cd,mamba,UNVERIFIED,cdbench-mamba,whu,MODEL_UNVERIFIED,,registry status UNVERIFIED
+m_cd,mamba,UNVERIFIED,cdbench-mamba,levir_plus,MODEL_UNVERIFIED,,registry status UNVERIFIED
 mamba_cd,mamba,SOURCE_UNVERIFIED,cdbench-mamba,dsifn,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 mamba_cd,mamba,SOURCE_UNVERIFIED,cdbench-mamba,sysu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 mamba_cd,mamba,SOURCE_UNVERIFIED,cdbench-mamba,whu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
@@ -138,7 +146,7 @@ mamba_cd,mamba,SOURCE_UNVERIFIED,cdbench-mamba,levir_plus,MODEL_UNVERIFIED,,regi
 rsm_cd,mamba,READY,cdbench-mamba,dsifn,NOT_STARTED,,
 rsm_cd,mamba,READY,cdbench-mamba,sysu,NOT_STARTED,,
 rsm_cd,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-rsm_cd,mamba,READY,cdbench-mamba,levir_plus,NOT_STARTED,,
+rsm_cd,mamba,READY,cdbench-mamba,levir_plus,FAILED_RECOVERABLE,run_20261105_234406,status training; no resumable checkpoint
 bifa,transformer,READY,cdbench,dsifn,NOT_STARTED,,
 bifa,transformer,READY,cdbench,sysu,NOT_STARTED,,
 bifa,transformer,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
@@ -191,7 +199,7 @@ egctnet,transformer,NOT_IMPLEMENTED,cdbench,dsifn,MODEL_UNVERIFIED,,registry sta
 egctnet,transformer,NOT_IMPLEMENTED,cdbench,sysu,MODEL_UNVERIFIED,,registry status NOT_IMPLEMENTED
 egctnet,transformer,NOT_IMPLEMENTED,cdbench,whu,MODEL_UNVERIFIED,,registry status NOT_IMPLEMENTED
 egctnet,transformer,NOT_IMPLEMENTED,cdbench,levir_plus,MODEL_UNVERIFIED,,registry status NOT_IMPLEMENTED
-egenet,transformer,READY,cdbench,dsifn,TRAINING,run_20261103_184658,"epoch 149, best 0.8139 at 72"
-egenet,transformer,READY,cdbench,sysu,TRAINING,run_20261104_080729,"epoch 2, best 0.6479 at 2"
+egenet,transformer,READY,cdbench,dsifn,COMPLETED_AND_VERIFIED,run_20261103_184658,"F1 0.5804 on test (n=48, ckpt epoch 72, best epoch 72)"
+egenet,transformer,READY,cdbench,sysu,COMPLETED_AND_VERIFIED,run_20261104_080729,"F1 0.7583 on test (n=4000, ckpt epoch 40, best epoch 40)"
 egenet,transformer,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
 egenet,transformer,READY,cdbench,levir_plus,COMPLETED_AND_VERIFIED,run_20261103_071303,"F1 0.7972 on validation (n=5568, ckpt epoch 63, best epoch 63)"

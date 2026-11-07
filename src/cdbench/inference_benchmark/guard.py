@@ -352,8 +352,15 @@ class GpuMonitor:
         def col(k):
             return [r[k] for r in self.rows if r.get(k) is not None]
         sm, temp, power = col("sm_clock_mhz"), col("temp_c"), col("power_w")
+        meas = [r for r in self.rows if r.get("phase") == "measuring"]
+        mcol = lambda k: [r[k] for r in meas if r.get(k) is not None]
+        ug, um, mu, pw = mcol("util_gpu"), mcol("util_mem"), mcol("mem_used_mib"), mcol("power_w")
+        mean = lambda x: sum(x) / len(x) if x else None
         return {"samples": len(self.rows), "contaminated": self.contaminated.is_set(), "contamination_reasons": list(self.reasons),
                 "external_seen_any_phase": self.external_seen, "interference_before_measurement": list(self.pre_events[:10]),
                 "sm_clock_mhz_min": min(sm) if sm else None, "sm_clock_mhz_max": max(sm) if sm else None,
                 "temp_c_max": max(temp) if temp else None, "power_w_mean": sum(power) / len(power) if power else None,
-                "hard_throttle_seen": sorted(self.throttle_seen)}
+                "hard_throttle_seen": sorted(self.throttle_seen),
+                "measuring_samples": len(meas), "util_gpu_mean": mean(ug), "util_gpu_max": max(ug) if ug else None,
+                "util_mem_mean": mean(um), "mem_used_mib_max": max(mu) if mu else None, "power_w_mean_measuring": mean(pw),
+                "power_w_max_measuring": max(pw) if pw else None, "sm_clock_mhz_mean_measuring": mean(mcol("sm_clock_mhz"))}

@@ -437,6 +437,31 @@ sources:
     patches: []
     dependencies: "env cdbench-mamba (mamba_ssm 2.2.4 / selective_scan_cuda_core, timm, fvcore, einops); no easydict or deepspeed needed (adapter builds its own config object and stubs the unused FlopsProfiler import); VMamba ImageNet weights vssm{tiny,small,base}_*_ckpt_*.pth (small: sha256 c540366e366d81acf69251810e7ea7268e0ca8bcb6843f3b773c1f0105bd30cb, ChangeMamba README copy)"
     notes: Upstream untouched. Upstream silently trains from random weights if the encoder file cannot be loaded; the adapter verifies the load.
+  MambaRefine-CD:
+    url: https://github.com/Dineth14/MambaRefine-CD
+    commit: 11f58b6822edb3691ea2d4dc51af9873d2cd48fa
+    commit_note: full hash of the shallow clone (depth 1, default branch main, 2026-11-07)
+    license: UNVERIFIED (README shows an MIT badge but the repository has no LICENSE file at the pinned commit)
+    paper_as_stated_in_upstream_readme: "MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement (arXiv 2607.04403; README: accepted at MERCon 2026)"
+    paper_verified: title and the six authors match the arXiv abstract page (2026-11-07); the MERCon 2026 acceptance is stated by the README only and is not verified
+    local_clone: third_party/src_mamba/MambaRefine-CD
+    used_by:
+    - mambarefine_cd
+    integration_status: UNVERIFIED (adapter written; GPU smoke test pending)
+    patches: []
+    dependencies: "env cdbench-mamba (mamba_ssm 2.2.4, causal_conv1d, timm, einops, safetensors); no easydict needed (adapter builds its own config object)"
+    notes: "Upstream untouched.  Its MambaVision encoder wrapper imports mvcd.model.MambaVisionFeatureExtractor from a sibling project that is NOT in the repository; the adapter re-implements the 4-stage extraction on NVIDIA's code (see src/cdbench/adapters/mambarefine_cd.py).  The checkpoints published at huggingface.co/dineth18/MambaRefine-CD were trained with an older code generation (CRAM-lite, no boundary refinement, 256-channel difference blocks) and are not expected to fit this architecture."
+  MambaVision-S-1K:
+    url: https://huggingface.co/nvidia/MambaVision-S-1K
+    commit: e4f9ea93877fba6f1e2d231fd0f0a391368ad895
+    commit_note: Hugging Face model revision (2026-11-07); files used - mamba_vision.py, LICENSE, model.safetensors
+    license: "NVIDIA Source Code License-NC for the code and the Hugging Face model card (license 'other'; non-commercial research use) - verify the card before redistributing weights"
+    local_clone: third_party/src_mamba/MambaVision-S-1K
+    used_by:
+    - mambarefine_cd
+    integration_status: used as the MambaRefine-CD encoder; weights at pretrained/cache/mambarefine_cd/mambavision_S_1K.model.safetensors (sha256 in the adjacent .sha256 file)
+    patches: []
+    notes: "Code copied unmodified; the adapter hooks its forward pass instead of editing it."
 
 not_yet_pinned_candidates:
   PeftCD:

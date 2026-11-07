@@ -1,0 +1,4 @@
+item,path,value,status
+official_archive,/marc-projects/hsi/Datasets/_downloads/whu_official/whu_cd_add.zip,5838920506,OK
+kaggle_archive,/marc-projects/hsi/Datasets/_downloads/whu_kaggle/whu-cd-datasetunmodified-from-website.zip,5836493628,OK
+patch_pool_manifest,/var/tmp/hsi/whu_pool/manifest.csv,7620,OK

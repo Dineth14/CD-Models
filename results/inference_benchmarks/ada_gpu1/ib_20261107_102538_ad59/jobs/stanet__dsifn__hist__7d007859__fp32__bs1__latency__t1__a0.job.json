@@ -1,0 +1,24 @@
+{
+  "mode": "latency",
+  "model": "stanet",
+  "precision": "fp32",
+  "batch_size": 1,
+  "trial": 1,
+  "dataset": "levir_plus",
+  "device": "cuda:0",
+  "warmup": 20,
+  "iterations": 100,
+  "seed": 0,
+  "inputs": "synthetic",
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/stanet/dsifn_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "7d00785955c44bb70ecf1ac53634b6114f52726f660bdeb2feebc62f27939f1f",
+  "profile_memory": true,
+  "expected_uuid": "GPU-9e037b54-3de6-c5c9-5e6c-4dc6475ae67f",
+  "phase_file": "/tmp/cdbench_phase_ib_20261107_102538_ad59/stanet__dsifn__hist__7d007859__fp32__bs1__latency__t1__a0.phase",
+  "allow_test_model": false,
+  "allow_cpu_test": false,
+  "input_size": [
+    256,
+    256
+  ]
+}

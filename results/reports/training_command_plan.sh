@@ -11,6 +11,18 @@ launch() { [ "$launched" -ge "$MAX_LAUNCH" ] && { echo "MAX_LAUNCH=$MAX_LAUNCH r
 
 # [3] cd_lamba / dsifn (RESUME, cdbench-mamba): OBSERVED peak allocated 6.8 GB in this repo's runs
 launch scripts/launch_training.py --model cd_lamba --dataset dsifn --need-gb 10.4 --resume /marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/dsifn/run_20261103_112111
+# [3] cd_lamba / levir_plus (RESUME, cdbench-mamba): OBSERVED peak allocated 6.8 GB in this repo's runs
+launch scripts/launch_training.py --model cd_lamba --dataset levir_plus --need-gb 10.4 --resume /marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/levir_plus/run_20261104_154406
+# [3] cdmamba / levir_plus (RESUME, cdbench-mamba): OBSERVED peak allocated 9.2 GB in this repo's runs
+launch scripts/launch_training.py --model cdmamba --dataset levir_plus --need-gb 13.5 --resume /marc-projects/hsi/cd-models/experiments/mamba/cdmamba/levir_plus/run_20261104_085619
+# [3] rsm_cd / levir_plus (RESUME, cdbench-mamba): UNVERIFIED estimate from 51.9M parameters (no run observed yet)
+launch scripts/launch_training.py --model rsm_cd --dataset levir_plus --need-gb 14.0 --resume /marc-projects/hsi/cd-models/experiments/mamba/rsm_cd/levir_plus/run_20261105_234406
+# [3] cd_lamba / sysu (RESUME, cdbench-mamba): OBSERVED peak allocated 6.8 GB in this repo's runs
+launch scripts/launch_training.py --model cd_lamba --dataset sysu --need-gb 10.4 --resume /marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/sysu/run_20261105_033245
+# [3] peftcd_sam2_lora / dsifn (RESUME, cdbench-peftcd): OBSERVED peak allocated 8.0 GB in this repo's runs
+launch scripts/launch_training.py --model peftcd_sam2_lora --dataset dsifn --need-gb 11.8 --resume /marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/dsifn/run_20261105_094951
+# [3] peftcd_sam2_lora / levir_plus (RESUME, cdbench-peftcd): OBSERVED peak allocated 8.0 GB in this repo's runs
+launch scripts/launch_training.py --model peftcd_sam2_lora --dataset levir_plus --need-gb 11.8 --resume /marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/levir_plus/run_20261106_001046
 # [4] cgnet / dsifn (TRAIN, cdbench): UNVERIFIED estimate from 39.0M parameters (no run observed yet)
 launch scripts/launch_training.py --model cgnet --dataset dsifn --need-gb 14.0
 # [4] change3d / dsifn (TRAIN, cdbench): UNVERIFIED estimate from 6.4M parameters (no run observed yet)
@@ -81,8 +93,6 @@ launch scripts/launch_training.py --model change3d --dataset sysu --need-gb 8.0
 launch scripts/launch_training.py --model dsamnet --dataset sysu --need-gb 8.0
 # [4] dsifn / sysu (TRAIN, cdbench): UNVERIFIED estimate from 50.7M parameters (no run observed yet)
 launch scripts/launch_training.py --model dsifn --dataset sysu --need-gb 14.0
-# [4] edgerefnet / sysu (TRAIN, cdbench): OBSERVED peak allocated 5.7 GB in this repo's runs
-launch scripts/launch_training.py --model edgerefnet --dataset sysu --need-gb 8.9
 # [4] egpnet / sysu (TRAIN, cdbench): OBSERVED peak allocated 3.2 GB in this repo's runs
 launch scripts/launch_training.py --model egpnet --dataset sysu --need-gb 5.6
 # [4] egrcnn / sysu (TRAIN, cdbench): UNVERIFIED estimate from 15.7M parameters (no run observed yet)
@@ -135,10 +145,6 @@ launch scripts/launch_training.py --model changemamba_small --dataset dsifn --ne
 launch scripts/launch_training.py --model changemamba_tiny --dataset dsifn --need-gb 14.0
 # [4] rsm_cd / dsifn (TRAIN, cdbench-mamba): UNVERIFIED estimate from 51.9M parameters (no run observed yet)
 launch scripts/launch_training.py --model rsm_cd --dataset dsifn --need-gb 14.0
-# [4] cd_lamba / levir_plus (TRAIN, cdbench-mamba): OBSERVED peak allocated 6.8 GB in this repo's runs
-launch scripts/launch_training.py --model cd_lamba --dataset levir_plus --need-gb 10.4
-# [4] cdmamba / levir_plus (TRAIN, cdbench-mamba): OBSERVED peak allocated 9.2 GB in this repo's runs
-launch scripts/launch_training.py --model cdmamba --dataset levir_plus --need-gb 13.5
 # [4] changemamba / levir_plus (TRAIN, cdbench-mamba): UNVERIFIED estimate from 54.0M parameters (no run observed yet)
 launch scripts/launch_training.py --model changemamba --dataset levir_plus --need-gb 14.0
 # [4] changemamba_base / levir_plus (TRAIN, cdbench-mamba): UNVERIFIED estimate from 92.4M parameters (no run observed yet)
@@ -147,10 +153,6 @@ launch scripts/launch_training.py --model changemamba_base --dataset levir_plus 
 launch scripts/launch_training.py --model changemamba_small --dataset levir_plus --need-gb 14.0
 # [4] changemamba_tiny / levir_plus (TRAIN, cdbench-mamba): UNVERIFIED estimate from 32.6M parameters (no run observed yet)
 launch scripts/launch_training.py --model changemamba_tiny --dataset levir_plus --need-gb 14.0
-# [4] rsm_cd / levir_plus (TRAIN, cdbench-mamba): UNVERIFIED estimate from 51.9M parameters (no run observed yet)
-launch scripts/launch_training.py --model rsm_cd --dataset levir_plus --need-gb 14.0
-# [4] cd_lamba / sysu (TRAIN, cdbench-mamba): OBSERVED peak allocated 6.8 GB in this repo's runs
-launch scripts/launch_training.py --model cd_lamba --dataset sysu --need-gb 10.4
 # [4] changemamba / sysu (TRAIN, cdbench-mamba): UNVERIFIED estimate from 54.0M parameters (no run observed yet)
 launch scripts/launch_training.py --model changemamba --dataset sysu --need-gb 14.0
 # [4] changemamba_base / sysu (TRAIN, cdbench-mamba): UNVERIFIED estimate from 92.4M parameters (no run observed yet)
@@ -161,3 +163,11 @@ launch scripts/launch_training.py --model changemamba_small --dataset sysu --nee
 launch scripts/launch_training.py --model changemamba_tiny --dataset sysu --need-gb 14.0
 # [4] rsm_cd / sysu (TRAIN, cdbench-mamba): UNVERIFIED estimate from 51.9M parameters (no run observed yet)
 launch scripts/launch_training.py --model rsm_cd --dataset sysu --need-gb 14.0
+# [5] peftcd_sam2_adapter / dsifn (TRAIN, cdbench-peftcd): UNVERIFIED default (no observation, parameter count unknown)
+launch scripts/launch_training.py --model peftcd_sam2_adapter --dataset dsifn --need-gb 16.0
+# [5] peftcd_sam2_adapter / levir_plus (TRAIN, cdbench-peftcd): UNVERIFIED default (no observation, parameter count unknown)
+launch scripts/launch_training.py --model peftcd_sam2_adapter --dataset levir_plus --need-gb 16.0
+# [5] peftcd_sam2_adapter / sysu (TRAIN, cdbench-peftcd): UNVERIFIED default (no observation, parameter count unknown)
+launch scripts/launch_training.py --model peftcd_sam2_adapter --dataset sysu --need-gb 16.0
+# [5] peftcd_sam2_lora / sysu (TRAIN, cdbench-peftcd): OBSERVED peak allocated 8.0 GB in this repo's runs
+launch scripts/launch_training.py --model peftcd_sam2_lora --dataset sysu --need-gb 11.8

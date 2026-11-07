@@ -1,0 +1,15 @@
+/marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:251: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=1, backnrows=1, oflex=True):
+/marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:259: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+/marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:274: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=1, backnrows=1, oflex=True):
+/marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:282: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+/marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:295: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=1, backnrows=1, oflex=True):
+/marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/models/vmamba.py:303: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+=> merge config from /marc-projects/hsi/cd-models/third_party/src_mamba/Sam-Mamba/configs/vssm.yaml

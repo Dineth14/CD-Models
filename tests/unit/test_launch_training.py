@@ -28,12 +28,19 @@ def test_occupancy_uses_both_command_line_and_gpu_process_ownership():
     assert own[0] == 1 and own[1] == 1 and own[2] == 1 and own[3] == 1
 
 
-def test_strict_one_job_per_gpu_even_when_plenty_of_memory_is_free():
-    g, why = L.choose_gpu({0: 40000, 1: 45000}, {0: 1, 1: 1}, {}, need_gb=8)
+def test_no_per_gpu_job_limit_by_default_but_memory_margin_still_applies():
+    g, _ = L.choose_gpu({0: 40000, 1: 45000}, {0: 1, 1: 1}, {}, need_gb=8)                    # both GPUs carry a job of mine: still allowed
+    assert g == 1                                                                              # ties broken by more free memory
+    g, _ = L.choose_gpu({0: 40000, 1: 45000}, {0: 0, 1: 2}, {}, need_gb=8)
+    assert g == 0                                                                              # load is spread: fewer of my jobs wins over more free memory
+    g, why = L.choose_gpu({0: 9000}, {0: 3}, {}, need_gb=8)                                    # 8.8 GB free < 8 + 4 margin
+    assert g is None and "free" in why[0]
+
+
+def test_an_explicit_limit_can_still_be_set():
+    g, why = L.choose_gpu({0: 40000, 1: 45000}, {0: 1, 1: 1}, {}, need_gb=8, max_own=1)
     assert g is None and all("already carries" in w for w in why.values())
-    g, _ = L.choose_gpu({0: 40000, 1: 45000}, {0: 1, 1: 0}, {}, need_gb=8)
-    assert g == 1
-    g, _ = L.choose_gpu({0: 40000}, {0: 1}, {}, need_gb=8, max_own=2)                 # a deliberate override
+    g, _ = L.choose_gpu({0: 40000}, {0: 1}, {}, need_gb=8, max_own=2)
     assert g == 0
 
 
@@ -48,7 +55,7 @@ def test_memory_margin_and_exclusive_and_preference():
 
 
 def test_no_gpu_means_no_launch(monkeypatch, capsys):
-    monkeypatch.setattr(L, "gpus", lambda: {0: 40000})
+    monkeypatch.setattr(L, "gpus", lambda: {0: 9000})
     monkeypatch.setattr(L, "my_jobs", lambda: [(1, "/e/bin/python /e/bin/cdbench train --model a --dataset dsifn --device cuda:0")])
     monkeypatch.setattr(L, "gpu_processes", lambda: {0: [(1, True)]})
     monkeypatch.setattr(L, "duplicate", lambda *a, **k: None)
@@ -57,4 +64,4 @@ def test_no_gpu_means_no_launch(monkeypatch, capsys):
     monkeypatch.setattr(L.subprocess, "run", lambda *a, **k: called.append(a) or None)
     assert L.main() == 4
     out = capsys.readouterr().out
-    assert "NO_SAFE_GPU" in out and "already carries" in out and not called                # nothing was started (no tmux call)
+    assert "NO_SAFE_GPU" in out and "free" in out and not called                # nothing was started (no tmux call)

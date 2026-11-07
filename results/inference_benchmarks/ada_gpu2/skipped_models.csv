@@ -1,0 +1,43 @@
+path,model_id,origin,reason
+/marc-projects/hsi/.cache/changet3_smoke/loop_only/checkpoints/best.pt,,historical,model identity not established (no registry match)
+/marc-projects/hsi/CD-Models/AEGFNet/checkpoints/AEGFNet_DSIFN/best_ckpt.pt,,historical,model identity not established (no registry match)
+/marc-projects/hsi/CD-Models/AEGFNet/checkpoints/AEGFNet_LEVIRPlus/best_ckpt.pt,,historical,model identity not established (no registry match)
+/marc-projects/hsi/CD-Models/AEGFNet/checkpoints/AEGFNet_SYSU-CD/best_ckpt.pt,,historical,model identity not established (no registry match)
+/marc-projects/hsi/CD-Models/AEGFNet/checkpoints/AEGFNet_WHU-CD/best_ckpt.pt,,historical,model identity not established (no registry match)
+/marc-projects/hsi/CD-Models/BiFA/experiments/dsifn_cd-train-bifa_260629_120958/checkpoint/best_cd_model_opt.pth,bifa,historical,METADATA_INCOMPLETE: no state dict found in checkpoint
+/marc-projects/hsi/CD-Models/BiFA/experiments/dsifn_cd-train-bifa_260629_154750/checkpoint/best_cd_model_opt.pth,bifa,historical,METADATA_INCOMPLETE: no state dict found in checkpoint
+/marc-projects/hsi/CD-Models/BiFA/experiments/levir_cd_test_as_val-train-bifa_260629_122148/checkpoint/best_cd_model_opt.pth,bifa,historical,METADATA_INCOMPLETE: no state dict found in checkpoint
+/marc-projects/hsi/CD-Models/BiFA/experiments/levir_cd_test_as_val-train-bifa_260629_155011/checkpoint/best_cd_model_opt.pth,bifa,historical,METADATA_INCOMPLETE: no state dict found in checkpoint
+/marc-projects/hsi/CD-Models/Change3D/exp/WildFireS2-CD_iter_20000_lr_0.0002/best_model.pth,change3d,historical,"ARCHITECTURE_MISMATCH: 1156 missing, 1156 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/EGRCNN_native256/seed20/best.pt,,historical,model identity not established (no registry match)
+/marc-projects/hsi/CD-Models/EGRCNN_native256/seed20_smoke/best.pt,,historical,model identity not established (no registry match)
+/marc-projects/hsi/CD-Models/results/bifa/dsifn_cd/checkpoints/best_model.pth,bifa,historical,"ARCHITECTURE_MISMATCH: 381 missing, 4 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/bifa/levir_cd_test_as_val/checkpoints/best_model.pth,bifa,historical,"ARCHITECTURE_MISMATCH: 381 missing, 4 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/bifa/sysu_cd/checkpoints/best_model.pth,bifa,historical,"ARCHITECTURE_MISMATCH: 381 missing, 4 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/bifa/whu_cd/checkpoints/best_model.pth,bifa,historical,"ARCHITECTURE_MISMATCH: 381 missing, 4 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/bit_cd/dsifn_cd/checkpoints/best_model.pth,bit_cd,historical,"ARCHITECTURE_MISMATCH: 249 missing, 6 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/bit_cd/levir_cd_test_as_val/checkpoints/best_model.pth,bit_cd,historical,"ARCHITECTURE_MISMATCH: 249 missing, 6 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/bit_cd/levir_val_as_test/checkpoints/best_model.pth,bit_cd,historical,"ARCHITECTURE_MISMATCH: 249 missing, 6 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/bit_cd/sysu_cd/checkpoints/best_model.pth,bit_cd,historical,"ARCHITECTURE_MISMATCH: 249 missing, 6 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/bit_cd/whu_cd/checkpoints/best_model.pth,bit_cd,historical,"ARCHITECTURE_MISMATCH: 249 missing, 6 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/bit_cd/wildfire_s2/checkpoints/best_model.pth,bit_cd,historical,"ARCHITECTURE_MISMATCH: 249 missing, 6 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/cgnet/dsifn_cd/checkpoints/best_model.pth,cgnet,historical,"ARCHITECTURE_MISMATCH: 188 missing, 5 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/cgnet/levir_cd_test_as_val/checkpoints/best_model.pth,cgnet,historical,"ARCHITECTURE_MISMATCH: 188 missing, 5 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/cgnet/sysu_cd/checkpoints/best_model.pth,cgnet,historical,"ARCHITECTURE_MISMATCH: 188 missing, 5 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/cgnet/whu_cd/checkpoints/best_model.pth,cgnet,historical,"ARCHITECTURE_MISMATCH: 188 missing, 5 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/change3d/dsifn_cd/checkpoints/best_model.pth,change3d,historical,"ARCHITECTURE_MISMATCH: 1156 missing, 8 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/changeformer/dsifn_cd/checkpoints/best_model.pth,changeformer,historical,"ARCHITECTURE_MISMATCH: 373 missing, 10 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/changeformer/levir_cd_test_as_val/checkpoints/best_model.pth,changeformer,historical,"ARCHITECTURE_MISMATCH: 373 missing, 10 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/changeformer/sysu_cd/checkpoints/best_model.pth,changeformer,historical,"ARCHITECTURE_MISMATCH: 373 missing, 10 unexpected, 0 shape-mismatched tensors; strict load refused"
+/marc-projects/hsi/CD-Models/results/changemamba/dsifn_cd/checkpoints/best_model.pth,changemamba,historical,byte-duplicate of /marc-projects/hsi/CD-Models/results/changemamba/dsifn_cd/checkpoints/DSIFN/MambaBCD_Small_1783059195.2871742/best_model.pth
+/marc-projects/hsi/CD-Models/results/changemamba/levir_val_as_test/checkpoints/best_model.pth,changemamba,historical,byte-duplicate of /marc-projects/hsi/CD-Models/results/changemamba/levir_val_as_test/checkpoints/LEVIR/MambaBCD_Small_1783799387.0019937/best_model.pth
+/marc-projects/hsi/CD-Models/results/changemamba/sysu_cd/checkpoints/best_model.pth,changemamba,historical,byte-duplicate of /marc-projects/hsi/CD-Models/results/changemamba/sysu_cd/checkpoints/SYSU-CD/MambaBCD_Small_1783163077.0729709/best_model.pth
+/marc-projects/hsi/CD-Models/results/changemamba/whu_cd/checkpoints/best_model.pth,changemamba,historical,byte-duplicate of /marc-projects/hsi/CD-Models/results/changemamba/whu_cd/checkpoints/WHU/MambaBCD_Small_1783258442.9214964/best_model.pth
+/marc-projects/hsi/VIT3-CD-old-20261101/experiments/convex_hvit3_changeformer_benchmark_20261002/sysu/checkpoints/detail_convex_hvit3_t_changeformer_sysu_seed42/best_ckpt.pt,,historical,model identity not established (no registry match)
+/marc-projects/hsi/VIT3-CD-old-20261101/experiments/convex_hvit3_changeformer_benchmark_20261002/whu/checkpoints/detail_convex_hvit3_t_changeformer_whu_seed42/best_ckpt.pt,,historical,model identity not established (no registry match)
+/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/dsifn/run_20261105_094951/checkpoints/best.pth,peftcd_sam2_lora,current,run still training (file may be changing)
+/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/levir_plus/run_20261106_001046/checkpoints/best.pth,,current,model identity not established (no registry match)
+/marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/dsifn/run_20261103_112111/checkpoints/best.pth,cd_lamba,current,run status interrupted (not finished)
+/marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/levir_plus/run_20261104_154406/checkpoints/best.pth,cd_lamba,current,run status interrupted (not finished)
+/marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/sysu/run_20261105_033245/checkpoints/best.pth,cd_lamba,current,run still training (file may be changing)
+/marc-projects/hsi/cd-models/experiments/mamba/cdmamba/levir_plus/run_20261104_085619/checkpoints/best.pth,cdmamba,current,run still training (file may be changing)

@@ -1,0 +1,4 @@
+label,model_name,statuses,reason
+bit_cd__levir__hist__c159ba76,bit_cd,SKIPPED,"checkpoint could not be loaded: RuntimeError: Error(s) in loading state_dict for BASE_Transformer:
+	size mismatch for transformer_decoder.layers.0.0.fn.fn.to_q.weight: copying a param with shape torch.Size([64, 32]) from checkpoint, the shape in current model is torch.Size([512, 32]).
+	size mismatch"

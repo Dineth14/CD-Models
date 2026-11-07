@@ -1,0 +1,46 @@
+{
+  "session": "ib_20261102_143414_d113",
+  "status": "GPU_BUSY",
+  "started": 1793630054.5728486,
+  "config": {
+    "models": null,
+    "all_ready": true,
+    "gpu": "auto",
+    "batch_sizes": [
+      1
+    ],
+    "precisions": [
+      "fp32"
+    ],
+    "warmup": 50,
+    "iterations": 200,
+    "trials": 3,
+    "seed": 0,
+    "wait_for_idle": false,
+    "idle_stability": 60.0,
+    "poll_interval": 30.0,
+    "max_wait_minutes": 120.0,
+    "profile_memory": true,
+    "profile_flops": false,
+    "end_to_end": false,
+    "output_dir": null,
+    "dry_run": false,
+    "resume": null,
+    "dataset": "levir_plus",
+    "inputs": "synthetic",
+    "checkpoint": "auto",
+    "cooldown_s": 5.0,
+    "worker_poll_s": 0.5,
+    "monitor_interval_s": 1.0,
+    "max_retries": 2,
+    "worker_timeout_min": 120.0,
+    "smoke": false,
+    "allow_test_model": false,
+    "allow_cpu_test": false,
+    "lock_dir": null
+  },
+  "meets_protocol": true,
+  "skipped_models": [],
+  "planned": 90,
+  "finished": 1793630054.9679878
+}

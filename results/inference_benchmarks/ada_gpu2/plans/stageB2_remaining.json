@@ -1,0 +1,869 @@
+[
+ {
+  "label": "bit_cd__wildfire__hist__d1aed088",
+  "model_name": "bit_cd",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/BIT_CD/checkpoints/CD_base_transformer_pos_s4_dd8_WildFireS2_b8_lr0.01_train_val_200_linear/best_ckpt.pt",
+  "checkpoint_sha256": "d1aed088dfc7f5ba41d8e49717efec5f7ebe8e2f3467769bd4dbaa876958e01a",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "wildfire",
+   "dataset_protocol": "legacy:wildfire",
+   "run_id": "checkpoints",
+   "best_epoch": 197,
+   "best_val_f1": null,
+   "load_verification_cpu": "UNVERIFIED",
+   "size_mb": 63.8
+  }
+ },
+ {
+  "label": "bifa__wildfires2__hist__dbe2c42d",
+  "model_name": "bifa",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/BiFA/experiments/WildFireS2-train-bifa_260531_233406/checkpoint/best_cd_model_gen.pth",
+  "checkpoint_sha256": "dbe2c42d63de197fddc356baa1f9753552a715a0a20e1f6382ceb28169e2bc75",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "wildfires2",
+   "dataset_protocol": "legacy:wildfires2",
+   "run_id": "WildFireS2-train-bifa_260531_233406",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "VERIFIED_LEGACY_ADAPTER",
+   "size_mb": 39.6
+  }
+ },
+ {
+  "label": "bifa__wildfires2__hist__bbd26eae",
+  "model_name": "bifa",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/BiFA/experiments/WildFireS2-train-bifa_260629_023047/checkpoint/best_cd_model_gen.pth",
+  "checkpoint_sha256": "bbd26eae825384e83201e4d10f24d8375e561f781a795f4088bb55f649a0f81f",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "wildfires2",
+   "dataset_protocol": "legacy:wildfires2",
+   "run_id": "WildFireS2-train-bifa_260629_023047",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "VERIFIED_LEGACY_ADAPTER",
+   "size_mb": 39.6
+  }
+ },
+ {
+  "label": "bifa__dsifn__hist__ee2d952f",
+  "model_name": "bifa",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/BiFA/experiments/dsifn_cd-train-bifa_260629_154750/checkpoint/best_cd_model_gen.pth",
+  "checkpoint_sha256": "ee2d952f778d0fe49097cb5be37fa40fecbe37c9c76a05bebbddf4a4823cf3df",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "dsifn",
+   "dataset_protocol": "legacy:dsifn_cd",
+   "run_id": "dsifn_cd-train-bifa_260629_154750",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "VERIFIED_LEGACY_ADAPTER",
+   "size_mb": 39.6
+  }
+ },
+ {
+  "label": "bifa__levir_cd_test_as_val__hist__c751a53b",
+  "model_name": "bifa",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/BiFA/experiments/levir_cd_test_as_val-train-bifa_260629_122148/checkpoint/best_cd_model_gen.pth",
+  "checkpoint_sha256": "c751a53b033b3e2284af9d1da2fce5492365eb0bae95b3c1e942219fdeadf06d",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val-train-bifa_260629_122148",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "VERIFIED_LEGACY_ADAPTER",
+   "size_mb": 39.6
+  }
+ },
+ {
+  "label": "bifa__levir_cd_test_as_val__hist__10e10664",
+  "model_name": "bifa",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/BiFA/experiments/levir_cd_test_as_val-train-bifa_260629_155011/checkpoint/best_cd_model_gen.pth",
+  "checkpoint_sha256": "10e1066417d3975e70384a1eace67300171f17a9e0644d53d2f3e2825dda0e81",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val-train-bifa_260629_155011",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "VERIFIED_LEGACY_ADAPTER",
+   "size_mb": 39.6
+  }
+ },
+ {
+  "label": "cdmamba__dsifn__hist__51e4d365",
+  "model_name": "cdmamba",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/CDMamba/experiments/dsifn_cd-train-cdmamba_260712_211259/checkpoint/best_cd_model_gen.pth",
+  "checkpoint_sha256": "51e4d36530f6ab9cbdc2afd103674a598c40e5409ed0e665dedda71cbb0a98ce",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "dsifn",
+   "dataset_protocol": "legacy:dsifn_cd",
+   "run_id": "dsifn_cd-train-cdmamba_260712_211259",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 54.8
+  }
+ },
+ {
+  "label": "cdmamba__dsifn__hist__6adf8896",
+  "model_name": "cdmamba",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/CDMamba/experiments/dsifn_cd-train-cdmamba_260712_211259/checkpoint/best_cd_model_opt.pth",
+  "checkpoint_sha256": "6adf8896ce8ea8504a841b7c06579b8934a3ef2a747c49431f7fa15dd384a07d",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "dsifn",
+   "dataset_protocol": "legacy:dsifn_cd",
+   "run_id": "dsifn_cd-train-cdmamba_260712_211259",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 12.2
+  }
+ },
+ {
+  "label": "changeformer__wildfire__hist__70298863",
+  "model_name": "changeformer",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/ChangeFormer/checkpoints/CD_ChangeFormerV6_WildFireS2_b8_lr6e-5_train_val_200_linear/best_ckpt.pt",
+  "checkpoint_sha256": "70298863fe340ee9b33429e5b86de174eeb5b6d5ecdc0a65d108c72caa284560",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "wildfire",
+   "dataset_protocol": "legacy:wildfire",
+   "run_id": "checkpoints",
+   "best_epoch": 196,
+   "best_val_f1": null,
+   "load_verification_cpu": "UNVERIFIED",
+   "size_mb": 238.2
+  }
+ },
+ {
+  "label": "changeformer__wildfire_s2__hist__767834ad",
+  "model_name": "changeformer",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/changeformer/wildfire_s2/checkpoints/best_model.pth",
+  "checkpoint_sha256": "767834adf4e153b7eae29c4fc7d045c89b2d08146119bcd8d52a27b3059d53ee",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "wildfire_s2",
+   "dataset_protocol": "legacy:wildfire_s2",
+   "run_id": "wildfire_s2",
+   "best_epoch": 33,
+   "best_val_f1": 0.9120488804987692,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 357.4
+  }
+ },
+ {
+  "label": "changemamba_small__levir_val_as_test__hist__c15c3135",
+  "model_name": "changemamba_small",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/changemamba/levir_val_as_test/checkpoints/LEVIR/MambaBCD_Small_1783784771.8407996/best_model.pth",
+  "checkpoint_sha256": "c15c31352d10a8b88aac8589ddbc5803b4bc7ea81c1e5181fc7bb60bcb96ccb8",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_val_as_test",
+   "dataset_protocol": "legacy:levir_val_as_test",
+   "run_id": "LEVIR",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 649.5
+  }
+ },
+ {
+  "label": "changemamba_small__levir_val_as_test__hist__fc5ad6c6",
+  "model_name": "changemamba_small",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/changemamba/levir_val_as_test/checkpoints/LEVIR/MambaBCD_Small_1783799387.0019937/best_model.pth",
+  "checkpoint_sha256": "fc5ad6c62b1a056081d686129916a8e3b0d259c3108fdc2aa1dc7ad88a2c8a8d",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_val_as_test",
+   "dataset_protocol": "legacy:levir_val_as_test",
+   "run_id": "LEVIR",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 649.5
+  }
+ },
+ {
+  "label": "changemamba_small__sysu__hist__7bf17785",
+  "model_name": "changemamba_small",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/changemamba/sysu_cd/checkpoints/SYSU-CD/MambaBCD_Small_1783113689.511108/best_model.pth",
+  "checkpoint_sha256": "7bf17785adf3a6f62657884b4ebd03960fa5505717e8eee3080754a796791101",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "sysu",
+   "dataset_protocol": "legacy:sysu_cd",
+   "run_id": "SYSU-CD",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 649.4
+  }
+ },
+ {
+  "label": "changemamba_small__sysu__hist__d81cc52e",
+  "model_name": "changemamba_small",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/changemamba/sysu_cd/checkpoints/SYSU-CD/MambaBCD_Small_1783163077.0729709/best_model.pth",
+  "checkpoint_sha256": "d81cc52e9abbfdb38e2c6a06fc953a23cef92729ada3d81db034eb4516a10327",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "sysu",
+   "dataset_protocol": "legacy:sysu_cd",
+   "run_id": "SYSU-CD",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 649.4
+  }
+ },
+ {
+  "label": "changemamba_small__whu__hist__2165e062",
+  "model_name": "changemamba_small",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/changemamba/whu_cd/checkpoints/WHU/MambaBCD_Small_1783203875.4359782/best_model.pth",
+  "checkpoint_sha256": "2165e062b090eb3bde0a3ebc8f3d56374b7064a80a1af9f6659dfa30aaf08399",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "whu",
+   "dataset_protocol": "legacy:whu_cd",
+   "run_id": "WHU",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 649.0
+  }
+ },
+ {
+  "label": "changemamba_small__whu__hist__de9517f2",
+  "model_name": "changemamba_small",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/changemamba/whu_cd/checkpoints/WHU/MambaBCD_Small_1783258442.9214964/best_model.pth",
+  "checkpoint_sha256": "de9517f26b08b6b613058152b1baa8a504fff0ceb4438dc1b715383ebfaba6c3",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "whu",
+   "dataset_protocol": "legacy:whu_cd",
+   "run_id": "WHU",
+   "best_epoch": null,
+   "best_val_f1": null,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 649.0
+  }
+ },
+ {
+  "label": "dsamnet__levir_cd_test_as_val__hist__fbdd1220",
+  "model_name": "dsamnet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/dsamnet/levir_cd_test_as_val/checkpoints/best_model.pth",
+  "checkpoint_sha256": "fbdd1220fa771bb84e2640dbb6f1d50a9137f0231ff4bc0fa31d8b19d9828a40",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val",
+   "best_epoch": 135,
+   "best_val_f1": 0.7443825098936938,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 203.6
+  }
+ },
+ {
+  "label": "dsamnet__sysu__hist__99552c68",
+  "model_name": "dsamnet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/dsamnet/sysu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "99552c68a4d7b9bcb7d5560ae581a306b499360407a945b2507aaec986f104a6",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "sysu",
+   "dataset_protocol": "legacy:sysu_cd",
+   "run_id": "sysu_cd",
+   "best_epoch": 2,
+   "best_val_f1": 0.7457494450027603,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 203.6
+  }
+ },
+ {
+  "label": "dsamnet__whu__hist__d2eab14c",
+  "model_name": "dsamnet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/dsamnet/whu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "d2eab14c866ae5aa9deb6d38cdd4eedd50deb004e122ab82a16f3358409795a9",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "whu",
+   "dataset_protocol": "legacy:whu_cd",
+   "run_id": "whu_cd",
+   "best_epoch": 64,
+   "best_val_f1": 0.8980578002123945,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 203.6
+  }
+ },
+ {
+  "label": "egpnet__sysu__hist__1def274f",
+  "model_name": "egpnet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/egpnet/sysu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "1def274f1b7f561b9fee22e05d9dccb53eb18fe443186c3932a1b8aa2b6195b3",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "sysu",
+   "dataset_protocol": "legacy:sysu_cd",
+   "run_id": "sysu_cd",
+   "best_epoch": 25,
+   "best_val_f1": 0.7788181115626395,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 502.6
+  }
+ },
+ {
+  "label": "fc_ef__levir_cd_test_as_val__hist__9295a37c",
+  "model_name": "fc_ef",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_ef/levir_cd_test_as_val/checkpoints/best_model.pth",
+  "checkpoint_sha256": "9295a37c30c00c339b4e914d520696e9598ef072ba32a1f9e3b49f5d60d96543",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val",
+   "best_epoch": 143,
+   "best_val_f1": 0.7318749140186445,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 16.3
+  }
+ },
+ {
+  "label": "fc_ef__sysu__hist__3bf76d88",
+  "model_name": "fc_ef",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_ef/sysu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "3bf76d8806dd805ded499bf6508c72bf34b9f0aba9af1e8f58d7750c8c740e37",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "sysu",
+   "dataset_protocol": "legacy:sysu_cd",
+   "run_id": "sysu_cd",
+   "best_epoch": 185,
+   "best_val_f1": 0.7232995330818975,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 16.3
+  }
+ },
+ {
+  "label": "fc_ef__whu__hist__30ce6be5",
+  "model_name": "fc_ef",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_ef/whu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "30ce6be5cf623fb97d6c93fc8c1496874f07530ea1c7bf8650e81615f8654ad0",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "whu",
+   "dataset_protocol": "legacy:whu_cd",
+   "run_id": "whu_cd",
+   "best_epoch": 193,
+   "best_val_f1": 0.8335621398338064,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 16.3
+  }
+ },
+ {
+  "label": "fc_ef__wildfire_s2__hist__fab96f7f",
+  "model_name": "fc_ef",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_ef/wildfire_s2/checkpoints/best_model.pth",
+  "checkpoint_sha256": "fab96f7fe40f2c98551949cff0fe048d360fbc216708c17b6f6422a088e516ef",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "wildfire_s2",
+   "dataset_protocol": "legacy:wildfire_s2",
+   "run_id": "wildfire_s2",
+   "best_epoch": 196,
+   "best_val_f1": 0.8452433554201875,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 16.3
+  }
+ },
+ {
+  "label": "fc_siam_conc__levir_cd_test_as_val__hist__e51a57d5",
+  "model_name": "fc_siam_conc",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_siam_conc/levir_cd_test_as_val/checkpoints/best_model.pth",
+  "checkpoint_sha256": "e51a57d5ccfd58fb7da7feeb0a7fb806ea4dd2b119dd8a50b657413d4a29605d",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val",
+   "best_epoch": 161,
+   "best_val_f1": 0.765032466223387,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 18.7
+  }
+ },
+ {
+  "label": "fc_siam_conc__sysu__hist__4eeecefa",
+  "model_name": "fc_siam_conc",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_siam_conc/sysu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "4eeecefaba6392766d7274c4b594dab8b347a157fd150e71be8626cd9c98022b",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "sysu",
+   "dataset_protocol": "legacy:sysu_cd",
+   "run_id": "sysu_cd",
+   "best_epoch": 168,
+   "best_val_f1": 0.7495192820067421,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 18.7
+  }
+ },
+ {
+  "label": "fc_siam_conc__whu__hist__4042ecec",
+  "model_name": "fc_siam_conc",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_siam_conc/whu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "4042ececb487f19a8657cf6aa61d7fd0f5bf77ec1fd3967138f546844f11755a",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "whu",
+   "dataset_protocol": "legacy:whu_cd",
+   "run_id": "whu_cd",
+   "best_epoch": 187,
+   "best_val_f1": 0.7963222264131127,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 18.7
+  }
+ },
+ {
+  "label": "fc_siam_conc__wildfire_s2__hist__ce905973",
+  "model_name": "fc_siam_conc",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_siam_conc/wildfire_s2/checkpoints/best_model.pth",
+  "checkpoint_sha256": "ce905973b03889187eff52719c00f1625147a97d51b5f55256ce328575ed39b1",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "wildfire_s2",
+   "dataset_protocol": "legacy:wildfire_s2",
+   "run_id": "wildfire_s2",
+   "best_epoch": 50,
+   "best_val_f1": 0.8557270846903499,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 18.7
+  }
+ },
+ {
+  "label": "fc_siam_diff__levir_cd_test_as_val__hist__acfe4c12",
+  "model_name": "fc_siam_diff",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_siam_diff/levir_cd_test_as_val/checkpoints/best_model.pth",
+  "checkpoint_sha256": "acfe4c123f6e19e6ebe7a67603134fae21d6179e2f2bb2aa9398a9c3594aeb0c",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val",
+   "best_epoch": 162,
+   "best_val_f1": 0.7195563036703964,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 16.3
+  }
+ },
+ {
+  "label": "fc_siam_diff__sysu__hist__e3ca6ba6",
+  "model_name": "fc_siam_diff",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_siam_diff/sysu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "e3ca6ba6e92971a5c5cb476f3b2d231ee7e4b9aeab9cf048dd50afc03cf3d074",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "sysu",
+   "dataset_protocol": "legacy:sysu_cd",
+   "run_id": "sysu_cd",
+   "best_epoch": 200,
+   "best_val_f1": 0.747130227099333,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 16.3
+  }
+ },
+ {
+  "label": "fc_siam_diff__whu__hist__a2c5892d",
+  "model_name": "fc_siam_diff",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_siam_diff/whu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "a2c5892d0c8503257e20b06a9b5b3b78030a32c473c3c67a9fdd4413049cd1fb",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "whu",
+   "dataset_protocol": "legacy:whu_cd",
+   "run_id": "whu_cd",
+   "best_epoch": 118,
+   "best_val_f1": 0.7333840773689564,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 16.3
+  }
+ },
+ {
+  "label": "fc_siam_diff__wildfire_s2__hist__0433bb8b",
+  "model_name": "fc_siam_diff",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_siam_diff/wildfire_s2/checkpoints/best_model.pth",
+  "checkpoint_sha256": "0433bb8b62bbb9d89e5271f7bc2a5ae378cc683b868d57275f261f480938160c",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "wildfire_s2",
+   "dataset_protocol": "legacy:wildfire_s2",
+   "run_id": "wildfire_s2",
+   "best_epoch": 169,
+   "best_val_f1": 0.8191688436676402,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 16.3
+  }
+ },
+ {
+  "label": "hanet__levir_cd_test_as_val__hist__5de63aa9",
+  "model_name": "hanet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/hanet/levir_cd_test_as_val/checkpoints/best_model.pth",
+  "checkpoint_sha256": "5de63aa909294de539d14ca36faca11347af12f4ac2f2ab9552622ef74e4f50c",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val",
+   "best_epoch": 35,
+   "best_val_f1": 0.7841190392235683,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 33.2
+  }
+ },
+ {
+  "label": "ifnet__levir_cd_test_as_val__hist__e36492c7",
+  "model_name": "ifnet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/ifnet/levir_cd_test_as_val/checkpoints/best_model.pth",
+  "checkpoint_sha256": "e36492c7d5e4cf02c17dc4e4c95fe2eb7bd8e58bb378aa01e63194a1c4ebf548",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val",
+   "best_epoch": 148,
+   "best_val_f1": 0.7410209455272931,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 606.6
+  }
+ },
+ {
+  "label": "ifnet__sysu__hist__4b6f02c4",
+  "model_name": "ifnet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/ifnet/sysu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "4b6f02c48c0aa22f3815ef481d2d73100dab25873df30b5f815ae52bbaaa8107",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "sysu",
+   "dataset_protocol": "legacy:sysu_cd",
+   "run_id": "sysu_cd",
+   "best_epoch": 19,
+   "best_val_f1": 0.6949627464464782,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 606.6
+  }
+ },
+ {
+  "label": "ifnet__whu__hist__0d784daa",
+  "model_name": "ifnet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/ifnet/whu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "0d784daa39037a72d025b8fed68f20416e03d41095e5f5c714eac3dce81b962a",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "whu",
+   "dataset_protocol": "legacy:whu_cd",
+   "run_id": "whu_cd",
+   "best_epoch": 171,
+   "best_val_f1": 0.8470671285394792,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 606.6
+  }
+ },
+ {
+  "label": "ifnet__wildfire_s2__hist__1fbac84c",
+  "model_name": "ifnet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/ifnet/wildfire_s2/checkpoints/best_model.pth",
+  "checkpoint_sha256": "1fbac84c540af7c679a35488e252d3ae933759e5bb063f85d4713e429f83553c",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "wildfire_s2",
+   "dataset_protocol": "legacy:wildfire_s2",
+   "run_id": "wildfire_s2",
+   "best_epoch": 156,
+   "best_val_f1": 0.9000332147446354,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 606.6
+  }
+ },
+ {
+  "label": "schanger__levir_cd_test_as_val__hist__e0530227",
+  "model_name": "schanger",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/schanger/levir_cd_test_as_val/checkpoints/best_model.pth",
+  "checkpoint_sha256": "e05302273b6647c673cd40ce0e75f4c77f93ef908ea8c48f7dbb555908bd79fe",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val",
+   "best_epoch": 76,
+   "best_val_f1": 0.8007421202531346,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 29.2
+  }
+ },
+ {
+  "label": "siam_nestedunet__levir_cd_test_as_val__hist__4c4433be",
+  "model_name": "siam_nestedunet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/siam_nestedunet/levir_cd_test_as_val/checkpoints/best_model.pth",
+  "checkpoint_sha256": "4c4433be2f6e94ab678f8b4066461e57cfac6bbd27252daed729b18cad72da8c",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val",
+   "best_epoch": 54,
+   "best_val_f1": 0.804614118152699,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 144.7
+  }
+ },
+ {
+  "label": "stanet__levir_cd_test_as_val__hist__b7ddef4a",
+  "model_name": "stanet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/stanet/levir_cd_test_as_val/checkpoints/best_model.pth",
+  "checkpoint_sha256": "b7ddef4ae07f4e52cfefa8602e4589a62609a41c376049a894efa3922445e022",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "levir_cd_test_as_val",
+   "dataset_protocol": "legacy:levir_cd_test_as_val",
+   "run_id": "levir_cd_test_as_val",
+   "best_epoch": 66,
+   "best_val_f1": 0.7544277634323777,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 203.4
+  }
+ },
+ {
+  "label": "stanet__sysu__hist__a5e2333e",
+  "model_name": "stanet",
+  "dataset": null,
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/stanet/sysu_cd/checkpoints/best_model.pth",
+  "checkpoint_sha256": "a5e2333e3af7b21fe2b264d30e252c5680195017a9ebc4c739aa090221049070",
+  "artifact": {
+   "origin": "historical",
+   "training_dataset": "sysu",
+   "dataset_protocol": "legacy:sysu_cd",
+   "run_id": "sysu_cd",
+   "best_epoch": 21,
+   "best_val_f1": 0.747689666501347,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 203.4
+  }
+ },
+ {
+  "label": "edgerefnet__levir_plus__cur__7004599f",
+  "model_name": "edgerefnet",
+  "dataset": "levir_plus",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/cnn/edgerefnet/levir_plus/run_20261029_183429/checkpoints/best.pth",
+  "checkpoint_sha256": "7004599f57394d996837c0a361af49f58f33d6cee73f9618563204a474c1aa62",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "levir_plus",
+   "dataset_protocol": "orbit_v1_levir_plus_637_348_val_only",
+   "run_id": "edgerefnet__levir_plus__run_20261029_183429",
+   "best_epoch": 109,
+   "best_val_f1": 0.8210045470020754,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 185.6
+  }
+ },
+ {
+  "label": "edgerefnet__sysu__cur__3212ce22",
+  "model_name": "edgerefnet",
+  "dataset": "sysu",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/cnn/edgerefnet/sysu/run_20261104_160445/checkpoints/best.pth",
+  "checkpoint_sha256": "3212ce22f0d3a5ffad2d5834c1c00abfe0162dba46e8afc0d6ec2c17d2f106f4",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "sysu",
+   "dataset_protocol": "orbit_v1_sysu_12000_4000_4000",
+   "run_id": "edgerefnet__sysu__run_20261104_160445",
+   "best_epoch": 55,
+   "best_val_f1": 0.7368647417633902,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 185.6
+  }
+ },
+ {
+  "label": "egafnet__levir_plus__cur__30376015",
+  "model_name": "egafnet",
+  "dataset": "levir_plus",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/edge_aware/egafnet/levir_plus/run_20261104_080357/checkpoints/best.pth",
+  "checkpoint_sha256": "303760151ebb8daa73fe4db9896ef492e88637c04d6601cad06ef497c4752478",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "levir_plus",
+   "dataset_protocol": "orbit_v1_levir_plus_637_348_val_only",
+   "run_id": "egafnet__levir_plus__run_20261104_080357",
+   "best_epoch": 13,
+   "best_val_f1": 0.8037590510468081,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 38.3
+  }
+ },
+ {
+  "label": "egafnet__sysu__cur__1564a30d",
+  "model_name": "egafnet",
+  "dataset": "sysu",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/edge_aware/egafnet/sysu/run_20261103_151355/checkpoints/best.pth",
+  "checkpoint_sha256": "1564a30d2e386f77a02f0d69f009431621eb2d6c1c20984321f373043d0f0d1b",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "sysu",
+   "dataset_protocol": "orbit_v1_sysu_12000_4000_4000",
+   "run_id": "egafnet__sysu__run_20261103_151355",
+   "best_epoch": 87,
+   "best_val_f1": 0.8132295517762939,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 38.3
+  }
+ },
+ {
+  "label": "sam_mamba_hiera_base__levir_plus__cur__4a61f4c7",
+  "model_name": "sam_mamba_hiera_base",
+  "dataset": "levir_plus",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/sam_mamba_hiera_base/levir_plus/run_20261029_145352/checkpoints/best.pth",
+  "checkpoint_sha256": "4a61f4c7e93b2b86f2dd1c89829cefa54910e13026b5c20169f4f1b29a10f46f",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "levir_plus",
+   "dataset_protocol": "orbit_v1_levir_plus_637_348_val_only",
+   "run_id": "sam_mamba_hiera_base__levir_plus__run_20261029_145352",
+   "best_epoch": 30,
+   "best_val_f1": 0.8538768443772513,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 356.5
+  }
+ },
+ {
+  "label": "sam_mamba_hiera_base__sysu__cur__1f965e4f",
+  "model_name": "sam_mamba_hiera_base",
+  "dataset": "sysu",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/sam_mamba_hiera_base/sysu/run_20261103_063018/checkpoints/best.pth",
+  "checkpoint_sha256": "1f965e4f286e3b5c22435ca7aef2461cffcffc890a4482416c218cdaccd27995",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "sysu",
+   "dataset_protocol": "orbit_v1_sysu_12000_4000_4000",
+   "run_id": "sam_mamba_hiera_base__sysu__run_20261103_063018",
+   "best_epoch": 24,
+   "best_val_f1": 0.8126820742611605,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 356.5
+  }
+ },
+ {
+  "label": "cdmamba__dsifn__cur__fe4cf44f",
+  "model_name": "cdmamba",
+  "dataset": "dsifn",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/cdmamba/dsifn/run_20261105_014253/checkpoints/best.pth",
+  "checkpoint_sha256": "fe4cf44fd882561f4c2eb6c3f997db056b7120cb86953effb95d1d31eaf82990",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "dsifn",
+   "dataset_protocol": "orbit_v1_dsifn_3600_340_48_direct256",
+   "run_id": "cdmamba__dsifn__run_20261105_014253",
+   "best_epoch": 105,
+   "best_val_f1": 0.9071051613643928,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 48.1
+  }
+ },
+ {
+  "label": "cdmamba__sysu__cur__0df9fd4a",
+  "model_name": "cdmamba",
+  "dataset": "sysu",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/cdmamba/sysu/run_20261104_083347/checkpoints/best.pth",
+  "checkpoint_sha256": "0df9fd4a005a4824c56e71c07aaa5ab1d8284f59749894744a06177396841210",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "sysu",
+   "dataset_protocol": "orbit_v1_sysu_12000_4000_4000",
+   "run_id": "cdmamba__sysu__run_20261104_083347",
+   "best_epoch": 13,
+   "best_val_f1": 0.7317654244618016,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 48.1
+  }
+ },
+ {
+  "label": "egenet__levir_plus__cur__335e2d07",
+  "model_name": "egenet",
+  "dataset": "levir_plus",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/transformer/egenet/levir_plus/run_20261103_071303/checkpoints/best.pth",
+  "checkpoint_sha256": "335e2d079936f3920199d189fa44fe903419f76ae730a7e2d9cedc76d3311d76",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "levir_plus",
+   "dataset_protocol": "orbit_v1_levir_plus_637_348_val_only",
+   "run_id": "egenet__levir_plus__run_20261103_071303",
+   "best_epoch": 63,
+   "best_val_f1": 0.7971779336348727,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 83.1
+  }
+ },
+ {
+  "label": "egenet__sysu__cur__9239a535",
+  "model_name": "egenet",
+  "dataset": "sysu",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/transformer/egenet/sysu/run_20261104_080729/checkpoints/best.pth",
+  "checkpoint_sha256": "9239a535c381b5ea2623cc0bc7faa2b6c444ca238de0075f8ccff2aa97542739",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "sysu",
+   "dataset_protocol": "orbit_v1_sysu_12000_4000_4000",
+   "run_id": "egenet__sysu__run_20261104_080729",
+   "best_epoch": 40,
+   "best_val_f1": 0.7301393389763912,
+   "load_verification_cpu": "not yet verified",
+   "size_mb": 83.1
+  }
+ }
+]

@@ -1,0 +1,47 @@
+name: mambarefine_cd
+display_name: MambaRefine-CD
+family: mamba
+category: [mamba]
+status: UNVERIFIED     # adapter written; becomes READY only via scripts/apply_smoke_status.py from a passing smoke JSON (needs a GPU: scripts/smoke_model.py --model mambarefine_cd)
+adapter: cdbench.adapters.mambarefine_cd:MambaRefineCDAdapter
+environment: cdbench-mamba
+source:
+  url: https://github.com/Dineth14/MambaRefine-CD
+  commit: 11f58b6822edb3691ea2d4dc51af9873d2cd48fa
+  clone_dir: third_party/src_mamba/MambaRefine-CD          # untouched clone, depth 1
+  license: UNVERIFIED (README shows an MIT badge, but the repository has no LICENSE file at the pinned commit)
+  encoder_source: https://huggingface.co/nvidia/MambaVision-S-1K (revision e4f9ea93877fba6f1e2d231fd0f0a391368ad895; NVIDIA Source Code License-NC, non-commercial)
+paper:
+  title: "MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement"
+  authors: [Dineth Perera, Thaariq Firdous, Oshadha Samarakoon, Roshan Godaliyadda, Parakrama Ekanayake, Vijitha Herath]
+  arxiv: 2607.04403
+  title_note: title and authors confirmed against the arXiv abstract page (2026-11-07); the README says "accepted at MERCon 2026" - NOT verified
+  verified: false
+# MambaVision-S ImageNet-1K weights (official Hugging Face release, pinned revision), explicitly verified tensor-by-tensor by the adapter.  Set null for random init.
+encoder_pretrained: pretrained/cache/mambarefine_cd/mambavision_S_1K.model.safetensors
+arch:
+  encoder_variant: small            # MambaVision-S: channels 96/192/384/768
+  decoder_channels: 128             # upstream configs/active.yaml
+  temporal_input_mode: abs_signed   # |F_b - F_a| and F_b - F_a concatenated (upstream default)
+loss:                               # upstream configs/active.yaml
+  bce_weight: 1.0
+  dice_weight: 1.0
+  aux_weight: 0.2
+  boundary_weight: 0.2
+  residual_reg_weight: 0.02
+training:
+  mixed_precision: fp16             # upstream: fp16 autocast + GradScaler.  Mamba + bf16 + AdamW collapsed another model here: rerun with off if val F1 freezes
+  grad_clip_norm: 1.0               # upstream
+datasets: []
+native_protocol:
+  available: true
+  config: configs/training/original_protocols/mambarefine_cd.yaml
+  note: >
+    Upstream configs/active.yaml: AdamW lr 1e-4, weight decay 0.01 (all parameters), cosine decay with 1000 warm-up iterations over 50,000 iterations, batch 8, fp16 AMP,
+    gradient clipping 1.0, validation every 5,000 iterations, best checkpoint by validation F1, validation-swept threshold.  Iterations are translated to epochs per dataset by
+    scripts/native_iterations_to_epochs.py.  Upstream's DSIFN split (3153/3152) differs from orbit_v1.
+notes: >
+  Upstream MambaRefineCD: shared MambaVision-S encoder, abs+signed temporal difference, four D-RBI blocks, ARF-FPN decoder, bounded boundary residual refinement; single-channel
+  logits.  Needs env cdbench-mamba (mamba_ssm 2.2.4, causal_conv1d, timm, einops, safetensors).  The upstream encoder wrapper (mvcd.model.MambaVisionFeatureExtractor) is not in the repository
+  and was re-implemented on NVIDIA's code (stage outputs before down-sampling): the original wrapper's exact feature selection could not be checked.  The Hugging Face checkpoints of the
+  author predate this code generation and do not fit it.  Smoke test not yet run.

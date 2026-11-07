@@ -1,0 +1,22 @@
+/marc-home/dinethp/miniforge3/envs/cdbench-mamba/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/marc-projects/hsi/CD-Models/model_repos/ChangeMamba/changedetection/models/vmamba.py:258: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=1, backnrows=1, oflex=True):
+/marc-projects/hsi/CD-Models/model_repos/ChangeMamba/changedetection/models/vmamba.py:266: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+/marc-projects/hsi/CD-Models/model_repos/ChangeMamba/changedetection/models/vmamba.py:281: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=1, backnrows=1, oflex=True):
+/marc-projects/hsi/CD-Models/model_repos/ChangeMamba/changedetection/models/vmamba.py:289: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+/marc-projects/hsi/CD-Models/model_repos/ChangeMamba/changedetection/models/vmamba.py:302: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=1, backnrows=1, oflex=True):
+/marc-projects/hsi/CD-Models/model_repos/ChangeMamba/changedetection/models/vmamba.py:310: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+=> merge config from /marc-projects/hsi/CD-Models/model_repos/ChangeMamba/changedetection/configs/vssm1/vssm_small_224.yaml
+[2026-11-07 10:30:36] PRETRAIN Load | path=/marc-projects/hsi/CD-Models/model_repos/ChangeMamba/pretrained_weight/vssmsmall_dp03_ckpt_epoch_238.pth
+  matched            : 398
+  missing            : 8
+  unexpected         : 4
+  mismatched         : 0
+  missing_preview    : [outnorm0.bias, outnorm0.weight, outnorm1.bias, outnorm1.weight, outnorm2.bias, outnorm2.weight, outnorm3.bias, outnorm3.weight]
+  unexpected_preview : [classifier.norm.weight, classifier.norm.bias, classifier.head.weight, classifier.head.bias]

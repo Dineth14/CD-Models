@@ -1,0 +1,30 @@
+{
+  "source": "official WHU-CD archive 'Building change detection dataset_add' (gpcv.whu.edu.cn)",
+  "order": "train_test",
+  "concatenated_size_WxH": [
+    32508,
+    15354
+  ],
+  "patch": 256,
+  "stride": 256,
+  "overlap": false,
+  "grid_cols": 127,
+  "grid_rows": 60,
+  "n_patches": 7620,
+  "padded_patches": 186,
+  "hypothesis": "7620 = ceil(32508/256) x ceil(15354/256) = 127 x 60 (count only; split assignment unknown)",
+  "split": "unassigned (NOT orbit_v1)",
+  "label_encoding": "bool 0=unchanged 1=changed (raw already 0/1)",
+  "pixel_hash": "sha256 of C-contiguous uint8 bytes",
+  "contact_sheet_rows": [
+    "r09_c081",
+    "r09_c082",
+    "r53_c003",
+    "r28_c089",
+    "r16_c120",
+    "r35_c068",
+    "r00_c000",
+    "r00_c001"
+  ],
+  "seconds": 38.1
+}

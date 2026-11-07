@@ -1,0 +1,24 @@
+{
+  "mode": "latency",
+  "model": "changeformer",
+  "precision": "fp32",
+  "batch_size": 1,
+  "trial": 1,
+  "dataset": "levir_plus",
+  "device": "cuda:0",
+  "warmup": 50,
+  "iterations": 200,
+  "seed": 0,
+  "inputs": "synthetic",
+  "checkpoint": "/marc-projects/hsi/CD-Models/ChangeFormer/checkpoints/CD_ChangeFormerV6_WildFireS2_b8_lr6e-5_train_val_200_linear/best_ckpt.pt",
+  "checkpoint_sha256": "70298863fe340ee9b33429e5b86de174eeb5b6d5ecdc0a65d108c72caa284560",
+  "profile_memory": true,
+  "expected_uuid": "GPU-9e037b54-3de6-c5c9-5e6c-4dc6475ae67f",
+  "phase_file": "/tmp/cdbench_phase_ib_20261107_113344_42c4/changeformer__wildfire__hist__70298863__fp32__bs1__latency__t1__a0.phase",
+  "allow_test_model": false,
+  "allow_cpu_test": false,
+  "input_size": [
+    256,
+    256
+  ]
+}

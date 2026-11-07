@@ -1,0 +1,24 @@
+{
+  "mode": "latency",
+  "model": "bifa",
+  "precision": "fp32",
+  "batch_size": 1,
+  "trial": 0,
+  "dataset": "levir_plus",
+  "device": "cuda:0",
+  "warmup": 20,
+  "iterations": 100,
+  "seed": 0,
+  "inputs": "synthetic",
+  "checkpoint": "/marc-projects/hsi/CD-Models/BiFA/experiments/dsifn_cd-train-bifa_260629_120958/checkpoint/best_cd_model_gen.pth",
+  "checkpoint_sha256": "a7e43e4b4be1d6a9b6f53c881343b91f8f6b96e3e5702575f2c4b99d59de137b",
+  "profile_memory": true,
+  "expected_uuid": "GPU-9e037b54-3de6-c5c9-5e6c-4dc6475ae67f",
+  "phase_file": "/tmp/cdbench_phase_ib_20261107_102538_ad59/bifa__dsifn__hist__a7e43e4b__fp32__bs1__latency__t0__a0.phase",
+  "allow_test_model": false,
+  "allow_cpu_test": false,
+  "input_size": [
+    256,
+    256
+  ]
+}

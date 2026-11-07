@@ -1,0 +1,4 @@
+using mynet3 backbone
+arch: mynet3
+in_c:  3
+ds:  1

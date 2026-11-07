@@ -310,10 +310,16 @@ def _build(job: dict):
         if not Path(ck).exists():
             raise SkipModel(f"checkpoint not found: {ck}")
         try:
-            from cdbench.engine.checkpoint import load_checkpoint
-            model.load_state_dict(load_checkpoint(Path(ck))["model"])
+            # restricted (weights_only) load + STRICT state-dict load; never unpickles arbitrary objects, never uses strict=False
+            from cdbench.artifacts.common import _numpy_data_globals, find_state_dict, load_state_strict
+            with torch.serialization.safe_globals(_numpy_data_globals()):
+                obj = torch.load(Path(ck), map_location="cpu", weights_only=True)
+            _, sd = find_state_dict(obj)
+            if not sd:
+                raise ValueError("no state dict found in the checkpoint")
+            load_state_strict(model, sd)
         except Exception as e:
-            raise SkipModel(f"checkpoint could not be loaded: {type(e).__name__}: {e}") from e
+            raise SkipModel(f"checkpoint could not be loaded: {type(e).__name__}: {str(e)[:300]}") from e
         status = "trained"
     return cfg, adapter, model, status
 

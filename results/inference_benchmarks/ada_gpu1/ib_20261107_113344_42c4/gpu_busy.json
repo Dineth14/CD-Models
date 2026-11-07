@@ -1,0 +1,22 @@
+{
+  "status": "GPU_BUSY",
+  "waited_s": 5405.437398971,
+  "wait_mode": true,
+  "reasons": {
+    "cuda1:GPU-9e037b54-3de6-c5c9-5e6c-4dc6475ae67f": [
+      "2 external compute process(es): pid 191545 (8062 MiB), pid 196934 (9430 MiB)"
+    ]
+  },
+  "policy": {
+    "max_util_pct": 5.0,
+    "max_mem_util_pct": 5.0,
+    "memory_allowance_mib": 512.0,
+    "unexplained_mib": 256.0,
+    "stability_s": 5.0,
+    "sample_interval_s": 0.3,
+    "poll_interval_s": 30.0,
+    "max_wait_min": 90.0,
+    "recheck_s": 5.0,
+    "admin_exclusive": false
+  }
+}

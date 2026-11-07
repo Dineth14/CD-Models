@@ -13,7 +13,8 @@ blocked_reason: >
   The original WHU-CD folder (/marc-projects/hsi/Datasets/WHU-CD, owner buddhiw, group postgraduate, mode 770) is not readable by
   this account (group 'marc' only), so the 6096/762/762 patch assignment, patch pixels, masks and coordinates cannot be
   inspected or hashed. The split is NOT reconstructed from the official 1260/690-tile archive (different assignment, different count).
-  Unblock by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below.
+  2026-11-07: the official imagery was re-derived into a 7620-patch pool (127x60 grid, results/reports/whu_patch_pool_manifest.csv) but the
+  assignment is unknown (legacy names carry no coordinates). Unblock by the owner running scripts/datasets/hash_legacy_whu.py (names+hashes only), or by granting read access (or pointing CDBENCH_DATA_WHU at a readable copy); the config unblocks itself, and the audit then enforces the counts below.
 expected:
   counts: {train: 6096, val: 762, test: 762}
   native_size_WxH: {train: [256, 256], val: [256, 256], test: [256, 256]}

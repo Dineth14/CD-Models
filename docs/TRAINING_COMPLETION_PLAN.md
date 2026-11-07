@@ -40,9 +40,8 @@ because patience 10 measurably lowers accuracy for some models; see `EARLY_STOPP
 ## Launching safely
 
 `scripts/launch_training.py` starts one job only if: the model is READY and the dataset readable; no duplicate exists (a live process of mine, or a run
-whose log was written in the last 15 minutes, possibly from another host); and a GPU passes the **strict one-training-job-per-GPU** rule: it carries no other
-training job of mine and has `need + 4 GB` of free memory. Remaining VRAM on an already occupied GPU is never a reason to add a job (`--max-own-per-gpu` exists
-but defaults to 1). Existing jobs are recognised two independent ways, so jobs started outside the launcher (another tmux window, a wrapper, `python -m cdbench`)
+whose log was written in the last 15 minutes, possibly from another host); and a GPU has `need + 4 GB` of free memory (read live). The earlier strict one-job-per-GPU rule was removed at the owner's request: there is no per-GPU job limit by
+default, and `--max-own-per-gpu N` restores one. With several candidates the GPU carrying the fewest of my jobs is preferred. Existing jobs are recognised two independent ways, so jobs started outside the launcher (another tmux window, a wrapper, `python -m cdbench`)
 count: by command line (`cdbench train|resume`, DataLoader workers collapsed into their parent) and by GPU compute-process ownership from `nvidia-smi`
 (any compute process of my user on that GPU counts, including a job that is still loading). GPUs with fewer *other users'* compute processes are preferred, and
 `--require-exclusive` refuses any GPU that carries another user's process. A short per-GPU `flock` plus a re-check of memory and own-job count under it serialises

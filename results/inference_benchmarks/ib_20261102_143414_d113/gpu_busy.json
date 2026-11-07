@@ -1,0 +1,33 @@
+{
+  "status": "GPU_BUSY",
+  "waited_s": 5.013501504436135e-05,
+  "wait_mode": false,
+  "reasons": {
+    "cuda0:GPU-858f439a-50ad-017a-ee98-77673962de41": [
+      "4 external compute process(es): pid 423344 (3644 MiB), pid 1271765 (4486 MiB), pid 2183954 (828 MiB), pid 2403066 (304 MiB)",
+      "GPU utilisation 85 % >= 5 %",
+      "memory-controller utilisation 10 % >= 5 %"
+    ],
+    "cuda1:GPU-9e037b54-3de6-c5c9-5e6c-4dc6475ae67f": [
+      "3 external compute process(es): pid 422726 (3644 MiB), pid 1264206 (4486 MiB), pid 2403066 (2134 MiB)",
+      "GPU utilisation 20 % >= 5 %"
+    ],
+    "cuda2:GPU-ed5ed4a8-746d-ccb2-95f8-66bfc98d52f2": [
+      "5 external compute process(es): pid 128952 (848 MiB), pid 423955 (3644 MiB), pid 1270506 (4486 MiB), pid 2183955 (828 MiB), pid 2403066 (224 MiB)",
+      "GPU utilisation 85 % >= 5 %",
+      "memory-controller utilisation 10 % >= 5 %"
+    ]
+  },
+  "policy": {
+    "max_util_pct": 5.0,
+    "max_mem_util_pct": 5.0,
+    "memory_allowance_mib": 512.0,
+    "unexplained_mib": 256.0,
+    "stability_s": 60.0,
+    "sample_interval_s": 1.0,
+    "poll_interval_s": 30.0,
+    "max_wait_min": 120.0,
+    "recheck_s": 5.0,
+    "admin_exclusive": false
+  }
+}

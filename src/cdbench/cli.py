@@ -296,7 +296,7 @@ def _cmd_inference_benchmark(a):
         seed=a.seed, wait_for_idle=a.wait_for_idle, idle_stability=a.idle_stability, poll_interval=a.poll_interval,
         max_wait_minutes=a.max_wait_minutes, profile_memory=a.profile_memory, profile_flops=a.profile_flops, end_to_end=a.end_to_end,
         output_dir=a.output_dir, dry_run=a.dry_run, resume=a.resume, dataset=a.dataset, inputs=a.inputs, checkpoint=a.checkpoint,
-        cooldown_s=a.cooldown, smoke=a.smoke)
+        cooldown_s=a.cooldown, smoke=a.smoke, artifacts_file=a.artifacts_file)
     res = run_inference_benchmark(cfg)
     if res.get("session_dir"):
         print(f"session: {res['session_dir']}  status: {res['status']}")
@@ -397,6 +397,7 @@ def main(argv=None):
     g.add_argument("--inputs", choices=["synthetic", "real"], default="synthetic")
     g.add_argument("--checkpoint", default="auto", help="auto (newest completed run), none (untrained), or a path (single model)")
     g.add_argument("--cooldown", type=float, default=5.0, help="seconds between workers")
+    g.add_argument("--artifacts-file", help="JSON list of per-artifact candidates (label, model_name, dataset, checkpoint, checkpoint_sha256): benchmark exactly these trained checkpoints")
     g.add_argument("--smoke", action="store_true", help="allow fewer warm-ups/iterations/trials; the session is labelled and never ranked")
     bm.set_defaults(f=cmd_benchmark)
 

@@ -2,8 +2,8 @@
 """Launch ONE cdbench training (or resume) job on a shared GPU only if the safety checks pass, then verify that it really started.
 
 Checks, in order: model READY and dataset not blocked; no duplicate (a live process or a freshly-written run for the same model+dataset);
-a GPU with at least ``--need-gb`` + margin free memory that carries NO other training job of this user (strict one job per GPU; raise
-``--max-own-per-gpu`` only deliberately).  Existing jobs are recognised by command line AND by GPU compute-process ownership, so jobs started
+a GPU with at least ``--need-gb`` + margin free memory.  There is NO per-GPU job limit by default (the owner removed the one-job-per-GPU rule);
+``--max-own-per-gpu N`` restores a limit of N.  Free memory is re-read live, so each additional job must still fit with the margin.  Existing jobs are recognised by command line AND by GPU compute-process ownership, so jobs started
 outside this script (another tmux window, a wrapper, ``python -m``) count too; jobs running on another host sharing the NFS cannot be seen.
 GPUs with fewer external compute processes are preferred, and ``--require-exclusive`` refuses any GPU that carries another user's process.
 A short per-GPU ``flock`` serialises concurrent launches from this script (cooperative only: other users and other launchers are not covered).
@@ -91,21 +91,22 @@ def own_occupancy(jobs, procs):
     return n
 
 
-def choose_gpu(free_mib, own_jobs, external, need_gb, margin_gb=4.0, max_own=1, require_exclusive=False, only=None):
-    """Pure selection rule.  Returns (gpu or None, {gpu: reason it was rejected}).  Prefers fewer external processes, then more free memory."""
+def choose_gpu(free_mib, own_jobs, external, need_gb, margin_gb=4.0, max_own=0, require_exclusive=False, only=None):
+    """Pure selection rule.  Returns (gpu or None, {gpu: reason it was rejected}).  max_own=0 means no limit.  Prefers fewer of my jobs (spreads load),
+    then fewer external processes, then more free memory."""
     cand, why = [], {}
     for g, f in sorted(free_mib.items()):
         if only is not None and g != only:
             why[g] = "not the requested GPU"
-        elif own_jobs.get(g, 0) >= max_own:
+        elif max_own > 0 and own_jobs.get(g, 0) >= max_own:
             why[g] = f"already carries {own_jobs[g]} of my training job(s) (limit {max_own})"
         elif f / 1024 < need_gb + margin_gb:
             why[g] = f"free {f / 1024:.1f} GB < need {need_gb} + margin {margin_gb}"
         elif require_exclusive and external.get(g, 0):
             why[g] = f"{external[g]} external compute process(es) present and --require-exclusive set"
         else:
-            cand.append((external.get(g, 0), -f, g))
-    return (min(cand)[2] if cand else None), why
+            cand.append((own_jobs.get(g, 0), external.get(g, 0), -f, g))
+    return (min(cand)[3] if cand else None), why
 
 
 def duplicate(model, ds, resume_run):
@@ -126,7 +127,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--model", required=True); ap.add_argument("--dataset", required=True)
     ap.add_argument("--need-gb", type=float, required=True, help="memory this job needs (observed or estimated; the plan file says which)")
-    ap.add_argument("--margin-gb", type=float, default=4.0); ap.add_argument("--max-own-per-gpu", type=int, default=1, help="strict default: one training job of mine per GPU")
+    ap.add_argument("--margin-gb", type=float, default=4.0); ap.add_argument("--max-own-per-gpu", type=int, default=0, help="0 (default) = no limit on my jobs per GPU; N > 0 refuses a GPU that already carries N of them")
     ap.add_argument("--require-exclusive", action="store_true", help="refuse GPUs that carry any other user's compute process")
     ap.add_argument("--resume", metavar="RUN_DIR"); ap.add_argument("--gpu", type=int); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -151,7 +152,7 @@ def main():
     f = free[g]
     lock = open(LOCK_DIR / f"launch_gpu{g}.lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)                         # serialise launches from this script on this GPU; released when we exit
-    if gpus()[g] / 1024 < a.need_gb + a.margin_gb or own_occupancy(my_jobs(), gpu_processes()).get(g, 0) >= a.max_own_per_gpu:   # re-check under the lock
+    if gpus()[g] / 1024 < a.need_gb + a.margin_gb or (a.max_own_per_gpu > 0 and own_occupancy(my_jobs(), gpu_processes()).get(g, 0) >= a.max_own_per_gpu):   # re-check under the lock
         print(json.dumps({"status": "NO_SAFE_GPU", "reason": "GPU memory or my own job count changed while taking the lock"})); return 4
 
     py = env_python(spec.environment)

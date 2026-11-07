@@ -1,0 +1,24 @@
+{
+  "mode": "latency",
+  "model": "changemamba_small",
+  "precision": "fp32",
+  "batch_size": 1,
+  "trial": 1,
+  "dataset": "levir_plus",
+  "device": "cuda:0",
+  "warmup": 20,
+  "iterations": 100,
+  "seed": 0,
+  "inputs": "synthetic",
+  "checkpoint": "/marc-projects/hsi/CD-Models/results/changemamba/dsifn_cd/checkpoints/DSIFN/MambaBCD_Small_1783059195.2871742/best_model.pth",
+  "checkpoint_sha256": "916d7e4599c4caa48c7e6940f72a662715497d29a2d6312742dcecb3c006c882",
+  "profile_memory": true,
+  "expected_uuid": "GPU-9e037b54-3de6-c5c9-5e6c-4dc6475ae67f",
+  "phase_file": "/tmp/cdbench_phase_ib_20261107_102538_ad59/changemamba_small__dsifn__hist__916d7e45__fp32__bs1__latency__t1__a0.phase",
+  "allow_test_model": false,
+  "allow_cpu_test": false,
+  "input_size": [
+    256,
+    256
+  ]
+}
