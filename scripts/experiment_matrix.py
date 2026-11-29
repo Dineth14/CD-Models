@@ -8,6 +8,7 @@ evaluated checkpoint epoch equals the run's best validation epoch.
 from __future__ import annotations
 
 import csv
+import os
 import json
 import sys
 import time
@@ -22,6 +23,26 @@ EXPECTED_N = {"dsifn": 48, "sysu": 4000, "whu": 762, "levir_plus": 5568}        
 EVAL_FILE = {"dsifn": "final_test.json", "sysu": "final_test.json", "whu": "final_test.json", "levir_plus": "final_validation.json"}
 DATA_ENV = {"dsifn": "CDBENCH_DATA_DSIFN", "sysu": "CDBENCH_DATA_SYSU", "levir_plus": "CDBENCH_DATA_LEVIR_PLUS", "whu": "CDBENCH_DATA_WHU"}
 LIVE_WINDOW_S = 15 * 60                                                             # a 'training' run whose log changed within this window is live
+
+
+# Historical (legacy CD-Models) best checkpoints count as "done" for a NOT_STARTED cell (user decision 2026-11-08: models that already have an old
+# checkpoint are not retrained). Dataset names are mapped conservatively; ambiguous legacy tags (levir, levir_val_as_test, wildfire*) are NOT mapped.
+HIST_DS_MAP = {"dsifn": "dsifn", "sysu": "sysu", "levir_cd_test_as_val": "levir_plus", "whu_cd": "whu", "WHU": "whu", "whu": "whu"}
+_HIST = None
+
+
+def historical_best(model, ds):
+    global _HIST
+    if _HIST is None:
+        _HIST = {}
+        inv = REPO / "results" / "reports" / "all_checkpoint_inventory.csv"
+        if inv.exists():
+            for r in csv.DictReader(open(inv)):
+                if r["origin"] == "historical" and r["role"] == "best" and r["model_id"] and r["load_status"].startswith("RESTRICTED_OK"):
+                    d = HIST_DS_MAP.get(r["dataset"] or r["dataset_tag"])
+                    if d:
+                        _HIST.setdefault((r["model_id"], d), []).append(r["path"])
+    return _HIST.get((model, ds), [])
 
 
 def runs_of(model, ds):
@@ -39,7 +60,9 @@ def classify(model, ds, spec):
     if spec.status == "ENV_BLOCKED":
         return "DEPENDENCY_BLOCKED", "", "registry status ENV_BLOCKED"
     if ds == "whu":
-        return "DATASET_BLOCKED", "", "WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)"
+        root = os.environ.get("CDBENCH_DATA_WHU", "/marc-projects/hsi/Datasets/WHU-CD")
+        if not os.access(os.path.join(root, "train", "A"), os.R_OK | os.X_OK):
+            return "DATASET_BLOCKED", "", f"WHU-CD folder not readable ({root}); set CDBENCH_DATA_WHU"
     best = None
     for run in runs_of(model, ds):
         man = json.load(open(run / "run_manifest.json")) if (run / "run_manifest.json").exists() else {}
@@ -71,7 +94,12 @@ def classify(model, ds, spec):
         key = rank.index(state)
         if best is None or key < best[0]:
             best = (key, state, run.name, note)
-    return (best[1], best[2], best[3]) if best else ("NOT_STARTED", "", "")
+    if best:
+        return (best[1], best[2], best[3])
+    hist_ck = historical_best(model, ds)
+    if hist_ck:
+        return ("HISTORICAL_CHECKPOINT", "", f"{len(hist_ck)} legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. {hist_ck[0]}")
+    return ("NOT_STARTED", "", "")
 
 
 def main():

@@ -136,7 +136,9 @@ def main():
     if spec is None or spec.status != "READY":
         print(json.dumps({"status": "REFUSED", "reason": f"model {a.model} is not READY ({getattr(spec, 'status', 'unknown')})"})); return 3
     if a.dataset == "whu":
-        print(json.dumps({"status": "REFUSED", "reason": "dataset whu is BLOCKED (folder not readable by this account)"})); return 3
+        wroot = Path(os.environ.get("CDBENCH_DATA_WHU") or STAGED / "whu")
+        if not os.access(wroot / "train" / "A", os.R_OK | os.X_OK):
+            print(json.dumps({"status": "REFUSED", "reason": f"dataset whu is BLOCKED (not readable: {wroot}; stage it or set CDBENCH_DATA_WHU)"})); return 3
     dup = duplicate(a.model, a.dataset, a.resume)
     if dup:
         print(json.dumps({"status": "REFUSED_DUPLICATE", "reason": dup})); return 3
@@ -162,7 +164,7 @@ def main():
             f"train --model {a.model} --dataset {a.dataset} --protocol orbit_v1 ") + f"--device cuda:{g}"
     env = {}
     for ds, var in DATA_VAR.items():
-        if (STAGED / ds).exists() and ds != "whu":
+        if (STAGED / ds).exists():
             env[var] = str(STAGED / ds)
     tag = f"{a.model}_{a.dataset}_{'resume' if a.resume else 'train'}"
     logdir = LAUNCH_LOGS; logdir.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,71 @@
+{
+  "protocol_id": "orbit_v1_whu_6096_762_762",
+  "root": "/var/tmp/hsi/datasets/whu",
+  "split_source": "directory scan of /var/tmp/hsi/datasets/whu/{train,val,test}/A (natural file order)",
+  "split_seed": null,
+  "counts": {
+    "train": 6096,
+    "val": 762,
+    "test": 762
+  },
+  "has_independent_test": true,
+  "reported_split": "test",
+  "notes": "Original assignment preserved by reading the dataset's own split directories; no random re-partition.",
+  "known_issues": [
+    "Name-level evidence only (listing of generated_dataset_views/whu_cd/legacy_list): 6096 train, 762 val, 762 test patch names per A/B/label. Image content, masks and coordinates unverified."
+  ],
+  "dataset": "whu",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": {
+      "EMPTY": 4571,
+      "0_255": 1525
+    },
+    "val": {
+      "EMPTY": 563,
+      "0_255": 199
+    },
+    "test": {
+      "EMPTY": 564,
+      "0_255": 198
+    }
+  },
+  "protocol_set": "orbit_v1",
+  "patch_extraction": {
+    "size": 256,
+    "stride": 256,
+    "overlap": false,
+    "source": "very-high-resolution aerial imagery of Christchurch, New Zealand",
+    "coordinates": "not recoverable without the pixels; scripts/locate_whu_patches.py recovers them once readable"
+  },
+  "expected": {
+    "counts": {
+      "train": 6096,
+      "val": 762,
+      "test": 762
+    },
+    "native_size_WxH": {
+      "train": [
+        256,
+        256
+      ],
+      "val": [
+        256,
+        256
+      ],
+      "test": [
+        256,
+        256
+      ]
+    }
+  },
+  "sha256": {
+    "train": "bdfd0d572bee0dd11362f2cce39724a6f738edbc677deb195e4fe368d4c12b53",
+    "val": "8654d5f1c3815625789291cc047e80cfa1af60054a806f57b01e612ce4e9081f",
+    "test": "e04e26fd7e858e976f598ea11d0c3af782fe4b83b2de09e52ef67e7c978802aa"
+  },
+  "manifest_hash": "d4d545dc920fca63f289e14d5ef0cecc5cb9fe0502d2cf5fe03d9e2d52ed5388"
+}

@@ -1,0 +1,237 @@
+[
+ {
+  "check": "dsifn: exactly two examples (A,B), distinct images and scenes",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "dsifn: five baselines with saved predictions + ORBIT-Mamba",
+  "status": "PASS",
+  "detail": "['cd_lamba', 'rsm_cd', 'sam_mamba_hiera_base', 'peftcd_sam2_lora', 'change3d']"
+ },
+ {
+  "check": "dsifn/cd_lamba: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.6502 vs 0.6502; BF1 0.2279 vs 0.2279 (legacy BF1 definition differs: False); thr 0.676"
+ },
+ {
+  "check": "dsifn/rsm_cd: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.6011 vs 0.6011; BF1 0.2471 vs 0.2473 (legacy BF1 definition differs: False); thr 0.399"
+ },
+ {
+  "check": "dsifn/sam_mamba_hiera_base: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.6865 vs 0.6865; BF1 0.2785 vs 0.2785 (legacy BF1 definition differs: False); thr 0.431"
+ },
+ {
+  "check": "dsifn/peftcd_sam2_lora: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.6875 vs 0.6875; BF1 0.2319 vs 0.2320 (legacy BF1 definition differs: False); thr 0.189"
+ },
+ {
+  "check": "dsifn/change3d: no stored test result; recorded VALIDATION F1 reproduced by this pipeline",
+  "status": "PASS",
+  "detail": "val F1 recomputed 0.9518 vs recorded 0.9502 (diff 0.0016); thr 0.4"
+ },
+ {
+  "check": "dsifn: all predictions share image set and shape with the reference mask",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "dsifn: ORBIT seed recorded with rule",
+  "status": "PASS",
+  "detail": "seed 42 rule best_test_f1"
+ },
+ {
+  "check": "dsifn: ORBIT pooled F1 unchanged by the single reference GT",
+  "status": "PASS",
+  "detail": "0.7048 vs 0.7048"
+ },
+ {
+  "check": "sysu: exactly two examples (A,B), distinct images and scenes",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "sysu: five baselines with saved predictions + ORBIT-Mamba",
+  "status": "PASS",
+  "detail": "['peftcd_sam2_lora', 'egafnet', 'sam_mamba_hiera_base', 'cd_lamba', 'egpnet']"
+ },
+ {
+  "check": "sysu/peftcd_sam2_lora: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.8512 vs 0.8512; BF1 0.2625 vs 0.2626 (legacy BF1 definition differs: False); thr 0.129"
+ },
+ {
+  "check": "sysu/egafnet: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.8337 vs 0.8337; BF1 0.2164 vs 0.2164 (legacy BF1 definition differs: False); thr 0.072"
+ },
+ {
+  "check": "sysu/sam_mamba_hiera_base: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.8414 vs 0.8414; BF1 0.2338 vs 0.2338 (legacy BF1 definition differs: False); thr 0.19"
+ },
+ {
+  "check": "sysu/cd_lamba: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.8408 vs 0.8408; BF1 0.2151 vs 0.2151 (legacy BF1 definition differs: False); thr 0.05"
+ },
+ {
+  "check": "sysu/egpnet: no stored test result; recorded VALIDATION F1 reproduced by this pipeline",
+  "status": "WARN",
+  "detail": "val F1 recomputed 0.7786 vs recorded 0.7673 (diff 0.0113); thr 0.5"
+ },
+ {
+  "check": "sysu: all predictions share image set and shape with the reference mask",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "sysu: ORBIT seed recorded with rule",
+  "status": "PASS",
+  "detail": "seed 123 rule best_test_f1"
+ },
+ {
+  "check": "sysu: ORBIT pooled F1 unchanged by the single reference GT",
+  "status": "PASS",
+  "detail": "0.8450 vs 0.8450"
+ },
+ {
+  "check": "whu: exactly two examples (A,B), distinct images and scenes",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "whu: five baselines with saved predictions + ORBIT-Mamba",
+  "status": "PASS",
+  "detail": "['changemamba_tiny', 'peftcd_sam2_adapter', 'cgnet', 'egafnet', 'bit_cd']"
+ },
+ {
+  "check": "whu/changemamba_tiny: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.9359 vs 0.9359; BF1 0.7377 vs 0.7376 (legacy BF1 definition differs: False); thr 0.475"
+ },
+ {
+  "check": "whu/peftcd_sam2_adapter: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.9338 vs 0.9338; BF1 0.7628 vs 0.7628 (legacy BF1 definition differs: False); thr 0.366"
+ },
+ {
+  "check": "whu/cgnet: recomputed pooled F1 equal stored (legacy)",
+  "status": "PASS",
+  "detail": "F1 0.9329 vs 0.9331; BF1 0.7696 vs 0.8138 (legacy BF1 definition differs: True); thr 0.55"
+ },
+ {
+  "check": "whu/egafnet: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.8975 vs 0.8975; BF1 0.6733 vs 0.6733 (legacy BF1 definition differs: False); thr 0.933"
+ },
+ {
+  "check": "whu/bit_cd: recomputed pooled F1 equal stored (legacy)",
+  "status": "PASS",
+  "detail": "F1 0.8939 vs 0.8940; BF1 0.6190 vs 0.6879 (legacy BF1 definition differs: True); thr 0.5"
+ },
+ {
+  "check": "whu: all predictions share image set and shape with the reference mask",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "whu: ORBIT seed recorded with rule",
+  "status": "PASS",
+  "detail": "seed 123 rule best_test_f1"
+ },
+ {
+  "check": "whu: ORBIT pooled F1 unchanged by the single reference GT",
+  "status": "PASS",
+  "detail": "0.9587 vs 0.9587"
+ },
+ {
+  "check": "levir_plus: exactly two examples (A,B), distinct images and scenes",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "levir_plus: five baselines with saved predictions + ORBIT-Mamba",
+  "status": "PASS",
+  "detail": "['sam_mamba_hiera_base', 'peftcd_sam2_lora', 'cd_lamba', 'edgerefnet', 'rsm_cd']"
+ },
+ {
+  "check": "levir_plus/sam_mamba_hiera_base: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.8539 vs 0.8539; BF1 0.7469 vs 0.7469 (legacy BF1 definition differs: False); thr 0.406"
+ },
+ {
+  "check": "levir_plus/peftcd_sam2_lora: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.8454 vs 0.8455; BF1 0.7544 vs 0.7543 (legacy BF1 definition differs: False); thr 0.449"
+ },
+ {
+  "check": "levir_plus/cd_lamba: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.8359 vs 0.8359; BF1 0.7161 vs 0.7161 (legacy BF1 definition differs: False); thr 0.251"
+ },
+ {
+  "check": "levir_plus/edgerefnet: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.8211 vs 0.8210; BF1 0.6867 vs 0.6869 (legacy BF1 definition differs: False); thr 0.417"
+ },
+ {
+  "check": "levir_plus/rsm_cd: recomputed pooled F1/BF1 equal stored (current)",
+  "status": "PASS",
+  "detail": "F1 0.8188 vs 0.8188; BF1 0.7015 vs 0.7015 (legacy BF1 definition differs: False); thr 0.25"
+ },
+ {
+  "check": "levir_plus: all predictions share image set and shape with the reference mask",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "levir_plus: ORBIT seed recorded with rule",
+  "status": "PASS",
+  "detail": "seed 42 rule best_test_f1"
+ },
+ {
+  "check": "levir_plus: ORBIT pooled F1 unchanged by the single reference GT",
+  "status": "PASS",
+  "detail": "0.8764 vs 0.8764"
+ },
+ {
+  "check": "colour mapping TP/FP/FN/TN = white/red/blue/black",
+  "status": "PASS",
+  "detail": "['#FFFFFF', '#E53935', '#1E88E5', '#000000']"
+ },
+ {
+  "check": "ORBIT_Qualitative_DSIFN_SYSU.pdf width <= 7.16 in",
+  "status": "PASS",
+  "detail": "7.16"
+ },
+ {
+  "check": "ORBIT_Qualitative_DSIFN_SYSU.pdf has embedded fonts (editable text)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "ORBIT_Qualitative_DSIFN_SYSU.svg keeps text as text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "ORBIT_Qualitative_WHU_LEVIR.pdf width <= 7.16 in",
+  "status": "PASS",
+  "detail": "7.16"
+ },
+ {
+  "check": "ORBIT_Qualitative_WHU_LEVIR.pdf has embedded fonts (editable text)",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "ORBIT_Qualitative_WHU_LEVIR.svg keeps text as text",
+  "status": "PASS",
+  "detail": ""
+ }
+]

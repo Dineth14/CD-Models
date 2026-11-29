@@ -1,23 +1,23 @@
 model,family,registry_status,environment,dataset,cell_state,run,note
-cgnet,cnn,READY,cdbench,dsifn,NOT_STARTED,,
-cgnet,cnn,READY,cdbench,sysu,NOT_STARTED,,
-cgnet,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-cgnet,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
-change3d,cnn,READY,cdbench,dsifn,NOT_STARTED,,
+cgnet,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/cgnet/dsifn_cd/checkpoints/best_model.pth"
+cgnet,cnn,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/cgnet/sysu_cd/checkpoints/best_model.pth"
+cgnet,cnn,READY,cdbench,whu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/cgnet/whu_cd/checkpoints/best_model.pth"
+cgnet,cnn,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/cgnet/levir_cd_test_as_val/checkpoints/best_model.pth"
+change3d,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/change3d/dsifn_cd/checkpoints/best_model.pth"
 change3d,cnn,READY,cdbench,sysu,NOT_STARTED,,
-change3d,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+change3d,cnn,READY,cdbench,whu,FAILED_RECOVERABLE,run_20261112_201237,status failed; no resumable checkpoint
 change3d,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
 changer,cnn,ENV_BLOCKED,cdbench-openmmlab,dsifn,DEPENDENCY_BLOCKED,,registry status ENV_BLOCKED
 changer,cnn,ENV_BLOCKED,cdbench-openmmlab,sysu,DEPENDENCY_BLOCKED,,registry status ENV_BLOCKED
 changer,cnn,ENV_BLOCKED,cdbench-openmmlab,whu,DEPENDENCY_BLOCKED,,registry status ENV_BLOCKED
 changer,cnn,ENV_BLOCKED,cdbench-openmmlab,levir_plus,DEPENDENCY_BLOCKED,,registry status ENV_BLOCKED
-dsamnet,cnn,READY,cdbench,dsifn,NOT_STARTED,,
-dsamnet,cnn,READY,cdbench,sysu,NOT_STARTED,,
-dsamnet,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-dsamnet,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
-dsifn,cnn,READY,cdbench,dsifn,NOT_STARTED,,
+dsamnet,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/dsamnet/dsifn_cd/checkpoints/best_model.pth"
+dsamnet,cnn,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/dsamnet/sysu_cd/checkpoints/best_model.pth"
+dsamnet,cnn,READY,cdbench,whu,TRAINING,run_20261113_012812,"epoch 7, best 0.5088 at 4"
+dsamnet,cnn,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/dsamnet/levir_cd_test_as_val/checkpoints/best_model.pth"
+dsifn,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/dsifn/dsifn_cd/checkpoints/best_model.pth"
 dsifn,cnn,READY,cdbench,sysu,NOT_STARTED,,
-dsifn,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+dsifn,cnn,READY,cdbench,whu,NOT_STARTED,,
 dsifn,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
 easm,cnn,SOURCE_UNVERIFIED,cdbench,dsifn,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 easm,cnn,SOURCE_UNVERIFIED,cdbench,sysu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
@@ -25,67 +25,67 @@ easm,cnn,SOURCE_UNVERIFIED,cdbench,whu,MODEL_UNVERIFIED,,registry status SOURCE_
 easm,cnn,SOURCE_UNVERIFIED,cdbench,levir_plus,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 edgerefnet,cnn,READY,cdbench,dsifn,COMPLETED_AND_VERIFIED,run_20261103_161749,"F1 0.5622 on test (n=48, ckpt epoch 158, best epoch 158)"
 edgerefnet,cnn,READY,cdbench,sysu,COMPLETED_AND_VERIFIED,run_20261104_160445,"F1 0.7663 on test (n=4000, ckpt epoch 55, best epoch 55)"
-edgerefnet,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+edgerefnet,cnn,READY,cdbench,whu,TRAINING,run_20261112_161040,"epoch 74, best 0.8175 at 74"
 edgerefnet,cnn,READY,cdbench,levir_plus,COMPLETED_AND_VERIFIED,run_20261029_183429,"F1 0.8210 on validation (n=5568, ckpt epoch 109, best epoch 109)"
 eg_sfenet,cnn,SOURCE_UNVERIFIED,cdbench,dsifn,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 eg_sfenet,cnn,SOURCE_UNVERIFIED,cdbench,sysu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 eg_sfenet,cnn,SOURCE_UNVERIFIED,cdbench,whu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 eg_sfenet,cnn,SOURCE_UNVERIFIED,cdbench,levir_plus,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 egpnet,cnn,READY,cdbench,dsifn,NOT_STARTED,,
-egpnet,cnn,READY,cdbench,sysu,NOT_STARTED,,
-egpnet,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+egpnet,cnn,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/egpnet/sysu_cd/checkpoints/best_model.pth"
+egpnet,cnn,READY,cdbench,whu,COMPLETED_AND_VERIFIED,run_20261112_160631,"F1 0.8603 on test (n=762, ckpt epoch 55, best epoch 55)"
 egpnet,cnn,READY,cdbench,levir_plus,COMPLETED_AND_VERIFIED,run_20261102_185606,"F1 0.7992 on validation (n=5568, ckpt epoch 92, best epoch 92)"
 egrcnn,cnn,READY,cdbench,dsifn,NOT_STARTED,,
 egrcnn,cnn,READY,cdbench,sysu,NOT_STARTED,,
-egrcnn,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+egrcnn,cnn,READY,cdbench,whu,TRAINING,run_20261113_013152,"epoch 7, best 0.6715 at 7"
 egrcnn,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
 elgcnet,cnn,READY,cdbench,dsifn,NOT_STARTED,,
 elgcnet,cnn,READY,cdbench,sysu,NOT_STARTED,,
-elgcnet,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+elgcnet,cnn,READY,cdbench,whu,TRAINING,run_20261113_013520,"epoch 4, best 0.7277 at 3"
 elgcnet,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
-fc_ef,cnn,READY,cdbench,dsifn,NOT_STARTED,,
-fc_ef,cnn,READY,cdbench,sysu,NOT_STARTED,,
-fc_ef,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-fc_ef,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
-fc_siam_conc,cnn,READY,cdbench,dsifn,NOT_STARTED,,
-fc_siam_conc,cnn,READY,cdbench,sysu,NOT_STARTED,,
-fc_siam_conc,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-fc_siam_conc,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
-fc_siam_diff,cnn,READY,cdbench,dsifn,NOT_STARTED,,
-fc_siam_diff,cnn,READY,cdbench,sysu,NOT_STARTED,,
-fc_siam_diff,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-fc_siam_diff,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
-hanet,cnn,READY,cdbench,dsifn,NOT_STARTED,,
+fc_ef,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/fc_ef/dsifn_cd/checkpoints/best_model.pth"
+fc_ef,cnn,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/fc_ef/sysu_cd/checkpoints/best_model.pth"
+fc_ef,cnn,READY,cdbench,whu,TRAINING,run_20261113_022441,"epoch 6, best 0.6574 at 6"
+fc_ef,cnn,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/fc_ef/levir_cd_test_as_val/checkpoints/best_model.pth"
+fc_siam_conc,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/fc_siam_conc/dsifn_cd/checkpoints/best_model.pth"
+fc_siam_conc,cnn,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/fc_siam_conc/sysu_cd/checkpoints/best_model.pth"
+fc_siam_conc,cnn,READY,cdbench,whu,TRAINING,run_20261113_022719,"epoch 3, best 0.4724 at 3"
+fc_siam_conc,cnn,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/fc_siam_conc/levir_cd_test_as_val/checkpoints/best_model.pth"
+fc_siam_diff,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/fc_siam_diff/dsifn_cd/checkpoints/best_model.pth"
+fc_siam_diff,cnn,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/fc_siam_diff/sysu_cd/checkpoints/best_model.pth"
+fc_siam_diff,cnn,READY,cdbench,whu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/fc_siam_diff/whu_cd/checkpoints/best_model.pth"
+fc_siam_diff,cnn,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/fc_siam_diff/levir_cd_test_as_val/checkpoints/best_model.pth"
+hanet,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/hanet/dsifn_cd/checkpoints/best_model.pth"
 hanet,cnn,READY,cdbench,sysu,NOT_STARTED,,
-hanet,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-hanet,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
-ifnet,cnn,READY,cdbench,dsifn,NOT_STARTED,,
-ifnet,cnn,READY,cdbench,sysu,NOT_STARTED,,
-ifnet,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-ifnet,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
+hanet,cnn,READY,cdbench,whu,NOT_STARTED,,
+hanet,cnn,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/hanet/levir_cd_test_as_val/checkpoints/best_model.pth"
+ifnet,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/ifnet/dsifn_cd/checkpoints/best_model.pth"
+ifnet,cnn,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/ifnet/sysu_cd/checkpoints/best_model.pth"
+ifnet,cnn,READY,cdbench,whu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/ifnet/whu_cd/checkpoints/best_model.pth"
+ifnet,cnn,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/ifnet/levir_cd_test_as_val/checkpoints/best_model.pth"
 lrnet,cnn,NOT_IMPLEMENTED,cdbench,dsifn,MODEL_UNVERIFIED,,registry status NOT_IMPLEMENTED
 lrnet,cnn,NOT_IMPLEMENTED,cdbench,sysu,MODEL_UNVERIFIED,,registry status NOT_IMPLEMENTED
 lrnet,cnn,NOT_IMPLEMENTED,cdbench,whu,MODEL_UNVERIFIED,,registry status NOT_IMPLEMENTED
 lrnet,cnn,NOT_IMPLEMENTED,cdbench,levir_plus,MODEL_UNVERIFIED,,registry status NOT_IMPLEMENTED
-schanger,cnn,READY,cdbench,dsifn,NOT_STARTED,,
+schanger,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/schanger/dsifn_cd/checkpoints/best_model.pth"
 schanger,cnn,READY,cdbench,sysu,NOT_STARTED,,
-schanger,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-schanger,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
-siam_nestedunet,cnn,READY,cdbench,dsifn,NOT_STARTED,,
+schanger,cnn,READY,cdbench,whu,NOT_STARTED,,
+schanger,cnn,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/schanger/levir_cd_test_as_val/checkpoints/best_model.pth"
+siam_nestedunet,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/siam_nestedunet/dsifn_cd/checkpoints/best_model.pth"
 siam_nestedunet,cnn,READY,cdbench,sysu,NOT_STARTED,,
-siam_nestedunet,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-siam_nestedunet,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
-stanet,cnn,READY,cdbench,dsifn,NOT_STARTED,,
-stanet,cnn,READY,cdbench,sysu,NOT_STARTED,,
-stanet,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-stanet,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
+siam_nestedunet,cnn,READY,cdbench,whu,NOT_STARTED,,
+siam_nestedunet,cnn,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/siam_nestedunet/levir_cd_test_as_val/checkpoints/best_model.pth"
+stanet,cnn,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/stanet/dsifn_cd/checkpoints/best_model.pth"
+stanet,cnn,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/stanet/sysu_cd/checkpoints/best_model.pth"
+stanet,cnn,READY,cdbench,whu,NOT_STARTED,,
+stanet,cnn,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/stanet/levir_cd_test_as_val/checkpoints/best_model.pth"
 tinycd,cnn,READY,cdbench,dsifn,NOT_STARTED,,
 tinycd,cnn,READY,cdbench,sysu,NOT_STARTED,,
-tinycd,cnn,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+tinycd,cnn,READY,cdbench,whu,NOT_STARTED,,
 tinycd,cnn,READY,cdbench,levir_plus,NOT_STARTED,,
 egafnet,edge_aware,READY,cdbench,dsifn,COMPLETED_AND_VERIFIED,run_20261103_072523,"F1 0.6684 on test (n=48, ckpt epoch 146, best epoch 146)"
 egafnet,edge_aware,READY,cdbench,sysu,COMPLETED_AND_VERIFIED,run_20261103_151355,"F1 0.8337 on test (n=4000, ckpt epoch 87, best epoch 87)"
-egafnet,edge_aware,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+egafnet,edge_aware,READY,cdbench,whu,COMPLETED_AND_VERIFIED,run_20261112_203037,"F1 0.8975 on test (n=762, ckpt epoch 19, best epoch 19)"
 egafnet,edge_aware,READY,cdbench,levir_plus,COMPLETED_AND_VERIFIED,run_20261104_080357,"F1 0.8038 on validation (n=5568, ckpt epoch 13, best epoch 13)"
 bcnet,foundation,SOURCE_UNVERIFIED,cdbench,dsifn,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 bcnet,foundation,SOURCE_UNVERIFIED,cdbench,sysu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
@@ -97,43 +97,43 @@ peftcd_dinov3,foundation,SOURCE_UNVERIFIED,cdbench-foundation,whu,MODEL_UNVERIFI
 peftcd_dinov3,foundation,SOURCE_UNVERIFIED,cdbench-foundation,levir_plus,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 peftcd_sam2_adapter,foundation,READY,cdbench-peftcd,dsifn,NOT_STARTED,,
 peftcd_sam2_adapter,foundation,READY,cdbench-peftcd,sysu,NOT_STARTED,,
-peftcd_sam2_adapter,foundation,READY,cdbench-peftcd,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+peftcd_sam2_adapter,foundation,READY,cdbench-peftcd,whu,COMPLETED_AND_VERIFIED,run_20261112_200936,"F1 0.9338 on test (n=762, ckpt epoch 14, best epoch 14)"
 peftcd_sam2_adapter,foundation,READY,cdbench-peftcd,levir_plus,NOT_STARTED,,
-peftcd_sam2_lora,foundation,READY,cdbench-peftcd,dsifn,FAILED_RECOVERABLE,run_20261105_094951,"status training; latest.pth at epoch 173, resumable"
-peftcd_sam2_lora,foundation,READY,cdbench-peftcd,sysu,NOT_STARTED,,
-peftcd_sam2_lora,foundation,READY,cdbench-peftcd,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-peftcd_sam2_lora,foundation,READY,cdbench-peftcd,levir_plus,FAILED_RECOVERABLE,run_20261106_001046,"status failed; latest.pth at epoch 0, resumable"
+peftcd_sam2_lora,foundation,READY,cdbench-peftcd,dsifn,COMPLETED_AND_VERIFIED,run_20261105_094951,"F1 0.6875 on test (n=48, ckpt epoch 198, best epoch 198)"
+peftcd_sam2_lora,foundation,READY,cdbench-peftcd,sysu,COMPLETED_AND_VERIFIED,run_20261107_120121,"F1 0.8512 on test (n=4000, ckpt epoch 94, best epoch 94)"
+peftcd_sam2_lora,foundation,READY,cdbench-peftcd,whu,TRAINING,run_20261112_201216,"epoch 24, best 0.9281 at 21"
+peftcd_sam2_lora,foundation,READY,cdbench-peftcd,levir_plus,COMPLETED_AND_VERIFIED,run_20261107_115825,"F1 0.8455 on validation (n=5568, ckpt epoch 52, best epoch 52)"
 sam_mamba_hiera_base,foundation,READY,cdbench-mamba,dsifn,COMPLETED_AND_VERIFIED,run_20261029_033138,"F1 0.6865 on test (n=48, ckpt epoch 134, best epoch 134)"
 sam_mamba_hiera_base,foundation,READY,cdbench-mamba,sysu,COMPLETED_AND_VERIFIED,run_20261103_063018,"F1 0.8414 on test (n=4000, ckpt epoch 24, best epoch 24)"
-sam_mamba_hiera_base,foundation,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+sam_mamba_hiera_base,foundation,READY,cdbench-mamba,whu,COMPLETED_AND_VERIFIED,run_20261112_104955,"F1 0.9032 on test (n=762, ckpt epoch 4, best epoch 4)"
 sam_mamba_hiera_base,foundation,READY,cdbench-mamba,levir_plus,COMPLETED_AND_VERIFIED,run_20261029_145352,"F1 0.8539 on validation (n=5568, ckpt epoch 30, best epoch 30)"
-cd_lamba,mamba,READY,cdbench-mamba,dsifn,FAILED_RECOVERABLE,run_20261103_112111,"status interrupted; latest.pth at epoch 7, resumable"
-cd_lamba,mamba,READY,cdbench-mamba,sysu,FAILED_RECOVERABLE,run_20261105_033245,"status training; latest.pth at epoch 16, resumable"
-cd_lamba,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-cd_lamba,mamba,READY,cdbench-mamba,levir_plus,FAILED_RECOVERABLE,run_20261104_154406,"status interrupted; latest.pth at epoch 8, resumable"
+cd_lamba,mamba,READY,cdbench-mamba,dsifn,COMPLETED_AND_VERIFIED,run_20261103_112111,"F1 0.6502 on test (n=48, ckpt epoch 123, best epoch 123)"
+cd_lamba,mamba,READY,cdbench-mamba,sysu,COMPLETED_AND_VERIFIED,run_20261105_033245,"F1 0.8408 on test (n=4000, ckpt epoch 37, best epoch 37)"
+cd_lamba,mamba,READY,cdbench-mamba,whu,TRAINING,run_20261112_203020,"epoch 2, best 0.8839 at 2"
+cd_lamba,mamba,READY,cdbench-mamba,levir_plus,COMPLETED_AND_VERIFIED,run_20261107_120118,"F1 0.8359 on validation (n=5568, ckpt epoch 31, best epoch 31)"
 cd_stmamba,mamba,SOURCE_UNVERIFIED,cdbench-mamba,dsifn,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 cd_stmamba,mamba,SOURCE_UNVERIFIED,cdbench-mamba,sysu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 cd_stmamba,mamba,SOURCE_UNVERIFIED,cdbench-mamba,whu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 cd_stmamba,mamba,SOURCE_UNVERIFIED,cdbench-mamba,levir_plus,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 cdmamba,mamba,READY,cdbench-mamba,dsifn,COMPLETED_AND_VERIFIED,run_20261104_083153,"F1 0.3933 on test (n=48, ckpt epoch 74, best epoch 74)"
 cdmamba,mamba,READY,cdbench-mamba,sysu,COMPLETED_AND_VERIFIED,run_20261104_083347,"F1 0.7577 on test (n=4000, ckpt epoch 13, best epoch 13)"
-cdmamba,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-cdmamba,mamba,READY,cdbench-mamba,levir_plus,FAILED_RECOVERABLE,run_20261104_085619,"status training; latest.pth at epoch 164, resumable"
-changemamba,mamba,READY,cdbench-mamba,dsifn,NOT_STARTED,,
-changemamba,mamba,READY,cdbench-mamba,sysu,NOT_STARTED,,
-changemamba,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+cdmamba,mamba,READY,cdbench-mamba,whu,TRAINING,run_20261112_104733,"epoch 38, best 0.8594 at 35"
+cdmamba,mamba,READY,cdbench-mamba,levir_plus,COMPLETED_AND_VERIFIED,run_20261104_085619,"F1 0.7374 on validation (n=5568, ckpt epoch 61, best epoch 61)"
+changemamba,mamba,READY,cdbench-mamba,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/changemamba/dsifn_cd/checkpoints/best_model.pth"
+changemamba,mamba,READY,cdbench-mamba,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/changemamba/sysu_cd/checkpoints/best_model.pth"
+changemamba,mamba,READY,cdbench-mamba,whu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/changemamba/whu_cd/checkpoints/best_model.pth"
 changemamba,mamba,READY,cdbench-mamba,levir_plus,NOT_STARTED,,
 changemamba_base,mamba,READY,cdbench-mamba,dsifn,NOT_STARTED,,
 changemamba_base,mamba,READY,cdbench-mamba,sysu,NOT_STARTED,,
-changemamba_base,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+changemamba_base,mamba,READY,cdbench-mamba,whu,NOT_STARTED,,
 changemamba_base,mamba,READY,cdbench-mamba,levir_plus,NOT_STARTED,,
-changemamba_small,mamba,READY,cdbench-mamba,dsifn,NOT_STARTED,,
-changemamba_small,mamba,READY,cdbench-mamba,sysu,NOT_STARTED,,
-changemamba_small,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+changemamba_small,mamba,READY,cdbench-mamba,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/changemamba/dsifn_cd/checkpoints/DSIFN/MambaBCD_Small_1783059195.2871742/best_model.pth"
+changemamba_small,mamba,READY,cdbench-mamba,sysu,HISTORICAL_CHECKPOINT,,"2 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/changemamba/sysu_cd/checkpoints/SYSU-CD/MambaBCD_Small_1783113689.511108/best_model.pth"
+changemamba_small,mamba,READY,cdbench-mamba,whu,HISTORICAL_CHECKPOINT,,"2 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/changemamba/whu_cd/checkpoints/WHU/MambaBCD_Small_1783203875.4359782/best_model.pth"
 changemamba_small,mamba,READY,cdbench-mamba,levir_plus,NOT_STARTED,,
 changemamba_tiny,mamba,READY,cdbench-mamba,dsifn,NOT_STARTED,,
 changemamba_tiny,mamba,READY,cdbench-mamba,sysu,NOT_STARTED,,
-changemamba_tiny,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+changemamba_tiny,mamba,READY,cdbench-mamba,whu,NOT_STARTED,,
 changemamba_tiny,mamba,READY,cdbench-mamba,levir_plus,NOT_STARTED,,
 m_cd,mamba,UNVERIFIED,cdbench-mamba,dsifn,MODEL_UNVERIFIED,,registry status UNVERIFIED
 m_cd,mamba,UNVERIFIED,cdbench-mamba,sysu,MODEL_UNVERIFIED,,registry status UNVERIFIED
@@ -143,22 +143,26 @@ mamba_cd,mamba,SOURCE_UNVERIFIED,cdbench-mamba,dsifn,MODEL_UNVERIFIED,,registry 
 mamba_cd,mamba,SOURCE_UNVERIFIED,cdbench-mamba,sysu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 mamba_cd,mamba,SOURCE_UNVERIFIED,cdbench-mamba,whu,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
 mamba_cd,mamba,SOURCE_UNVERIFIED,cdbench-mamba,levir_plus,MODEL_UNVERIFIED,,registry status SOURCE_UNVERIFIED
-rsm_cd,mamba,READY,cdbench-mamba,dsifn,NOT_STARTED,,
-rsm_cd,mamba,READY,cdbench-mamba,sysu,NOT_STARTED,,
-rsm_cd,mamba,READY,cdbench-mamba,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-rsm_cd,mamba,READY,cdbench-mamba,levir_plus,FAILED_RECOVERABLE,run_20261105_234406,status training; no resumable checkpoint
-bifa,transformer,READY,cdbench,dsifn,NOT_STARTED,,
-bifa,transformer,READY,cdbench,sysu,NOT_STARTED,,
-bifa,transformer,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-bifa,transformer,READY,cdbench,levir_plus,NOT_STARTED,,
-bit_cd,transformer,READY,cdbench,dsifn,NOT_STARTED,,
-bit_cd,transformer,READY,cdbench,sysu,NOT_STARTED,,
-bit_cd,transformer,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-bit_cd,transformer,READY,cdbench,levir_plus,NOT_STARTED,,
-changeformer,transformer,READY,cdbench,dsifn,NOT_STARTED,,
-changeformer,transformer,READY,cdbench,sysu,NOT_STARTED,,
-changeformer,transformer,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
-changeformer,transformer,READY,cdbench,levir_plus,NOT_STARTED,,
+mambarefine_cd,mamba,UNVERIFIED,cdbench-mamba,dsifn,MODEL_UNVERIFIED,,registry status UNVERIFIED
+mambarefine_cd,mamba,UNVERIFIED,cdbench-mamba,sysu,MODEL_UNVERIFIED,,registry status UNVERIFIED
+mambarefine_cd,mamba,UNVERIFIED,cdbench-mamba,whu,MODEL_UNVERIFIED,,registry status UNVERIFIED
+mambarefine_cd,mamba,UNVERIFIED,cdbench-mamba,levir_plus,MODEL_UNVERIFIED,,registry status UNVERIFIED
+rsm_cd,mamba,READY,cdbench-mamba,dsifn,COMPLETED_AND_VERIFIED,run_20261107_155126,"F1 0.6011 on test (n=48, ckpt epoch 111, best epoch 111)"
+rsm_cd,mamba,READY,cdbench-mamba,sysu,COMPLETED_AND_VERIFIED,run_20261107_190222,"F1 0.7816 on test (n=4000, ckpt epoch 92, best epoch 92)"
+rsm_cd,mamba,READY,cdbench-mamba,whu,TRAINING,run_20261112_104733,"epoch 83, best 0.8674 at 73"
+rsm_cd,mamba,READY,cdbench-mamba,levir_plus,COMPLETED_AND_VERIFIED,run_20261107_122609,"F1 0.8188 on validation (n=5568, ckpt epoch 126, best epoch 126)"
+bifa,transformer,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"5 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/BiFA/experiments/dsifn_cd-train-bifa_260629_120958/checkpoint/best_cd_model_gen.pth"
+bifa,transformer,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/bifa/sysu_cd/checkpoints/best_model.pth"
+bifa,transformer,READY,cdbench,whu,TRAINING,run_20261112_194410,"epoch 7, best 0.7442 at 7"
+bifa,transformer,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"5 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/BiFA/experiments/levir_cd_test_as_val-train-bifa_260629_122148/checkpoint/best_cd_model_gen.pth"
+bit_cd,transformer,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/bit_cd/dsifn_cd/checkpoints/best_model.pth"
+bit_cd,transformer,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/bit_cd/sysu_cd/checkpoints/best_model.pth"
+bit_cd,transformer,READY,cdbench,whu,TRAINING,run_20261113_012248,"epoch 14, best 0.7101 at 11"
+bit_cd,transformer,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/bit_cd/levir_cd_test_as_val/checkpoints/best_model.pth"
+changeformer,transformer,READY,cdbench,dsifn,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/changeformer/dsifn_cd/checkpoints/best_model.pth"
+changeformer,transformer,READY,cdbench,sysu,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/changeformer/sysu_cd/checkpoints/best_model.pth"
+changeformer,transformer,READY,cdbench,whu,COMPLETED_AND_VERIFIED,run_20261113_001533,"F1 0.8169 on test (n=762, ckpt epoch 11, best epoch 11)"
+changeformer,transformer,READY,cdbench,levir_plus,HISTORICAL_CHECKPOINT,,"1 legacy best checkpoint(s) accepted, not retrained (model id inferred from keys); e.g. /marc-projects/hsi/CD-Models/results/changeformer/levir_cd_test_as_val/checkpoints/best_model.pth"
 changeformer_t3recipe,transformer,ENV_BLOCKED,cdbench,dsifn,DEPENDENCY_BLOCKED,,registry status ENV_BLOCKED
 changeformer_t3recipe,transformer,ENV_BLOCKED,cdbench,sysu,DEPENDENCY_BLOCKED,,registry status ENV_BLOCKED
 changeformer_t3recipe,transformer,ENV_BLOCKED,cdbench,whu,DEPENDENCY_BLOCKED,,registry status ENV_BLOCKED
@@ -201,5 +205,5 @@ egctnet,transformer,NOT_IMPLEMENTED,cdbench,whu,MODEL_UNVERIFIED,,registry statu
 egctnet,transformer,NOT_IMPLEMENTED,cdbench,levir_plus,MODEL_UNVERIFIED,,registry status NOT_IMPLEMENTED
 egenet,transformer,READY,cdbench,dsifn,COMPLETED_AND_VERIFIED,run_20261103_184658,"F1 0.5804 on test (n=48, ckpt epoch 72, best epoch 72)"
 egenet,transformer,READY,cdbench,sysu,COMPLETED_AND_VERIFIED,run_20261104_080729,"F1 0.7583 on test (n=4000, ckpt epoch 40, best epoch 40)"
-egenet,transformer,READY,cdbench,whu,DATASET_BLOCKED,,WHU-CD folder not readable by group 'marc' (CDBENCH_DATA_WHU)
+egenet,transformer,READY,cdbench,whu,COMPLETED_AND_VERIFIED,run_20261112_160837,"F1 0.7566 on test (n=762, ckpt epoch 52, best epoch 52)"
 egenet,transformer,READY,cdbench,levir_plus,COMPLETED_AND_VERIFIED,run_20261103_071303,"F1 0.7972 on validation (n=5568, ckpt epoch 63, best epoch 63)"

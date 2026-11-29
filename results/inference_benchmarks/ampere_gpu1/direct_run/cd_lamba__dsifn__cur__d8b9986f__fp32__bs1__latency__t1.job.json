@@ -1,0 +1,23 @@
+{
+ "mode": "latency",
+ "model": "cd_lamba",
+ "precision": "fp32",
+ "batch_size": 1,
+ "trial": 1,
+ "dataset": "dsifn",
+ "device": "cuda:0",
+ "warmup": 20,
+ "iterations": 100,
+ "seed": 0,
+ "inputs": "synthetic",
+ "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/dsifn/run_20261103_112111/checkpoints/best.pth",
+ "checkpoint_sha256": "d8b9986faf68a6cfbfdafd7494d47d85291b115a05f9bcef6abb26dcefc99dfc",
+ "profile_memory": true,
+ "expected_uuid": "GPU-ca280252-acd3-0211-de93-2418fd787e8e",
+ "allow_test_model": false,
+ "allow_cpu_test": false,
+ "input_size": [
+  256,
+  256
+ ]
+}

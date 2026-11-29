@@ -1,0 +1,67 @@
+%=====================================================================
+%  Merged comparison table: DSIFN-CD + LEVIR-CD+ accuracy and efficiency
+%  Only change vs. the previous version: EGPNet DSIFN-CD accuracy filled (cdbench test, converted/tested checkpoint). All other cells unchanged.
+%  Efficiency "--" cells remain: they need a GPU benchmark run that has not been done for those models.
+% =====================================================================
+\definecolor{rankone}{HTML}{D62728}
+\definecolor{ranktwo}{HTML}{1F5FBF}
+\definecolor{rankthree}{HTML}{2E8B3D}
+\providecommand{\first}[1]{\textcolor{rankone}{\textbf{#1}}}
+\providecommand{\second}[1]{\textcolor{ranktwo}{#1}}
+\providecommand{\third}[1]{\textcolor{rankthree}{#1}}
+\begin{table*}[!t]
+\centering
+\caption{Comparison of binary change detection methods on DSIFN-CD and
+LEVIR-CD+, with model size and inference cost. Efficiency is measured on one RTX 6000 Ada
+GPU (batch 1, $256{\times}256$ pairs, FP32, eager mode). For each accuracy column and dataset,
+the best, second-best and third-best results are shown in
+\textcolor{rankone}{\textbf{red}}, \textcolor{ranktwo}{blue} and
+\textcolor{rankthree}{green}, respectively.}
+\label{tab:main_results}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}cl@{\hspace{5pt}}rrr@{\hspace{6pt}}rrrrr@{\hspace{6pt}}rrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Efficiency} & \multicolumn{5}{c}{DSIFN-CD} & \multicolumn{5}{c}{LEVIR-CD+} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-10}\cmidrule(l){11-15}
+Type & Method & Params (M) & Mem. (MiB) & FPS & Rec. & Pre. & OA & F1 & BF1 & Rec. & Pre. & OA & F1 & BF1 \\
+\midrule
+\multirow{10}{*}{C}
+ & SChanger \cite{zhou2025schanger} & 2.37 & 209.9 & 46.4 & 66.12 & 66.47 & 88.57 & 66.29 & 28.47 & 81.12 & 79.06 & 98.36 & 80.07 & 73.64  \\
+ & CGNet \cite{han2023cgnet} & -- & -- & -- & \first{79.70} & 50.79 & 83.43 & 62.04 & \third{29.03} & 77.46 & \third{85.72} & 98.56 & 81.38 & 76.51  \\
+ & FC-Siam-Conc \cite{daudt2018fully} & 1.55 & 70.9 & 93.5 & 75.83 & 42.88 & 78.73 & 54.79 & 18.11 & 76.23 & 76.78 & 98.09 & 76.50 & 71.75  \\
+ & FC-EF \cite{daudt2018fully} & 1.35 & 56.3 & 101.4 & 63.65 & 58.16 & 86.04 & 60.78 & 19.55 & 77.85 & 69.05 & 97.68 & 73.19 & 64.97  \\
+ & Siam-NestedUNet \cite{fang2022snunet} & 12.03 & 231.9 & 63.3 & 74.82 & 47.88 & 81.88 & 58.39 & 23.74 & 81.29 & 79.65 & 98.39 & 80.46 & 73.86  \\
+ & FC-Siam-Diff \cite{daudt2018fully} & 1.35 & 67.2 & 84.4 & 57.84 & 58.75 & 85.93 & 58.29 & 16.91 & \second{86.50} & 61.60 & 97.25 & 71.96 & 54.47  \\
+ & STANet \cite{chen2020stanet} & 16.93 & 596.2 & 126.7 & 41.84 & \first{79.53} & 88.29 & 54.83 & 16.13 & 78.65 & 72.49 & 97.91 & 75.44 & 63.88  \\
+ & DSAMNet \cite{shi2022dsamnet} & 16.95 & 163.2 & 158.1 & 70.27 & 44.74 & 80.20 & 54.67 & 23.74 & 78.97 & 70.40 & 97.79 & 74.44 & 53.70  \\
+ & HANet \cite{hanet} & 3.03 & 422.7 & 42.0 & 61.09 & 47.54 & 81.93 & 53.47 & 24.18 & 80.64 & 76.30 & 98.19 & 78.41 & 70.43  \\
+ & IFNet \cite{zhang2020dsifn} & 50.71 & 358.0 & 108.3 & 61.53 & 36.47 & 75.24 & 45.79 & 13.25 & 75.10 & 73.13 & 97.86 & 74.10 & 34.89  \\
+\midrule
+\multirow{3}{*}{T}
+ & BIT \cite{chen2022bit} & -- & -- & -- & 65.52 & 69.23 & \third{89.19} & 67.32 & 28.19 & 79.46 & 80.47 & 98.38 & 79.96 & 71.43  \\
+ & ChangeFormer \cite{bandara2022changeformer} & 29.75 & 199.7 & 50.3 & 73.97 & 49.96 & 82.99 & 59.64 & 24.22 & 75.05 & 74.72 & 97.95 & 74.88 & 65.25  \\
+ & BiFA \cite{zhang2024bifa} & 9.87 & 747.5 & 24.9 & 71.42 & 49.91 & 82.96 & 58.76 & 26.92 & 77.85 & 77.60 & 98.18 & 77.72 & 65.81  \\
+\midrule
+\multirow{4}{*}{E}
+ & EGAFNet \cite{wang2026egafnet} & 8.73 & 164.4 & 66.3 & \second{77.47} & 58.77 & 86.93 & 66.84 & 21.94 & 81.52 & 79.26 & 98.38 & 80.38 & 67.46  \\
+ & EGENet \cite{jing2024egenet} & 20.70 & 189.9 & 61.7 & 64.27 & 52.92 & 84.21 & 58.04 & 17.26 & 78.63 & 80.84 & 98.37 & 79.72 & 63.85  \\
+ & EdgeRefNet \cite{hussin2026edgerefnet} & 46.29 & 287.5 & 57.6 & 54.11 & 58.50 & 85.68 & 56.22 & 16.06 & 80.73 & 83.51 & 98.57 & 82.10 & 68.69  \\
+ & EGPNet \cite{zhu2023egpnet} & 44.67 & 377.1 & 72.7 & 71.20 & 54.51 & 85.01 & 61.75 & 19.78 & 79.84 & 80.00 & 98.37 & 79.92 & 69.19  \\
+\midrule
+\multirow{5}{*}{M}
+ & ChangeMamba \cite{chen2024changemamba} & 54.00 & 385.5 & 25.5 & 61.13 & 67.92 & 88.49 & 64.35 & 19.03 & 85.72 & \first{89.42} & \first{99.01} & \second{87.53} & \second{83.07} \\
+ & CDMamba \cite{zhang2025cdmamba} & 11.91 & 172.4 & 45.2 & 43.52 & 33.48 & 75.70 & 37.85 & 14.32 & 72.35 & 75.20 & 97.90 & 73.74 & 56.78  \\
+ & CD-Lamba \cite{wu2026cdlamba}$^{\mathrm{p}}$ & -- & -- & -- & \third{76.19} & 56.70 & 86.07 & 65.02 & 22.79 & 83.55 & 83.10 & 98.64 & 83.32 & 71.29  \\
+ & RSM-CD \cite{zhao2024rsmamba} & 51.95 & 327.9 & 46.7 & 64.13 & 56.56 & 85.53 & 60.11 & 24.73 & 82.55 & 81.23 & 98.51 & 81.88 & 70.15  \\
+ & MambaRefine-CD & -- & -- & -- & 75.63 & 60.22 & 87.37 & 67.05 &  \second{37.15} & \third{86.48} & 83.94 & 98.78 & 85.19 & \third{82.28} \\
+\midrule
+\multirow{2}{*}{F}
+ & SAM-Mamba (B+) \cite{li2025sammamba} & 89.02 & 521.8 & 34.4 & 74.19 & 63.89 & 88.49 & \third{68.65} & 27.85 & 86.06 & 84.73 & \third{98.80} & \third{85.39} & 74.69  \\
+ & PeftCD-SAM2-LoRA \cite{dong2026peftcd} & -- & -- & -- & 60.71 & \second{79.25} & \first{90.62} & \second{68.75} & 23.20 & 86.06 & 83.08 & 98.72 & 84.55 & 75.43  \\
+\midrule
+\textbf{Ours} & \textbf{ORBIT-Mamba} & 57.44 & 291.0 & 31.11 & 69.58 & \third{71.56} & \second{90.14} & \first{70.56} & \first{42.46} & \first{88.50} & \second{86.79} & \second{98.98} & \first{87.64} & \first{83.63} \\
+\bottomrule
+\end{tabular}
+\end{table*}

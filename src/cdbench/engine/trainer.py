@@ -222,6 +222,12 @@ def train_run(cfg: dict, adapter: BCDModelAdapter, run: RunDir, manifest: Manife
     model = adapter.build_model(cfg).to(device)
     if t.get("pretrained_path"):
         adapter.load_pretrained(model, t["pretrained_path"])
+    if t.get("init_checkpoint") and not resume:   # opt-in WARM START from a full model state dict (strict); optimizer/scheduler start fresh
+        _ick = load_checkpoint(Path(t["init_checkpoint"]), map_location="cpu")
+        _sd = _ick.get("model_state_dict") or _ick["model"]
+        model.load_state_dict(_sd, strict=True)
+        log.info("warm start: loaded model weights from %s (source epoch %s); optimizer, scheduler and epoch counter start fresh",
+                 t["init_checkpoint"], _ick.get("epoch", _ick.get("meta", {}).get("epoch", "?")))
     n_params = sum(p.numel() for p in model.parameters())
     base_model = model
     if dist:

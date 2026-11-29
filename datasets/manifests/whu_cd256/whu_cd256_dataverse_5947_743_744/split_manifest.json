@@ -1,0 +1,62 @@
+{
+  "protocol_id": "whu_cd256_dataverse_5947_743_744",
+  "root": "/var/tmp/hsi/datasets/whu256",
+  "split_source": "directory scan of /var/tmp/hsi/datasets/whu256/{train,val,test}/A (natural file order)",
+  "split_seed": null,
+  "counts": {
+    "train": 5947,
+    "val": 743,
+    "test": 744
+  },
+  "has_independent_test": true,
+  "reported_split": "test",
+  "notes": "Split taken verbatim from the archive's list files; nothing re-drawn. Labels are 0/255. Patch coordinates and source-image provenance are not provided, so spatial leakage between splits cannot be checked (only exact-name overlap, which is zero).",
+  "known_issues": [],
+  "dataset": "whu_cd256",
+  "input_size": [
+    256,
+    256
+  ],
+  "mask_encoding_by_split": {
+    "train": {
+      "EMPTY": 4439,
+      "0_255": 1508
+    },
+    "val": {
+      "EMPTY": 549,
+      "0_255": 194
+    },
+    "test": {
+      "EMPTY": 556,
+      "0_255": 188
+    }
+  },
+  "protocol_set": "whu_cd256",
+  "expected": {
+    "counts": {
+      "train": 5947,
+      "val": 743,
+      "test": 744
+    },
+    "native_size_WxH": {
+      "train": [
+        256,
+        256
+      ],
+      "val": [
+        256,
+        256
+      ],
+      "test": [
+        256,
+        256
+      ]
+    }
+  },
+  "sha256": {
+    "train": "b5ff6d8546fe6c08a6ae8dc01de58a8b12178dc47db7d2af9d2bf4789480270e",
+    "val": "989072897b39a3e3b00ec8d6d67217dd617abba4fdac566eea73fa91a852a876",
+    "test": "82418f90c5e0eab7124aad3802fb6d41b235edbf37a34a56f91eafd6ac10ae65"
+  },
+  "manifest_hash": "aa30492ad4f530148504036120a2becbec706d292b437c3cecb9f5e6cc79e1fc"
+}

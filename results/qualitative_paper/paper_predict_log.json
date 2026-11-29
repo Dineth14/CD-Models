@@ -1,0 +1,4 @@
+{
+ "levir_plus/sam_mamba_hiera_base/current": "OK OK levir_plus sam_mamba_hiera_base {\"f1\": 0.8539, \"bf1\": 0.7469, \"n\": 5568}",
+ "levir_plus/peftcd_sam2_lora/current": "OK OK levir_plus peftcd_sam2_lora {\"f1\": 0.8455, \"bf1\": 0.7543, \"n\": 5568}"
+}

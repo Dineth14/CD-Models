@@ -1,0 +1,23 @@
+{
+ "mode": "latency",
+ "model": "peftcd_sam2_lora",
+ "precision": "fp32",
+ "batch_size": 1,
+ "trial": 0,
+ "dataset": "dsifn",
+ "device": "cuda:0",
+ "warmup": 20,
+ "iterations": 100,
+ "seed": 0,
+ "inputs": "synthetic",
+ "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/dsifn/run_20261105_094951/checkpoints/best.pth",
+ "checkpoint_sha256": "e7da6628da35ddce31ebb4861fd25f1c7a689bba5543e034cbce57ccaef48a7d",
+ "profile_memory": true,
+ "expected_uuid": "GPU-ca280252-acd3-0211-de93-2418fd787e8e",
+ "allow_test_model": false,
+ "allow_cpu_test": false,
+ "input_size": [
+  256,
+  256
+ ]
+}

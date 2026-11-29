@@ -1,0 +1,73 @@
+{
+ "rule": "Third figure set: images on which ORBIT-Mamba's F1 AND BF1 are both very high (author request), two per dataset, informative contrast.\n\nPool: reference change 5-60 % of the image (meaningful but not near-whole-image), F1/BF1 defined for all six models, images and scenes not\nalready used in the primary figures.  Tier: min(ORBIT F1, ORBIT BF1) >= 0.95 (DSIFN-CD cannot reach it - its best per-image BF1 is ~0.66 - so its tier\nis the top-5 by min(F1,BF1)).  Within the tier, rank by the margin over the best baseline (dF_best + dB_best); Example 1 = top, Example 2 = best\nremaining image from a different scene and, where possible, a different change-size bin.  VISUALISATION ONLY; not representative; not for model selection.",
+ "datasets": {
+  "dsifn": {
+   "status": "OK",
+   "pool": 43,
+   "tier_rule": "fallback (0.95 unreachable on this dataset): images where ORBIT-Mamba is >= the best baseline on both F1 and BF1, ranked by ORBIT-Mamba min(F1,BF1)",
+   "tier_size": 3,
+   "baselines": [
+    "cd_lamba",
+    "rsm_cd",
+    "sam_mamba_hiera_base",
+    "peftcd_sam2_lora",
+    "change3d"
+   ],
+   "orbit_seed": "42",
+   "split": "test",
+   "example_1": "35",
+   "example_2": "45"
+  },
+  "sysu": {
+   "status": "OK",
+   "pool": 2583,
+   "tier_rule": "fallback (0.95 unreachable on this dataset): images where ORBIT-Mamba is >= the best baseline on both F1 and BF1, ranked by ORBIT-Mamba min(F1,BF1)",
+   "tier_size": 10,
+   "baselines": [
+    "peftcd_sam2_lora",
+    "egafnet",
+    "sam_mamba_hiera_base",
+    "cd_lamba",
+    "egpnet"
+   ],
+   "orbit_seed": "123",
+   "split": "test",
+   "example_1": "03679",
+   "example_2": "03932"
+  },
+  "whu": {
+   "status": "OK",
+   "pool": 125,
+   "tier_rule": "min(F1,BF1) >= 0.95; ranked by margin over the best baseline (dF_best + dB_best)",
+   "tier_size": 54,
+   "baselines": [
+    "changemamba_tiny",
+    "peftcd_sam2_adapter",
+    "cgnet",
+    "egafnet",
+    "bit_cd"
+   ],
+   "orbit_seed": "123",
+   "split": "test",
+   "example_1": "whu_test_344",
+   "example_2": "whu_test_686"
+  },
+  "levir_plus": {
+   "status": "OK",
+   "pool": 1112,
+   "tier_rule": "min(F1,BF1) >= 0.95; ranked by margin over the best baseline (dF_best + dB_best)",
+   "tier_size": 44,
+   "baselines": [
+    "sam_mamba_hiera_base",
+    "peftcd_sam2_lora",
+    "cd_lamba",
+    "edgerefnet",
+    "rsm_cd"
+   ],
+   "orbit_seed": "42",
+   "split": "val",
+   "example_1": "train_656_y0512_x0256",
+   "example_2": "train_950_y0512_x0768"
+  }
+ }
+}

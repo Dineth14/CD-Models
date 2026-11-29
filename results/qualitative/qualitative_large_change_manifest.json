@@ -1,0 +1,78 @@
+{
+ "rule": "reference change covers 20%-80% of the image; same scores/guards as the primary set; excludes primary images and scenes",
+ "purpose": "illustrative examples; not statistically representative; visualisation only",
+ "datasets": {
+  "dsifn": {
+   "status": "OK",
+   "n_pool": 13,
+   "min_frac": 0.2,
+   "example_A": "35",
+   "example_B": "12",
+   "baselines": [
+    "cd_lamba",
+    "rsm_cd",
+    "sam_mamba_hiera_base",
+    "peftcd_sam2_lora",
+    "change3d"
+   ],
+   "A_meets_min_delta_best": true,
+   "B_meets_min_delta_best": true,
+   "orbit_seed": "42",
+   "split": "test"
+  },
+  "sysu": {
+   "status": "OK",
+   "n_pool": 1177,
+   "min_frac": 0.2,
+   "example_A": "03640",
+   "example_B": "03213",
+   "baselines": [
+    "peftcd_sam2_lora",
+    "egafnet",
+    "sam_mamba_hiera_base",
+    "cd_lamba",
+    "egpnet"
+   ],
+   "A_meets_min_delta_best": true,
+   "B_meets_min_delta_best": true,
+   "orbit_seed": "123",
+   "split": "test"
+  },
+  "whu": {
+   "status": "OK",
+   "n_pool": 75,
+   "min_frac": 0.2,
+   "example_A": "whu_test_686",
+   "example_B": "whu_test_521",
+   "baselines": [
+    "changemamba_tiny",
+    "peftcd_sam2_adapter",
+    "cgnet",
+    "egafnet",
+    "bit_cd"
+   ],
+   "A_meets_min_delta_best": false,
+   "B_meets_min_delta_best": true,
+   "orbit_seed": "123",
+   "split": "test"
+  },
+  "levir_plus": {
+   "status": "OK",
+   "n_pool": 377,
+   "min_frac": 0.2,
+   "example_A": "train_702_y0512_x0512",
+   "example_B": "train_969_y0512_x0000",
+   "baselines": [
+    "sam_mamba_hiera_base",
+    "peftcd_sam2_lora",
+    "cd_lamba",
+    "edgerefnet",
+    "rsm_cd"
+   ],
+   "A_meets_min_delta_best": true,
+   "B_meets_min_delta_best": true,
+   "orbit_seed": "42",
+   "split": "val"
+  }
+ }
+}

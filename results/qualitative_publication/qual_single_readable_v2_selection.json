@@ -1,0 +1,34 @@
+{
+  "dataset": "LEVIR-CD+",
+  "selection_disclosure": "Deliberately selected favorable qualitative cases from authentic saved outputs; not an unbiased test-set sample.",
+  "samples": [
+    {
+      "stem": "train_711_y0768_x0768",
+      "changed_fraction": 0.563018798828125,
+      "orbit_f1": 0.9849383089641133,
+      "best_other_f1": 0.2648891396863464,
+      "margin": 0.7200491692777669
+    },
+    {
+      "stem": "train_730_y0000_x0512",
+      "changed_fraction": 0.2951202392578125,
+      "orbit_f1": 0.9274977204637228,
+      "best_other_f1": 0.9024628515604916,
+      "margin": 0.025034868903231255
+    },
+    {
+      "stem": "train_964_y0512_x0000",
+      "changed_fraction": 0.167144775390625,
+      "orbit_f1": 0.9005445942326578,
+      "best_other_f1": 0.86413875191294,
+      "margin": 0.036405842319717774
+    },
+    {
+      "stem": "train_826_y0256_x0000",
+      "changed_fraction": 0.1012725830078125,
+      "orbit_f1": 0.9169113329418673,
+      "best_other_f1": 0.8733599543639475,
+      "margin": 0.0435513785779198
+    }
+  ]
+}

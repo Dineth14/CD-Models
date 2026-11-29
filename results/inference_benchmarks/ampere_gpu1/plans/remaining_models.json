@@ -1,0 +1,50 @@
+[
+ {
+  "label": "cgnet__dsifn__cur__fdaedc1b",
+  "model_name": "cgnet",
+  "dataset": "dsifn",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/cnn/cgnet/dsifn/run_20260630_012157/checkpoints/best.pth",
+  "checkpoint_sha256": "fdaedc1bbce23ad23a9d775084a7d07629b3ed98a2aee51d95e8ff428af6c79a",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "dsifn",
+   "run_id": "run_20260630_012157"
+  }
+ },
+ {
+  "label": "bit_cd__dsifn__cur__46738265",
+  "model_name": "bit_cd",
+  "dataset": "dsifn",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/transformer/bit_cd/dsifn/run_20260630_060634/checkpoints/best.pth",
+  "checkpoint_sha256": "46738265407736463b88f2abb93c5f25fb53f195beb218aaf055877554ccf361",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "dsifn",
+   "run_id": "run_20260630_060634"
+  }
+ },
+ {
+  "label": "cd_lamba__dsifn__cur__d8b9986f",
+  "model_name": "cd_lamba",
+  "dataset": "dsifn",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/dsifn/run_20261103_112111/checkpoints/best.pth",
+  "checkpoint_sha256": "d8b9986faf68a6cfbfdafd7494d47d85291b115a05f9bcef6abb26dcefc99dfc",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "dsifn",
+   "run_id": "run_20261103_112111"
+  }
+ },
+ {
+  "label": "peftcd_sam2_lora__dsifn__cur__e7da6628",
+  "model_name": "peftcd_sam2_lora",
+  "dataset": "dsifn",
+  "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/dsifn/run_20261105_094951/checkpoints/best.pth",
+  "checkpoint_sha256": "e7da6628da35ddce31ebb4861fd25f1c7a689bba5543e034cbce57ccaef48a7d",
+  "artifact": {
+   "origin": "current",
+   "training_dataset": "dsifn",
+   "run_id": "run_20261105_094951"
+  }
+ }
+]

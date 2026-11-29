@@ -1,0 +1,307 @@
+{
+ "orbit": {
+  "seed": "123",
+  "test_F1": 0.8450113896829319,
+  "test_BF1": 0.24950889197351775,
+  "stored_F1": 0.8450103093679605,
+  "diff_pp": 0.00010803149713689564,
+  "threshold": 0.1,
+  "verified": true,
+  "mask": "/var/tmp/hsi/qual_paper/sysu/orbit/orbit_mamba__seed_123.npz"
+ },
+ "orbit_all_seeds": [
+  {
+   "seed": "123",
+   "test_F1": 0.8450113896829319,
+   "test_BF1": 0.24950889197351775,
+   "stored_F1": 0.8450103093679605,
+   "diff_pp": 0.00010803149713689564,
+   "threshold": 0.1,
+   "verified": true,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/orbit/orbit_mamba__seed_123.npz"
+  }
+ ],
+ "competitors_top6": [
+  {
+   "architecture": "peftcd_sam2_lora",
+   "source": "current",
+   "logged_test_F1": 0.8512106455856012,
+   "val_F1": 0.8223545116354662,
+   "threshold": 0.129,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/sysu/run_20261107_120121/checkpoints/best.pth",
+   "family": "foundation",
+   "test_F1": 0.8512310690355624,
+   "test_BF1": 0.2625449437307846,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/peftcd_sam2_lora.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 0.002042344996122658
+  },
+  {
+   "architecture": "sam_mamba_hiera_base",
+   "source": "current",
+   "logged_test_F1": 0.8413829275783703,
+   "val_F1": 0.8126820742611605,
+   "threshold": 0.19,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/sam_mamba_hiera_base/sysu/run_20261103_063018/checkpoints/best.pth",
+   "family": "foundation",
+   "test_F1": 0.8413813787413155,
+   "test_BF1": 0.23378302889923017,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/sam_mamba_hiera_base.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 0.00015488370548322195
+  },
+  {
+   "architecture": "cd_lamba",
+   "source": "current",
+   "logged_test_F1": 0.8408142908951582,
+   "val_F1": 0.8124368047002649,
+   "threshold": 0.05,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/sysu/run_20261105_033245/checkpoints/best.pth",
+   "family": "mamba",
+   "test_F1": 0.8408143644832232,
+   "test_BF1": 0.21509138030926286,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/cd_lamba.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 7.358806497492765e-06
+  },
+  {
+   "architecture": "egafnet",
+   "source": "current",
+   "logged_test_F1": 0.8336901631031085,
+   "val_F1": 0.8132295517762939,
+   "threshold": 0.072,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/edge_aware/egafnet/sysu/run_20261103_151355/checkpoints/best.pth",
+   "family": "edge_aware",
+   "test_F1": 0.8336894150957419,
+   "test_BF1": 0.2164293148632361,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/egafnet.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 7.48007366602188e-05
+  },
+  {
+   "architecture": "egrcnn",
+   "source": "current",
+   "logged_test_F1": 0.8172936455258424,
+   "val_F1": 0.785754398659974,
+   "threshold": 0.498,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/cnn/egrcnn/sysu/run_20261113_063542/checkpoints/best.pth",
+   "family": "cnn",
+   "test_F1": 0.8172936214752308,
+   "test_BF1": 0.2097499314325784,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/egrcnn.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 2.4050611613368744e-06
+  },
+  {
+   "architecture": "rsm_cd",
+   "source": "current",
+   "logged_test_F1": 0.7815610128062399,
+   "val_F1": 0.7489463646414545,
+   "threshold": 0.007,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/rsm_cd/sysu/run_20261107_190222/checkpoints/best.pth",
+   "family": "mamba",
+   "test_F1": 0.7815670594404055,
+   "test_BF1": 0.16451242642118413,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/rsm_cd.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 0.0006046634165590703
+  }
+ ],
+ "all_verified_ranking": [
+  {
+   "architecture": "peftcd_sam2_lora",
+   "source": "current",
+   "logged_test_F1": 0.8512106455856012,
+   "val_F1": 0.8223545116354662,
+   "threshold": 0.129,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/sysu/run_20261107_120121/checkpoints/best.pth",
+   "family": "foundation",
+   "test_F1": 0.8512310690355624,
+   "test_BF1": 0.2625449437307846,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/peftcd_sam2_lora.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 0.002042344996122658
+  },
+  {
+   "architecture": "sam_mamba_hiera_base",
+   "source": "current",
+   "logged_test_F1": 0.8413829275783703,
+   "val_F1": 0.8126820742611605,
+   "threshold": 0.19,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/sam_mamba_hiera_base/sysu/run_20261103_063018/checkpoints/best.pth",
+   "family": "foundation",
+   "test_F1": 0.8413813787413155,
+   "test_BF1": 0.23378302889923017,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/sam_mamba_hiera_base.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 0.00015488370548322195
+  },
+  {
+   "architecture": "cd_lamba",
+   "source": "current",
+   "logged_test_F1": 0.8408142908951582,
+   "val_F1": 0.8124368047002649,
+   "threshold": 0.05,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/sysu/run_20261105_033245/checkpoints/best.pth",
+   "family": "mamba",
+   "test_F1": 0.8408143644832232,
+   "test_BF1": 0.21509138030926286,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/cd_lamba.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 7.358806497492765e-06
+  },
+  {
+   "architecture": "egafnet",
+   "source": "current",
+   "logged_test_F1": 0.8336901631031085,
+   "val_F1": 0.8132295517762939,
+   "threshold": 0.072,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/edge_aware/egafnet/sysu/run_20261103_151355/checkpoints/best.pth",
+   "family": "edge_aware",
+   "test_F1": 0.8336894150957419,
+   "test_BF1": 0.2164293148632361,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/egafnet.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 7.48007366602188e-05
+  },
+  {
+   "architecture": "egrcnn",
+   "source": "current",
+   "logged_test_F1": 0.8172936455258424,
+   "val_F1": 0.785754398659974,
+   "threshold": 0.498,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/cnn/egrcnn/sysu/run_20261113_063542/checkpoints/best.pth",
+   "family": "cnn",
+   "test_F1": 0.8172936214752308,
+   "test_BF1": 0.2097499314325784,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/egrcnn.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 2.4050611613368744e-06
+  },
+  {
+   "architecture": "rsm_cd",
+   "source": "current",
+   "logged_test_F1": 0.7815610128062399,
+   "val_F1": 0.7489463646414545,
+   "threshold": 0.007,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/rsm_cd/sysu/run_20261107_190222/checkpoints/best.pth",
+   "family": "mamba",
+   "test_F1": 0.7815670594404055,
+   "test_BF1": 0.16451242642118413,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/current/rsm_cd.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/current/gt.npz",
+   "diff_pp": 0.0006046634165590703
+  },
+  {
+   "architecture": "fc_siam_conc",
+   "source": "legacy",
+   "logged_test_F1": 0.7778327601946826,
+   "val_F1": 0.7430787779380473,
+   "threshold": 0.5,
+   "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_siam_conc/sysu_cd/checkpoints/best_model.pth",
+   "family": "cnn",
+   "test_F1": 0.7778176345793906,
+   "test_BF1": 0.14535545174544914,
+   "mask": "/var/tmp/hsi/qual_paper/sysu/legacy/fc_siam_conc.npz",
+   "gt": "/var/tmp/hsi/qual_paper/sysu/legacy/gt.npz",
+   "diff_pp": 0.0015125615292044259
+  }
+ ],
+ "note": "",
+ "samples": [
+  {
+   "image_id": "02243",
+   "gt_change_ratio": 0.5743255615234375,
+   "orbit_F1": 0.995013293474954,
+   "orbit_BF1": 0.8301276870858251,
+   "F1": {
+    "PeftCD-SAM2-LoRA": 0.9953680969381661,
+    "SAM-Mamba": 0.9956716853872912,
+    "CD-Lamba": 0.9930082845232442,
+    "AEGFNet": 0.9954019637722448,
+    "EGRCNN": 0.9947993171622533,
+    "RSM-CD": 0.994130555482114
+   },
+   "BF1": {
+    "PeftCD-SAM2-LoRA": 0.9052224371373307,
+    "SAM-Mamba": 0.8769210006916446,
+    "CD-Lamba": 0.724976279624963,
+    "AEGFNet": 0.9013747758517633,
+    "EGRCNN": 0.8317408906882592,
+    "RSM-CD": 0.761085257704803
+   },
+   "score": 1.0024253555428564
+  },
+  {
+   "image_id": "00495",
+   "gt_change_ratio": 0.312713623046875,
+   "orbit_F1": 0.9193807209854221,
+   "orbit_BF1": 0.6783262598167263,
+   "F1": {
+    "PeftCD-SAM2-LoRA": 0.9241229131381563,
+    "SAM-Mamba": 0.8683268893638482,
+    "CD-Lamba": 0.8807387238072688,
+    "AEGFNet": 0.8686593586164635,
+    "EGRCNN": 0.899502759910588,
+    "RSM-CD": 0.8801460679041864
+   },
+   "BF1": {
+    "PeftCD-SAM2-LoRA": 0.46427035469340644,
+    "SAM-Mamba": 0.365987071108901,
+    "CD-Lamba": 0.372665876361319,
+    "AEGFNet": 0.48939076236461926,
+    "EGRCNN": 0.32195356952202386,
+    "RSM-CD": 0.3679070396682913
+   },
+   "score": 0.7721403467307888
+  }
+ ],
+ "samples_v1_relaxed_competitor_filter": [
+  {
+   "image_id": "03350",
+   "gt_change_ratio": 0.737701416015625,
+   "orbit_F1": 0.9768182291124753,
+   "orbit_BF1": 0.44166497715257097,
+   "F1": {
+    "PeftCD-SAM2-LoRA": 0.6187658033212602,
+    "SAM-Mamba": 0.4374254296862404,
+    "CD-Lamba": 0.9386918676946033,
+    "AEGFNet": 0.25942398048850474,
+    "EGRCNN": 0.799437633562029,
+    "RSM-CD": 0.43811852026390197
+   },
+   "BF1": {
+    "PeftCD-SAM2-LoRA": 0.08229158042884346,
+    "SAM-Mamba": 0.09761634506242906,
+    "CD-Lamba": 0.22166308275510432,
+    "AEGFNet": 0.09646302250803858,
+    "EGRCNN": 0.05723630417007359,
+    "RSM-CD": 0.03872157344806392
+   },
+   "score": 0.7874846109596456
+  },
+  {
+   "image_id": "02043",
+   "gt_change_ratio": 0.2857818603515625,
+   "orbit_F1": 0.874502789716757,
+   "orbit_BF1": 0.45555904304518957,
+   "F1": {
+    "PeftCD-SAM2-LoRA": 0.6496549219033781,
+    "SAM-Mamba": 0.5205425335791414,
+    "CD-Lamba": 0.5444847020933977,
+    "AEGFNet": 0.6569491932097654,
+    "EGRCNN": 0.7679061261810424,
+    "RSM-CD": 0.8117399059510296
+   },
+   "BF1": {
+    "PeftCD-SAM2-LoRA": 0.25630212900938554,
+    "SAM-Mamba": 0.0658682634730539,
+    "CD-Lamba": 0.10277641064242495,
+    "AEGFNet": 0.24669328241624716,
+    "EGRCNN": 0.2508219422474067,
+    "RSM-CD": 0.29181766164409695
+   },
+   "score": 0.42828066473914345
+  }
+ ]
+}

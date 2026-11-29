@@ -1,0 +1,153 @@
+{
+ "rule": "highest validation F1 per (model, dataset) across current and legacy candidates; top 5 distinct models",
+ "selection": {
+  "whu": [
+   {
+    "model": "changemamba_tiny",
+    "source": "current",
+    "val_f1": 0.9361774101684817,
+    "threshold": 0.475,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/changemamba_tiny/whu/run_20261112_235431/checkpoints/best.pth"
+   },
+   {
+    "model": "peftcd_sam2_adapter",
+    "source": "current",
+    "val_f1": 0.9223034714299184,
+    "threshold": 0.366,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_adapter/whu/run_20261112_200936/checkpoints/best.pth"
+   },
+   {
+    "model": "cgnet",
+    "source": "legacy",
+    "val_f1": 0.9196873299405538,
+    "threshold": 0.55,
+    "checkpoint": "/marc-projects/hsi/CD-Models/results/cgnet/whu_cd/checkpoints/best_model.pth"
+   },
+   {
+    "model": "egafnet",
+    "source": "current",
+    "val_f1": 0.9077944357292128,
+    "threshold": 0.933,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/edge_aware/egafnet/whu/run_20261112_203037/checkpoints/best.pth"
+   },
+   {
+    "model": "bit_cd",
+    "source": "legacy",
+    "val_f1": 0.8958274939242179,
+    "threshold": 0.5,
+    "checkpoint": "/marc-projects/hsi/CD-Models/results/bit_cd/whu_cd/checkpoints/best_model.pth"
+   }
+  ],
+  "dsifn": [
+   {
+    "model": "cd_lamba",
+    "source": "current",
+    "val_f1": 0.9794493998493325,
+    "threshold": 0.676,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/dsifn/run_20261103_112111/checkpoints/best.pth"
+   },
+   {
+    "model": "rsm_cd",
+    "source": "current",
+    "val_f1": 0.9686827377719222,
+    "threshold": 0.399,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/rsm_cd/dsifn/run_20261107_155126/checkpoints/best.pth"
+   },
+   {
+    "model": "sam_mamba_hiera_base",
+    "source": "current",
+    "val_f1": 0.9555641015899536,
+    "threshold": 0.431,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/sam_mamba_hiera_base/dsifn/run_20261029_033138/checkpoints/best.pth"
+   },
+   {
+    "model": "peftcd_sam2_lora",
+    "source": "current",
+    "val_f1": 0.9554495523882681,
+    "threshold": 0.189,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/dsifn/run_20261105_094951/checkpoints/best.pth"
+   },
+   {
+    "model": "change3d",
+    "source": "legacy",
+    "val_f1": 0.9501890162691708,
+    "threshold": 0.4,
+    "checkpoint": "/marc-projects/hsi/CD-Models/results/change3d/dsifn_cd/checkpoints/best_model.pth"
+   }
+  ],
+  "sysu": [
+   {
+    "model": "peftcd_sam2_lora",
+    "source": "current",
+    "val_f1": 0.8223545116354662,
+    "threshold": 0.129,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/sysu/run_20261107_120121/checkpoints/best.pth"
+   },
+   {
+    "model": "egafnet",
+    "source": "current",
+    "val_f1": 0.8132295517762939,
+    "threshold": 0.072,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/edge_aware/egafnet/sysu/run_20261103_151355/checkpoints/best.pth"
+   },
+   {
+    "model": "sam_mamba_hiera_base",
+    "source": "current",
+    "val_f1": 0.8126820742611605,
+    "threshold": 0.19,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/sam_mamba_hiera_base/sysu/run_20261103_063018/checkpoints/best.pth"
+   },
+   {
+    "model": "cd_lamba",
+    "source": "current",
+    "val_f1": 0.8124368047002649,
+    "threshold": 0.05,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/sysu/run_20261105_033245/checkpoints/best.pth"
+   },
+   {
+    "model": "egpnet",
+    "source": "legacy",
+    "val_f1": 0.7672836588210222,
+    "threshold": 0.5,
+    "checkpoint": "/marc-projects/hsi/CD-Models/results/egpnet/sysu_cd/checkpoints/best_model.pth"
+   }
+  ],
+  "levir_plus": [
+   {
+    "model": "sam_mamba_hiera_base",
+    "source": "current",
+    "val_f1": 0.8538768443772513,
+    "threshold": 0.406,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/sam_mamba_hiera_base/levir_plus/run_20261029_145352/checkpoints/best.pth"
+   },
+   {
+    "model": "peftcd_sam2_lora",
+    "source": "current",
+    "val_f1": 0.8454504960486217,
+    "threshold": 0.449,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_lora/levir_plus/run_20261107_115825/checkpoints/best.pth"
+   },
+   {
+    "model": "cd_lamba",
+    "source": "current",
+    "val_f1": 0.8358880995050271,
+    "threshold": 0.251,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/cd_lamba/levir_plus/run_20261107_120118/checkpoints/best.pth"
+   },
+   {
+    "model": "edgerefnet",
+    "source": "current",
+    "val_f1": 0.8210045470020754,
+    "threshold": 0.417,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/cnn/edgerefnet/levir_plus/run_20261029_183429/checkpoints/best.pth"
+   },
+   {
+    "model": "rsm_cd",
+    "source": "current",
+    "val_f1": 0.8188042280466826,
+    "threshold": 0.25,
+    "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/rsm_cd/levir_plus/run_20261107_122609/checkpoints/best.pth"
+   }
+  ]
+ }
+}

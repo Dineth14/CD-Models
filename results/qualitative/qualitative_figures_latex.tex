@@ -1,0 +1,14 @@
+% Insert in the manuscript preamble: \usepackage{graphicx}
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{ORBIT_Qualitative_DSIFN_SYSU.pdf}
+  \caption{Qualitative comparison on DSIFN-CD and SYSU-CD using two selected examples per dataset. Semantic error maps show true positives (white), true negatives (black), false positives (red), and false negatives (blue). Boundary panels (lower rows, full image) show reference contours (green), predicted contours (red), and exact contour-pixel overlap (yellow). Contours are extracted from each model's final binary prediction. Examples were selected to illustrate semantic and boundary improvements and are not statistically representative.}
+  \label{fig:qual_dsifn_sysu}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{ORBIT_Qualitative_WHU_LEVIR.pdf}
+  \caption{Qualitative comparison on WHU-CD and LEVIR-CD+ using two selected examples per dataset. Visualization conventions are identical to those in Fig.~1. The selected cases highlight differences in changed-region completeness and boundary localization. LEVIR-CD+ examples are drawn from the validation tiles (no independent test split).}
+  \label{fig:qual_whu_levir}
+\end{figure*}

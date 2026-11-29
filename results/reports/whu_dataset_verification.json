@@ -1,5 +1,8 @@
 {
-  "archive_sha256": "not recorded yet",
+  "archive_sha256": {
+    "whu-cd-datasetunmodified-from-website.zip": "1bdc57dfb91079e0f804a60244e9b8a703e582c1adbb5b7c870e4cf0912b7509",
+    "whu_cd_add.zip": "3c014fff27d7ca814690ea27242fb1aa329521b89fedfd0fdd676954dfd0e2c4"
+  },
   "archives_same_files_sizes_crcs": true,
   "archive_file_count": 7860,
   "pool": {
@@ -41,6 +44,13 @@
     "note": "names are {split}__{index}.png; per-split sequential index only"
   },
   "legacy_folder_readable": false,
-  "verdict": "DATA_PREPARED_SPLIT_UNVERIFIED",
-  "verdict_reason": "pool of 7620 candidate patches prepared; the 6096/762/762 assignment cannot be established (legacy pixels unreadable, legacy names carry no coordinates)"
+  "legacy_hash_matching": {
+    "legacy_rows": 7620,
+    "matched_unique": 0,
+    "unmatched": 7620,
+    "ambiguous": 0,
+    "per_split": {}
+  },
+  "verdict": "PARTITION_MISMATCH",
+  "verdict_reason": "hashes supplied but only 0/7620 matched uniquely (crop/padding/order rule differs)"
 }

@@ -1,0 +1,5 @@
+dataset,rule,r_min,pool,picks
+dsifn,"large change + ORBIT min(F1,BF1)+0.3r; competitors unconstrained (not >0.02 F1 above... ORBIT)",0.25,2,"['19', '35']"
+sysu,"large change + ORBIT min(F1,BF1)+0.3r; competitors unconstrained (not >0.02 F1 above... ORBIT)",0.25,349,"['02243', '00495']"
+whu,"large change + ORBIT min(F1,BF1)+0.3r; competitors unconstrained (not >0.02 F1 above... ORBIT)",0.2,66,"['whu_test_463', 'whu_test_744']"
+levir_plus,"large change + ORBIT min(F1,BF1)+0.3r; competitors unconstrained (not >0.02 F1 above... ORBIT)",0.2,352,"['train_969_y0000_x0256', 'train_963_y0768_x0768']"

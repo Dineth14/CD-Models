@@ -1,0 +1,46 @@
+{
+  "session": "ib_20261117_200025_93c6",
+  "status": "STARTING",
+  "started": 1794925825.298757,
+  "config": {
+    "models": null,
+    "all_ready": false,
+    "gpu": "1",
+    "batch_sizes": [
+      1
+    ],
+    "precisions": [
+      "fp32"
+    ],
+    "warmup": 20,
+    "iterations": 100,
+    "trials": 2,
+    "seed": 0,
+    "wait_for_idle": true,
+    "idle_stability": 20.0,
+    "poll_interval": 10.0,
+    "max_wait_minutes": 60.0,
+    "profile_memory": true,
+    "profile_flops": false,
+    "end_to_end": false,
+    "output_dir": "results/inference_benchmarks/ampere_gpu1",
+    "dry_run": false,
+    "resume": null,
+    "dataset": "dsifn",
+    "inputs": "synthetic",
+    "checkpoint": "auto",
+    "cooldown_s": 5.0,
+    "worker_poll_s": 0.5,
+    "monitor_interval_s": 1.0,
+    "max_retries": 2,
+    "worker_timeout_min": 120.0,
+    "smoke": true,
+    "allow_test_model": false,
+    "allow_cpu_test": false,
+    "lock_dir": null,
+    "artifacts_file": "results/inference_benchmarks/ampere_gpu1/plans/remaining_models.json"
+  },
+  "meets_protocol": false,
+  "skipped_models": [],
+  "planned": 8
+}

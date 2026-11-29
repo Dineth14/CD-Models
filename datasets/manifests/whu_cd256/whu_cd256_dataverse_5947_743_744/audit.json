@@ -1,0 +1,73 @@
+{
+  "protocol_id": "whu_cd256_dataverse_5947_743_744",
+  "manifest_hash": "aa30492ad4f530148504036120a2becbec706d292b437c3cecb9f5e6cc79e1fc",
+  "root": "/var/tmp/hsi/datasets/whu256",
+  "splits": {
+    "train": {
+      "count": 5947,
+      "scanned": 5947,
+      "image_sizes_WxH": {
+        "256x256": 5947
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 1508,
+      "error_examples": []
+    },
+    "val": {
+      "count": 743,
+      "scanned": 743,
+      "image_sizes_WxH": {
+        "256x256": 743
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 194,
+      "error_examples": []
+    },
+    "test": {
+      "count": 744,
+      "scanned": 744,
+      "image_sizes_WxH": {
+        "256x256": 744
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 188,
+      "error_examples": []
+    }
+  },
+  "problems": [],
+  "warnings": [],
+  "full_scan": true,
+  "has_independent_test": true,
+  "accepted_leakage": [],
+  "leakage": [],
+  "expected_check": {
+    "checks": {
+      "counts": {
+        "ok": true,
+        "detail": "expected {'train': 5947, 'val': 743, 'test': 744}, found {'train': 5947, 'val': 743, 'test': 744}"
+      },
+      "independent_test_declared": {
+        "ok": true,
+        "detail": "manifest has_independent_test=True"
+      },
+      "native_size_WxH[train]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 5947}"
+      },
+      "native_size_WxH[val]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 743}"
+      },
+      "native_size_WxH[test]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 744}"
+      }
+    },
+    "mismatches": []
+  },
+  "status": "PASS",
+  "seconds": 6.8
+}

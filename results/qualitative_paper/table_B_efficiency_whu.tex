@@ -1,0 +1,54 @@
+% Needs \usepackage{booktabs,multirow,xcolor} and the \first/\second/\third macros of the main table.
+% BF1: previously trained checkpoints use the earlier BF1 implementation; the remaining runs use the cdbench BF1 (2-px tolerance, pooled).
+% Efficiency: RTX 6000 Ada, batch 1, 256x256 pairs, FP32, eager mode (benchmark report ib_20261107_102538_ad59, preliminary); -- = not measured.
+\begin{table*}[!t]
+\centering
+\caption{Model size, inference cost and accuracy on WHU-CD. Efficiency is measured on one RTX 6000 Ada GPU (batch 1, $256{\times}256$ pairs, FP32, eager mode). For each accuracy column, the best, second-best and third-best results are shown in \textcolor{rankone}{\textbf{red}}, \textcolor{ranktwo}{blue} and \textcolor{rankthree}{green}, respectively.}
+\label{tab:eff_whu}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}cl@{\hspace{5pt}}rrr@{\hspace{6pt}}rrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Efficiency} & \multicolumn{5}{c}{WHU-CD} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-10}
+Type & Method & Params (M) & Mem. (MiB) & FPS & Rec. & Pre. & OA & F1 & BF1 \\
+\midrule
+\multirow{10}{*}{C}
+ & SChanger \cite{zhou2025schanger} & 2.37 & 209.9 & 46.4 & 86.11 & 88.71 & 98.80 & 87.39 & 58.39  \\
+ & CGNet \cite{han2023cgnet} & -- & -- & -- & 92.99 & 93.64 & 99.36 & 93.31 & 81.38  \\
+ & FC-Siam-Conc \cite{daudt2018fully} & 1.55 & 70.9 & 93.5 & 89.07 & 69.20 & 97.56 & 77.89 & 47.33  \\
+ & FC-EF \cite{daudt2018fully} & 1.35 & 56.3 & 101.4 & 80.67 & 87.29 & 98.50 & 83.85 & 58.18  \\
+ & Siam-NestedUNet \cite{fang2022snunet} & 12.03 & 231.9 & 63.3 & 83.74 & 83.34 & 98.41 & 83.54 & 50.79  \\
+ & FC-Siam-Diff \cite{daudt2018fully} & 1.35 & 67.2 & 84.4 & \first{95.40} & 56.99 & 96.31 & 71.35 & 21.48  \\
+ & STANet \cite{chen2020stanet} & 16.93 & 596.2 & 126.7 & 86.77 & 87.45 & 98.76 & 87.11 & 51.51  \\
+ & DSAMNet \cite{shi2022dsamnet} & 16.95 & 163.2 & 158.1 & 91.67 & 86.57 & 98.91 & 89.05 & 58.55  \\
+ & HANet \cite{hanet} & 3.03 & 422.7 & 42.0 & 84.12 & 88.60 & 98.71 & 86.30 & 53.61  \\
+ & IFNet \cite{zhang2020dsifn} & 50.71 & 358.0 & 108.3 & 81.47 & 86.44 & 98.49 & 83.89 & 32.45  \\
+\midrule
+\multirow{3}{*}{T}
+ & BIT \cite{chen2022bit} & -- & -- & -- & 88.45 & 90.37 & 98.99 & 89.40 & 68.79  \\
+ & ChangeFormer \cite{bandara2022changeformer} & 29.75 & 199.7 & 50.3 & 73.86 & 84.88 & 98.11 & 78.99 & 34.46  \\
+ & BiFA \cite{zhang2024bifa} & 9.87 & 747.5 & 24.9 & 83.86 & 91.63 & 98.85 & 87.57 & 59.32  \\
+\midrule
+\multirow{4}{*}{E}
+ & EGAFNet \cite{wang2026egafnet} & 8.73 & 164.4 & 66.3 & 91.35 & 88.20 & 98.99 & 89.75 & 67.33  \\
+ & EGENet \cite{jing2024egenet} & 20.70 & 189.9 & 61.7 & 71.33 & 80.55 & 97.79 & 75.66 & 23.37  \\
+ & EdgeRefNet \cite{hussin2026edgerefnet} & 46.29 & 287.5 & 57.6 & 80.55 & 81.38 & 98.17 & 80.96 & 41.18  \\
+ & EGPNet \cite{zhu2023egpnet} & 44.67 & 377.1 & 72.7 & 86.11 & 85.95 & 98.65 & 86.03 & 61.52  \\
+\midrule
+\multirow{5}{*}{M}
+ & ChangeMamba \cite{chen2024changemamba} & 54.00 & 385.5 & 25.5 & 94.01 & \second{96.44} & \third{99.54} & \third{95.21} & \third{86.05}  \\
+ & CDMamba \cite{zhang2025cdmamba}$^{\dagger}$ & 11.91 & 172.4 & 45.2 & 92.01 & 95.58 & 99.51 & 93.76 & --  \\
+ & CD-Lamba \cite{wu2026cdlamba} & -- & -- & -- & 88.96 & 93.94 & 99.19 & 91.38 & 67.28  \\
+ & RSM-CD \cite{zhao2024rsmamba} & 51.95 & 327.9 & 46.7 & 86.21 & 89.44 & 98.84 & 87.79 & 58.67  \\
+ & MambaRefine-CD & -- & -- & -- & \third{95.15} & 95.57 & \second{99.55} & \second{95.36} & \second{91.94}  \\
+\midrule
+\multirow{2}{*}{F}
+ & SAM-Mamba (B+) \cite{li2025sammamba} & 89.02 & 521.8 & 34.4 & 89.13 & 91.54 & 99.08 & 90.32 & 62.49  \\
+ & PeftCD-SAM2-LoRA \cite{dong2026peftcd} & -- & -- & -- & 93.49 & \third{95.71} & 99.48 & 94.59 & 80.10  \\
+\midrule
+\textbf{Ours} & \textbf{ORBIT-Mamba} & 57.44 & 291.0 & 31.1 & \second{95.31} & \first{96.83} & \first{99.62} & \first{96.06} & \first{92.86} \\
+\bottomrule
+\end{tabular}
+\end{table*}

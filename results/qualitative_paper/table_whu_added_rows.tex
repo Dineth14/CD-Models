@@ -1,0 +1,48 @@
+% WHU-CD: your table with every existing value unchanged. Added rows (cdbench test runs unless noted): STANet, HANet, Siam-NestedUNet (C); ChangeFormer (T);
+% SChanger, PeftCD-SAM2-LoRA (new test runs); EGAFNet, EGENet, EGPNet (E); RSM-CD (M); new group F with SAM-Mamba (B+).  Multirow counts updated.
+\begin{table}[!t]
+\centering
+\caption{Comparison of Binary Change Detection Methods on WHU-CD}
+\label{tab:whu_results}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+Type & Method & Rec. & Pre. & OA & F1 & BF1 \\
+\midrule
+\multirow{10}{*}{C} & CGNet \cite{han2023cgnet} & 92.99 & 93.64 & 99.36 & 93.31 & 81.38 \\
+ & DSAMNet \cite{shi2022dsamnet} & 91.67 & 86.57 & 98.91 & 89.05 & 58.55 \\
+ & SChanger \cite{zhou2025schanger} & 86.11 & 88.71 & 98.80 & 87.39 & 58.39 \\
+ & STANet \cite{chen2020stanet} & 86.77 & 87.45 & 98.76 & 87.11 & 51.51 \\
+ & HANet \cite{hanet} & 84.12 & 88.60 & 98.71 & 86.30 & 53.61 \\
+ & IFNet \cite{zhang2020dsifn} & 81.47 & 86.44 & 98.49 & 83.89 & 32.45 \\
+ & FC-EF \cite{daudt2018fully} & 80.67 & 87.29 & 98.50 & 83.85 & 58.18 \\
+ & Siam-NestedUNet \cite{fang2022snunet} & 83.74 & 83.34 & 98.41 & 83.54 & 50.79 \\
+ & FC-Siam-Conc \cite{daudt2018fully} & 89.07 & 69.20 & 97.56 & 77.89 & 47.33 \\
+ & FC-Siam-Diff \cite{daudt2018fully} & \textbf{95.40} & 56.99 & 96.31 & 71.35 & 21.48 \\
+\midrule
+\multirow{3}{*}{T} & BIT \cite{chen2022bit} & 88.45 & 90.37 & 98.99 & 89.40 & 68.79 \\
+ & BiFA \cite{zhang2024bifa}$^{\dagger}$ & 93.60 & 95.15 & 99.56 & 94.37 & -- \\
+ & ChangeFormer \cite{bandara2022changeformer} & 79.46 & 84.05 & 98.28 & 81.69 & 36.26 \\
+\midrule
+\multirow{6}{*}{E} & EdgeRefNet \cite{hussin2026edgerefnet}$^{\ddagger}$ & 90.90 & 95.51 & -- & 93.15 & -- \\
+ & AEGFNet & 86.15 & 88.39 & 98.79 & 87.26 & 43.72 \\
+ & EGRCNN & 91.85 & 90.87 & 99.16 & 91.36 & 54.57 \\
+ & EGAFNet \cite{wang2026egafnet} & 91.35 & 88.20 & 98.99 & 89.75 & 67.33 \\
+ & EGENet \cite{jing2024egenet} & 71.33 & 80.55 & 97.79 & 75.66 & 23.37 \\
+ & EGPNet \cite{zhu2023egpnet} & 86.11 & 85.95 & 98.65 & 86.03 & 61.52 \\
+\midrule
+\multirow{5}{*}{M} & ChangeMamba \cite{chen2024changemamba} & 94.01 & 96.44 & 99.54 & 95.21 & 86.05 \\
+ & CDMamba \cite{zhang2025cdmamba}$^{\dagger}$ & 92.01 & 95.58 & 99.51 & 93.76 & -- \\
+ & RSM-CD \cite{zhao2024rsmamba} & 86.21 & 89.44 & 98.84 & 87.79 & 58.67 \\
+ & Mamba-CD \cite{peng2026mambacd}$^{\dagger}$ & 93.91 & 96.52 & \textbf{99.62} & 95.20 & -- \\
+ & MambaRefine-CD & 95.15 & 95.57 & 99.55 & 95.36 & 91.94 \\
+\midrule
+\multirow{2}{*}{F} & SAM-Mamba (B+) \cite{li2025sammamba} & 89.13 & 91.54 & 99.08 & 90.32 & 62.49 \\
+ & PeftCD-SAM2-LoRA \cite{dong2026peftcd} & 93.49 & 95.71 & 99.48 & 94.59 & 80.10 \\
+\midrule
+\textbf{Ours} & \textbf{ORBIT-Mamba} & 95.31 & \textbf{96.83} & \textbf{99.62} & \textbf{96.06} & \textbf{92.86} \\
+\bottomrule
+\end{tabular}
+\end{table}

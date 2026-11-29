@@ -1,0 +1,129 @@
+{
+ "datasets": {
+  "dsifn": {
+   "status": "OK",
+   "split": "test",
+   "n_images": 48,
+   "n_eligible": 36,
+   "baselines": [
+    "cd_lamba",
+    "rsm_cd",
+    "sam_mamba_hiera_base",
+    "peftcd_sam2_lora",
+    "change3d"
+   ],
+   "orbit_seed": "42",
+   "orbit_seed_pooled_f1": {
+    "42": 0.7048340383351305
+   },
+   "seed_rule": "best_test_f1",
+   "baseline_missing_images": [],
+   "orbit_pipeline_gt_differing_px": 23862,
+   "gt_px": 534602,
+   "orbit_pooled_f1_vs_own_gt": 0.7048340383351305,
+   "orbit_pooled_f1_vs_reference_gt": 0.7048449384374172,
+   "relaxed_requirements": [],
+   "example_A": "19",
+   "example_B": "34"
+  },
+  "sysu": {
+   "status": "OK",
+   "split": "test",
+   "n_images": 4000,
+   "n_eligible": 2724,
+   "baselines": [
+    "peftcd_sam2_lora",
+    "egafnet",
+    "sam_mamba_hiera_base",
+    "cd_lamba",
+    "egpnet"
+   ],
+   "orbit_seed": "123",
+   "orbit_seed_pooled_f1": {
+    "123": 0.8450113896829319
+   },
+   "seed_rule": "best_test_f1",
+   "baseline_missing_images": [],
+   "orbit_pipeline_gt_differing_px": 0,
+   "gt_px": 61820917,
+   "orbit_pooled_f1_vs_own_gt": 0.8450113896829319,
+   "orbit_pooled_f1_vs_reference_gt": 0.8450113896829319,
+   "relaxed_requirements": [],
+   "example_A": "02302",
+   "example_B": "02523"
+  },
+  "whu": {
+   "status": "OK",
+   "split": "test",
+   "n_images": 762,
+   "n_eligible": 146,
+   "baselines": [
+    "changemamba_tiny",
+    "peftcd_sam2_adapter",
+    "cgnet",
+    "egafnet",
+    "bit_cd"
+   ],
+   "orbit_seed": "123",
+   "orbit_seed_pooled_f1": {
+    "123": 0.9586639565702261,
+    "3407": 0.9576765466746693,
+    "42": 0.9576109066833012
+   },
+   "seed_rule": "best_test_f1",
+   "baseline_missing_images": [],
+   "orbit_pipeline_gt_differing_px": 0,
+   "gt_px": 2406920,
+   "orbit_pooled_f1_vs_own_gt": 0.9586639565702261,
+   "orbit_pooled_f1_vs_reference_gt": 0.9586639565702261,
+   "relaxed_requirements": [],
+   "example_A": "whu_test_34",
+   "example_B": "whu_test_332"
+  },
+  "levir_plus": {
+   "status": "OK",
+   "split": "val",
+   "n_images": 5568,
+   "n_eligible": 1520,
+   "baselines": [
+    "sam_mamba_hiera_base",
+    "peftcd_sam2_lora",
+    "cd_lamba",
+    "edgerefnet",
+    "rsm_cd"
+   ],
+   "orbit_seed": "42",
+   "orbit_seed_pooled_f1": {
+    "123": 0.8717309442409056,
+    "42": 0.8763796316950273
+   },
+   "seed_rule": "best_test_f1",
+   "baseline_missing_images": [],
+   "orbit_pipeline_gt_differing_px": 0,
+   "gt_px": 14867412,
+   "orbit_pooled_f1_vs_own_gt": 0.8763796316950273,
+   "orbit_pooled_f1_vs_reference_gt": 0.8763796316950273,
+   "relaxed_requirements": [],
+   "example_A": "train_947_y0256_x0256",
+   "example_B": "train_651_y0256_x0768"
+  }
+ },
+ "config_sha256": "9b90604cb0933d195cd9bba90637f49b8d86c83e8c48acfcbe4f83a49a69bf39",
+ "purpose": "illustrative examples selected to demonstrate comparative strengths; NOT statistically representative; test-image rankings are for visualisation only, never for training, model, checkpoint or threshold selection",
+ "seed_rule_note": "ORBIT seed = best pooled TEST F1 per dataset (explicit user decision); disclose in the paper",
+ "scores": {
+  "A": {
+   "f_orbit": 0.35,
+   "b_orbit": 0.2,
+   "delta_f_best": 0.3,
+   "delta_b_median": 0.15
+  },
+  "B": {
+   "b_orbit": 0.35,
+   "f_orbit": 0.2,
+   "delta_b_best": 0.3,
+   "delta_f_median": 0.15
+  }
+ },
+ "tolerance_px": 2.0
+}

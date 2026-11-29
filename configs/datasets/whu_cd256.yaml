@@ -1,0 +1,24 @@
+# WHU-CD-256: Harvard Dataverse archive (datafile 14008294, "WHU-CD-256"), 7434 patches of 256x256 with the archive's OWN lists.
+# 5947 / 743 / 744 (list/train.txt, val.txt, test.txt).  NOT the orbit_v1 6096/762/762 split and NOT comparable with it or with
+# the whu / whu_legacy protocols.  Prepared by scripts/datasets/prepare_whu_cd256.py (hard links); verification:
+# results/reports/whu_cd256_verification.json.  Source file sha256 in docs/WHU_CD256_DATASET.md.
+name: whu_cd256
+display_name: WHU-CD-256 (Dataverse archive split)
+protocol_set: whu_cd256
+protocol_id: whu_cd256_dataverse_5947_743_744
+root: ${CDBENCH_DATA_WHU_CD256:-/var/tmp/hsi/datasets/whu256}
+input_size: [256, 256]
+known_leakage: false
+expected:
+  counts: {train: 5947, val: 743, test: 744}
+  native_size_WxH: {train: [256, 256], val: [256, 256], test: [256, 256]}
+builder:
+  kind: dir_scan
+  split_dirs: {train: train, val: val, test: test}
+  t1_dir: A
+  t2_dir: B
+  mask_dir: label
+  mask_exts: [png]
+  protocol_notes: >
+    Split taken verbatim from the archive's list files; nothing re-drawn. Labels are 0/255. Patch coordinates and source-image
+    provenance are not provided, so spatial leakage between splits cannot be checked (only exact-name overlap, which is zero).

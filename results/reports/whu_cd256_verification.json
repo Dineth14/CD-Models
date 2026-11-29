@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "train": 5947,
+    "val": 743,
+    "test": 744
+  },
+  "total_archive": 7434,
+  "duplicates_within_list": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "overlap": {
+    "train&val": 0,
+    "train&test": 0,
+    "val&test": 0
+  },
+  "union_equals_archive": true,
+  "abc_same_names": true,
+  "sampled_every_10th": true,
+  "non_256_images": 0,
+  "label_values": [
+    0,
+    255
+  ],
+  "sample_changed_vs_empty": {
+    "train": [
+      167,
+      428
+    ],
+    "val": [
+      27,
+      48
+    ],
+    "test": [
+      21,
+      54
+    ]
+  },
+  "verdict": "READY_WHU_CD256_ARCHIVE_SPLIT"
+}

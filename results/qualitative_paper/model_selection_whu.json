@@ -1,0 +1,341 @@
+{
+ "orbit": {
+  "seed": "3407",
+  "test_F1": 0.9576765466746693,
+  "test_BF1": 0.8362650799490322,
+  "stored_F1": 0.9576789330371738,
+  "diff_pp": 0.0002386362504491757,
+  "threshold": 0.6,
+  "verified": true,
+  "mask": "/var/tmp/hsi/qual_paper/whu/orbit/orbit_mamba__seed_3407.npz"
+ },
+ "orbit_all_seeds": [
+  {
+   "seed": "123",
+   "test_F1": 0.9586639565702261,
+   "test_BF1": 0.8424084424483788,
+   "stored_F1": 0.9599610678360376,
+   "diff_pp": 0.1297111265811557,
+   "threshold": 0.45,
+   "verified": false,
+   "mask": "/var/tmp/hsi/qual_paper/whu/orbit/orbit_mamba__seed_123.npz"
+  },
+  {
+   "seed": "3407",
+   "test_F1": 0.9576765466746693,
+   "test_BF1": 0.8362650799490322,
+   "stored_F1": 0.9576789330371738,
+   "diff_pp": 0.0002386362504491757,
+   "threshold": 0.6,
+   "verified": true,
+   "mask": "/var/tmp/hsi/qual_paper/whu/orbit/orbit_mamba__seed_3407.npz"
+  },
+  {
+   "seed": "42",
+   "test_F1": 0.9576109066833012,
+   "test_BF1": 0.8435012787421198,
+   "stored_F1": 0.9576080148896392,
+   "diff_pp": 0.000289179366197434,
+   "threshold": 0.4,
+   "verified": true,
+   "mask": "/var/tmp/hsi/qual_paper/whu/orbit/orbit_mamba__seed_42.npz"
+  }
+ ],
+ "competitors_top6": [
+  {
+   "architecture": "changemamba_tiny",
+   "source": "current",
+   "logged_test_F1": 0.9358758091358194,
+   "val_F1": 0.9361774101684817,
+   "threshold": 0.475,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/changemamba_tiny/whu/run_20261112_235431/checkpoints/best.pth",
+   "family": "mamba",
+   "test_F1": 0.9358871383486741,
+   "test_BF1": 0.7376835492744972,
+   "mask": "/var/tmp/hsi/qual_paper/whu/current/changemamba_tiny.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/current/gt.npz",
+   "diff_pp": 0.0011329212854738202
+  },
+  {
+   "architecture": "peftcd_sam2_adapter",
+   "source": "current",
+   "logged_test_F1": 0.9337815930967379,
+   "val_F1": 0.9223034714299184,
+   "threshold": 0.366,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_adapter/whu/run_20261112_200936/checkpoints/best.pth",
+   "family": "foundation",
+   "test_F1": 0.9337815930967379,
+   "test_BF1": 0.7627520758634739,
+   "mask": "/var/tmp/hsi/qual_paper/whu/current/peftcd_sam2_adapter.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/current/gt.npz",
+   "diff_pp": 0.0
+  },
+  {
+   "architecture": "cgnet",
+   "source": "legacy",
+   "logged_test_F1": 0.9331411054126131,
+   "val_F1": 0.9196873299405538,
+   "threshold": 0.55,
+   "checkpoint": "/marc-projects/hsi/CD-Models/results/cgnet/whu_cd/checkpoints/best_model.pth",
+   "family": "cnn",
+   "test_F1": 0.9328676977506275,
+   "test_BF1": 0.7695704651802924,
+   "mask": "/var/tmp/hsi/qual_paper/whu/legacy/cgnet.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/legacy/gt.npz",
+   "diff_pp": 0.027340766198558075
+  },
+  {
+   "architecture": "sam_mamba_hiera_base",
+   "source": "current",
+   "logged_test_F1": 0.9032011984944304,
+   "val_F1": 0.8892623583159439,
+   "threshold": 0.411,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/sam_mamba_hiera_base/whu/run_20261112_104955/checkpoints/best.pth",
+   "family": "foundation",
+   "test_F1": 0.903201239246424,
+   "test_BF1": 0.6248994019148933,
+   "mask": "/var/tmp/hsi/qual_paper/whu/current/sam_mamba_hiera_base.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/current/gt.npz",
+   "diff_pp": 4.075199366848636e-06
+  },
+  {
+   "architecture": "egafnet",
+   "source": "current",
+   "logged_test_F1": 0.897461340090467,
+   "val_F1": 0.9077944357292128,
+   "threshold": 0.933,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/edge_aware/egafnet/whu/run_20261112_203037/checkpoints/best.pth",
+   "family": "edge_aware",
+   "test_F1": 0.897461340090467,
+   "test_BF1": 0.673259061447335,
+   "mask": "/var/tmp/hsi/qual_paper/whu/current/egafnet.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/current/gt.npz",
+   "diff_pp": 0.0
+  },
+  {
+   "architecture": "bit_cd",
+   "source": "legacy",
+   "logged_test_F1": 0.8939739856457388,
+   "val_F1": 0.8958274939242179,
+   "threshold": 0.5,
+   "checkpoint": "/marc-projects/hsi/CD-Models/results/bit_cd/whu_cd/checkpoints/best_model.pth",
+   "family": "transformer",
+   "test_F1": 0.8939090459406097,
+   "test_BF1": 0.619033303900656,
+   "mask": "/var/tmp/hsi/qual_paper/whu/legacy/bit_cd.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/legacy/gt.npz",
+   "diff_pp": 0.006493970512910785
+  }
+ ],
+ "all_verified_ranking": [
+  {
+   "architecture": "changemamba_tiny",
+   "source": "current",
+   "logged_test_F1": 0.9358758091358194,
+   "val_F1": 0.9361774101684817,
+   "threshold": 0.475,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/changemamba_tiny/whu/run_20261112_235431/checkpoints/best.pth",
+   "family": "mamba",
+   "test_F1": 0.9358871383486741,
+   "test_BF1": 0.7376835492744972,
+   "mask": "/var/tmp/hsi/qual_paper/whu/current/changemamba_tiny.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/current/gt.npz",
+   "diff_pp": 0.0011329212854738202
+  },
+  {
+   "architecture": "peftcd_sam2_adapter",
+   "source": "current",
+   "logged_test_F1": 0.9337815930967379,
+   "val_F1": 0.9223034714299184,
+   "threshold": 0.366,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/peftcd_sam2_adapter/whu/run_20261112_200936/checkpoints/best.pth",
+   "family": "foundation",
+   "test_F1": 0.9337815930967379,
+   "test_BF1": 0.7627520758634739,
+   "mask": "/var/tmp/hsi/qual_paper/whu/current/peftcd_sam2_adapter.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/current/gt.npz",
+   "diff_pp": 0.0
+  },
+  {
+   "architecture": "cgnet",
+   "source": "legacy",
+   "logged_test_F1": 0.9331411054126131,
+   "val_F1": 0.9196873299405538,
+   "threshold": 0.55,
+   "checkpoint": "/marc-projects/hsi/CD-Models/results/cgnet/whu_cd/checkpoints/best_model.pth",
+   "family": "cnn",
+   "test_F1": 0.9328676977506275,
+   "test_BF1": 0.7695704651802924,
+   "mask": "/var/tmp/hsi/qual_paper/whu/legacy/cgnet.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/legacy/gt.npz",
+   "diff_pp": 0.027340766198558075
+  },
+  {
+   "architecture": "sam_mamba_hiera_base",
+   "source": "current",
+   "logged_test_F1": 0.9032011984944304,
+   "val_F1": 0.8892623583159439,
+   "threshold": 0.411,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/foundation/sam_mamba_hiera_base/whu/run_20261112_104955/checkpoints/best.pth",
+   "family": "foundation",
+   "test_F1": 0.903201239246424,
+   "test_BF1": 0.6248994019148933,
+   "mask": "/var/tmp/hsi/qual_paper/whu/current/sam_mamba_hiera_base.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/current/gt.npz",
+   "diff_pp": 4.075199366848636e-06
+  },
+  {
+   "architecture": "egafnet",
+   "source": "current",
+   "logged_test_F1": 0.897461340090467,
+   "val_F1": 0.9077944357292128,
+   "threshold": 0.933,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/edge_aware/egafnet/whu/run_20261112_203037/checkpoints/best.pth",
+   "family": "edge_aware",
+   "test_F1": 0.897461340090467,
+   "test_BF1": 0.673259061447335,
+   "mask": "/var/tmp/hsi/qual_paper/whu/current/egafnet.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/current/gt.npz",
+   "diff_pp": 0.0
+  },
+  {
+   "architecture": "bit_cd",
+   "source": "legacy",
+   "logged_test_F1": 0.8939739856457388,
+   "val_F1": 0.8958274939242179,
+   "threshold": 0.5,
+   "checkpoint": "/marc-projects/hsi/CD-Models/results/bit_cd/whu_cd/checkpoints/best_model.pth",
+   "family": "transformer",
+   "test_F1": 0.8939090459406097,
+   "test_BF1": 0.619033303900656,
+   "mask": "/var/tmp/hsi/qual_paper/whu/legacy/bit_cd.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/legacy/gt.npz",
+   "diff_pp": 0.006493970512910785
+  },
+  {
+   "architecture": "rsm_cd",
+   "source": "current",
+   "logged_test_F1": 0.8779469292533896,
+   "val_F1": 0.8746343334421031,
+   "threshold": 0.072,
+   "checkpoint": "/marc-projects/hsi/cd-models/experiments/mamba/rsm_cd/whu/run_20261112_104733/checkpoints/best.pth",
+   "family": "mamba",
+   "test_F1": 0.8779233988684655,
+   "test_BF1": 0.5866368714882902,
+   "mask": "/var/tmp/hsi/qual_paper/whu/current/rsm_cd.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/current/gt.npz",
+   "diff_pp": 0.0023530384924086434
+  },
+  {
+   "architecture": "fc_ef",
+   "source": "legacy",
+   "logged_test_F1": 0.8384774456790938,
+   "val_F1": 0.8316400061182717,
+   "threshold": 0.5,
+   "checkpoint": "/marc-projects/hsi/CD-Models/results/fc_ef/whu_cd/checkpoints/best_model.pth",
+   "family": "cnn",
+   "test_F1": 0.8383413935260883,
+   "test_BF1": 0.5068531050592343,
+   "mask": "/var/tmp/hsi/qual_paper/whu/legacy/fc_ef.npz",
+   "gt": "/var/tmp/hsi/qual_paper/whu/legacy/gt.npz",
+   "diff_pp": 0.013605215300549478
+  }
+ ],
+ "note": "",
+ "samples": [
+  {
+   "image_id": "whu_test_463",
+   "gt_change_ratio": 0.4984283447265625,
+   "orbit_F1": 0.9852954579978733,
+   "orbit_BF1": 0.9938954124617969,
+   "F1": {
+    "ChangeMamba": 0.9793653440878148,
+    "PeftCD-SAM2-Adapter": 0.978024477910733,
+    "CGNet": 0.9814242424242424,
+    "SAM-Mamba": 0.964637128033872,
+    "AEGFNet": 0.9620662307151301,
+    "BIT": 0.9681779272852874
+   },
+   "BF1": {
+    "ChangeMamba": 0.9653600345727342,
+    "PeftCD-SAM2-Adapter": 0.9889683561635855,
+    "CGNet": 0.9731977307527697,
+    "SAM-Mamba": 0.8844113247791587,
+    "AEGFNet": 0.9322913130329373,
+    "BIT": 0.9273531366019894
+   },
+   "score": 1.134823961415842
+  },
+  {
+   "image_id": "whu_test_744",
+   "gt_change_ratio": 0.3845367431640625,
+   "orbit_F1": 0.981376873789896,
+   "orbit_BF1": 0.9789718827742695,
+   "F1": {
+    "ChangeMamba": 0.9736480922316771,
+    "PeftCD-SAM2-Adapter": 0.9804970555943707,
+    "CGNet": 0.9691800659143114,
+    "SAM-Mamba": 0.97270607598409,
+    "AEGFNet": 0.9668278510735677,
+    "BIT": 0.9689862925073794
+   },
+   "BF1": {
+    "ChangeMamba": 0.9560090702947845,
+    "PeftCD-SAM2-Adapter": 0.9470970540876515,
+    "CGNet": 0.9467393021650117,
+    "SAM-Mamba": 0.9434073252334401,
+    "AEGFNet": 0.9320136180308217,
+    "BIT": 0.8966686845254873
+   },
+   "score": 1.0943329057234883
+  }
+ ],
+ "samples_v1_relaxed_competitor_filter": [
+  {
+   "image_id": "whu_test_160",
+   "gt_change_ratio": 0.1398162841796875,
+   "orbit_F1": 0.9846528893567511,
+   "orbit_BF1": 0.968586387434555,
+   "F1": {
+    "ChangeMamba": 0.4795486600846262,
+    "PeftCD-SAM2-Adapter": 0.459870577359442,
+    "CGNet": 0.0,
+    "SAM-Mamba": 0.13,
+    "AEGFNet": 0.0,
+    "BIT": 0.04897263919940381
+   },
+   "BF1": {
+    "ChangeMamba": 0.0,
+    "PeftCD-SAM2-Adapter": 0.13455657492354742,
+    "CGNet": 0.0,
+    "SAM-Mamba": 0.0,
+    "AEGFNet": 0.0,
+    "BIT": 0.0
+   },
+   "score": 1.3132792743103938
+  },
+  {
+   "image_id": "whu_test_257",
+   "gt_change_ratio": 0.104644775390625,
+   "orbit_F1": 0.9540138031238649,
+   "orbit_BF1": 0.7910850215954375,
+   "F1": {
+    "ChangeMamba": 0.7145745267414079,
+    "PeftCD-SAM2-Adapter": 0.7226472485943405,
+    "CGNet": 0.7109448082319925,
+    "SAM-Mamba": 0.5792883484501147,
+    "AEGFNet": 0.6530051965879008,
+    "BIT": 0.7190969306838324
+   },
+   "BF1": {
+    "ChangeMamba": 0.6753690843250824,
+    "PeftCD-SAM2-Adapter": 0.703307849803708,
+    "CGNet": 0.6515373352855052,
+    "SAM-Mamba": 0.2498602124770349,
+    "AEGFNet": 0.4094076159599579,
+    "BIT": 0.7328856152512998
+   },
+   "score": 0.41249292723195746
+  }
+ ]
+}

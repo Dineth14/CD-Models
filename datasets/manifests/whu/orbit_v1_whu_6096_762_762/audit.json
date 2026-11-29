@@ -1,0 +1,75 @@
+{
+  "protocol_id": "orbit_v1_whu_6096_762_762",
+  "manifest_hash": "d4d545dc920fca63f289e14d5ef0cecc5cb9fe0502d2cf5fe03d9e2d52ed5388",
+  "root": "/var/tmp/hsi/datasets/whu",
+  "splits": {
+    "train": {
+      "count": 6096,
+      "scanned": 6096,
+      "image_sizes_WxH": {
+        "256x256": 6096
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 1525,
+      "error_examples": []
+    },
+    "val": {
+      "count": 762,
+      "scanned": 762,
+      "image_sizes_WxH": {
+        "256x256": 762
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 199,
+      "error_examples": []
+    },
+    "test": {
+      "count": 762,
+      "scanned": 762,
+      "image_sizes_WxH": {
+        "256x256": 762
+      },
+      "n_error_messages": 0,
+      "n_blocked": 0,
+      "samples_with_change": 198,
+      "error_examples": []
+    }
+  },
+  "problems": [],
+  "warnings": [
+    "documented: Name-level evidence only (listing of generated_dataset_views/whu_cd/legacy_list): 6096 train, 762 val, 762 test patch names per A/B/label. Image content, masks and coordinates unverified."
+  ],
+  "full_scan": true,
+  "has_independent_test": true,
+  "accepted_leakage": [],
+  "leakage": [],
+  "expected_check": {
+    "checks": {
+      "counts": {
+        "ok": true,
+        "detail": "expected {'train': 6096, 'val': 762, 'test': 762}, found {'train': 6096, 'val': 762, 'test': 762}"
+      },
+      "independent_test_declared": {
+        "ok": true,
+        "detail": "manifest has_independent_test=True"
+      },
+      "native_size_WxH[train]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 6096}"
+      },
+      "native_size_WxH[val]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 762}"
+      },
+      "native_size_WxH[test]": {
+        "ok": true,
+        "detail": "expected only 256x256, found {'256x256': 762}"
+      }
+    },
+    "mismatches": []
+  },
+  "status": "WARN",
+  "seconds": 8.7
+}

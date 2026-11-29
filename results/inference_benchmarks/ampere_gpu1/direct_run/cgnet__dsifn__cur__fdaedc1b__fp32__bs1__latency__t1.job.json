@@ -1,0 +1,23 @@
+{
+ "mode": "latency",
+ "model": "cgnet",
+ "precision": "fp32",
+ "batch_size": 1,
+ "trial": 1,
+ "dataset": "dsifn",
+ "device": "cuda:0",
+ "warmup": 20,
+ "iterations": 100,
+ "seed": 0,
+ "inputs": "synthetic",
+ "checkpoint": "/marc-projects/hsi/cd-models/experiments/cnn/cgnet/dsifn/run_20260630_012157/checkpoints/best.pth",
+ "checkpoint_sha256": "fdaedc1bbce23ad23a9d775084a7d07629b3ed98a2aee51d95e8ff428af6c79a",
+ "profile_memory": true,
+ "expected_uuid": "GPU-ca280252-acd3-0211-de93-2418fd787e8e",
+ "allow_test_model": false,
+ "allow_cpu_test": false,
+ "input_size": [
+  256,
+  256
+ ]
+}

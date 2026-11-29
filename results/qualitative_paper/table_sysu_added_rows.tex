@@ -1,0 +1,45 @@
+% SYSU-CD: your table, existing values unchanged. Added rows: CGNet (legacy), Siam-NestedUNet, HANet (C); EGPNet (E, legacy checkpoint tested under cdbench).
+\begin{table}[!t]
+\centering
+\caption{Comparison of Binary Change Detection Methods on SYSU-CD}
+\label{tab:sysu_results}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+Type & Method & Rec. & Pre. & OA & F1 & BF1 \\
+\midrule
+\multirow{8}{*}{C} & CGNet \cite{han2023cgnet} & 75.12 & 84.19 & 90.81 & 79.40 & 24.87 \\
+ & Siam-NestedUNet \cite{fang2022snunet} & 79.97 & 78.39 & 90.08 & 79.17 & 15.41 \\
+ & FC-Siam-Conc \cite{daudt2018fully} & 76.09 & 79.55 & 89.75 & 77.78 & 19.39 \\
+ & STANet \cite{chen2020stanet} & 78.41 & 76.19 & 89.13 & 77.28 & 19.62 \\
+ & FC-EF \cite{daudt2018fully} & 75.96 & 78.28 & 89.36 & 77.10 & 18.57 \\
+ & FC-Siam-Diff \cite{daudt2018fully} & 71.29 & 82.08 & 89.56 & 76.30 & 18.53 \\
+ & HANet \cite{hanet} & 78.14 & 73.64 & 88.25 & 75.83 & 11.36 \\
+ & IFNet \cite{zhang2020dsifn} & 67.72 & 75.62 & 87.24 & 71.45 & 11.58 \\
+\midrule
+\multirow{3}{*}{T} & ChangeFormer \cite{bandara2022changeformer} & 78.63 & 74.20 & 88.51 & 76.35 & 15.91 \\
+ & BIT \cite{chen2022bit} & 75.84 & 76.52 & 88.81 & 76.18 & 17.80 \\
+\midrule
+\multirow{6}{*}{E} 
+ & AEGFNet & 82.44 & 79.11 & 90.72 & 80.74 & 9.88 \\
+ & EGRCNN & 80.09 & 79.60 & 90.47 & 79.85 & 10.42 \\
+ & EGAFNet \cite{wang2026egafnet} & 82.44 & 84.32 & 92.24 & 83.37 & 21.64 \\
+ & EGENet \cite{jing2024egenet} & 77.16 & 74.54 & 88.40 & 75.83 & 11.40 \\
+ & EdgeRefNet \cite{hussin2026edgerefnet} & 78.55 & 74.81 & 88.70 & 76.63 & 12.33 \\
+ & EGPNet \cite{zhu2023egpnet} & \textbf{84.91} & 77.52 & 90.64 & 81.05 & 18.74 \\
+\midrule
+\multirow{5}{*}{M} & ChangeMamba \cite{chen2024changemamba} & 76.77 & \textbf{88.36} & 92.14 & 82.16 & 31.97 \\
+ & CDMamba \cite{zhang2025cdmamba} & 77.75 & 73.89 & 88.27 & 75.77 & 12.73 \\
+ & CD-Lamba \cite{wu2026cdlamba}$^{\mathrm{p}}$ & 80.84 & 83.00 & 91.58 & 81.91 & 19.81 \\
+ & RSM-CD \cite{zhao2024rsmamba} & 78.32 & 77.99 & 89.68 & 78.16 & 16.45 \\
+ & MambaRefine-CD & 82.40 & 84.41 & 92.26 & 83.39 & 41.14 \\
+\midrule
+\multirow{2}{*}{F} & SAM-Mamba (B+) \cite{li2025sammamba} & 83.07 & 85.23 & 92.61 & 84.14 & 23.38 \\
+ & PeftCD-SAM2-LoRA \cite{dong2026peftcd} & 84.17 & 86.09 & \textbf{93.06} & \textbf{85.12} & 26.26 \\
+\midrule
+\textbf{Ours} & \textbf{ORBIT-Mamba} & 83.71 & 84.99 & 92.67 & 84.35 & \textbf{44.73} \\
+\bottomrule
+\end{tabular}
+\end{table}

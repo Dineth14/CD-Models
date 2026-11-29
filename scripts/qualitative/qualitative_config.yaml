@@ -1,0 +1,53 @@
+# Configuration for the ORBIT-Mamba qualitative-figure pipeline (IEEE TGRS).
+# Paths are host-local staged copies; override with --masks / --staged on the command line.
+paths:
+  masks_dir: /var/tmp/hsi/qual                 # <masks_dir>/<dataset>/<model>.npz and orbit_mamba__seed_<s>.npz (generated)
+  staged_data: /var/tmp/hsi/datasets           # <staged_data>/<dataset>/<split>/{A,B,label|Mask}
+  orbit_runs: /marc-projects/hsi/Dineth/ORBIT-Mamba/outputs/final
+  out_dir: results/qualitative                 # selection tables, manifest, contact sheets, figures
+
+datasets:                                      # figure order and display names
+  dsifn:      {label: DSIFN-CD,  split: test, figure: 1}
+  sysu:       {label: SYSU-CD,   split: test, figure: 1}
+  whu:        {label: WHU-CD,    split: test, figure: 2}
+  levir_plus: {label: LEVIR-CD+, split: val,  figure: 2, note: "LEVIR-CD+ has no independent test split: the validation tiles are used (as in the benchmark)"}
+
+# T1/T2 display order.  The WHU-CD 'A' folder shows the NEW buildings (post-change), so T1 = B, T2 = A for display only
+# (model inputs are untouched).  Verified visually in docs/QUALITATIVE_FIGURES.md; set false to disable.
+swap_t1_t2: {whu: true}
+
+orbit:
+  label: ORBIT-Mamba
+  # Seed rule (user decision 2026-11-13): the seed with the best pooled test F1 per dataset.  This is a TEST-based choice and is
+  # recorded as such in the manifest; use 'median_val_f1' for the validation-only alternative.
+  seed_rule: best_test_f1
+  deployed_path_only: true                     # figure masks come from the final semantic logits; the boundary head is never rendered
+
+selection:
+  tolerance_px: 2.0                            # BF1 boundary tolerance (cdbench boundary_f1_single)
+  min_gt_change_frac: 0.01                     # exclude trivial changes
+  max_gt_change_frac: 0.50
+  top_k: 10
+  min_best_baseline_f1: 0.50                   # at least one competitor must give a reasonable result (no 'everyone fails' cases)
+  min_orbit_f1: 0.50
+  min_delta_best: 0.02                         # 'noticeable' improvement over the best baseline (absolute, in [0,1]) for the preferred candidate group
+  score_a: {f_orbit: 0.35, b_orbit: 0.20, delta_f_best: 0.30, delta_b_median: 0.15}
+  score_b: {b_orbit: 0.35, f_orbit: 0.20, delta_b_best: 0.30, delta_f_median: 0.15}
+  large_change_min_frac: 0.20                  # second figure set: reference change covers >= 20 % of the image
+  large_change_max_frac: 0.80
+  size_bins: [0.05, 0.20]                      # GT change fraction bins used for the Example-A/B diversity preference
+
+colors:                                        # semantic error map (RGB hex)
+  tp: "#FFFFFF"
+  tn: "#000000"
+  fp: "#E53935"
+  fn: "#1E88E5"
+  gt_boundary: "#00D26A"
+  pred_boundary: "#FF4040"
+  overlap_boundary: "#FFD600"
+
+figure:
+  width_in: 7.16
+  dpi: 600
+  font_pt: 8
+  boundary_dilate_px: 1                        # same line thickness for every model
