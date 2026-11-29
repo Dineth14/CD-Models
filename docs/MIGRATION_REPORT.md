@@ -57,3 +57,5 @@ manifest were verified; it never touches historical runs (test `test_historical_
   copied, so there is nothing to compare).
 * The scan reported 0 unreadable directories inside the legacy tree. Datasets live outside it (`/marc-projects/hsi/Datasets`) and are not migrated; several of their
   directories are unreadable to this account (WHU-CD original, SYSU-CD `val/`, some label folders) — see `docs/DATASETS.md`.
+
+The GitHub branch stores the migration inventory as `migration_manifest.csv.gz`. To produce the original CSV for local inspection, run `gzip -dc migration_manifest.csv.gz > migration_manifest.csv`.
